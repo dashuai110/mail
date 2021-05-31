@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: atp-reporting
+  profiles:
+    active: dev
+  jackson:
+    property-naming-strategy: LOWER_CAMEL_CASE
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+
+server:
+  port: 9506
+  servlet:
+    context-path: /

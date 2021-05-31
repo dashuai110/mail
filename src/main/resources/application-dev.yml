@@ -1,0 +1,8 @@
+logging:
+  file:
+    path: ${java.io.tmpdir}/logs
+  level:
+    com.citc: DEBUG
+    com.netflix: WARN
+    org.hibernate: INFO
+    org.springframework: INFO
