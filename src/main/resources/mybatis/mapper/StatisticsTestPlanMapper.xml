@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="io.metersphere.base.mapperdb2.StatisticsTestPlanMapper">
+  <resultMap id="BaseResultMap" type="io.metersphere.base.domain.StatisticsTestPlan">
+    <id column="id" jdbcType="VARCHAR" property="id" />
+    <result column="organization_name" jdbcType="VARCHAR" property="organizationName" />
+    <result column="project_name" jdbcType="VARCHAR" property="projectName" />
+    <result column="test_plan_name" jdbcType="VARCHAR" property="testPlanName" />
+    <result column="test_plan_report_name" jdbcType="VARCHAR" property="testPlanReportName" />
+    <result column="trigger_mode" jdbcType="VARCHAR" property="triggerMode" />
+    <result column="start_time" jdbcType="TIMESTAMP" property="startTime" />
+    <result column="end_time" jdbcType="TIMESTAMP" property="endTime" />
+    <result column="scenario_num" jdbcType="INTEGER" property="scenarioNum" />
+    <result column="api_case_num" jdbcType="INTEGER" property="apiCaseNum" />
+    <result column="test_case_num" jdbcType="INTEGER" property="testCaseNum" />
+    <result column="load_test_num" jdbcType="INTEGER" property="loadTestNum" />
+    <result column="success_scenario_num" jdbcType="INTEGER" property="successScenarioNum" />
+    <result column="success_api_case_num" jdbcType="INTEGER" property="successApiCaseNum" />
+    <result column="success_test_case_num" jdbcType="INTEGER" property="successTestCaseNum" />
+    <result column="success_load_test_num" jdbcType="INTEGER" property="successLoadTestNum" />
+    <result column="failure_scenario_num" jdbcType="INTEGER" property="failureScenarioNum" />
+    <result column="failure_api_case_num" jdbcType="INTEGER" property="failureApiCaseNum" />
+    <result column="failure_test_case_num" jdbcType="INTEGER" property="failureTestCaseNum" />
+    <result column="failure_load_test_num" jdbcType="INTEGER" property="failureLoadTestNum" />
+    <result column="success_scenario_rate" jdbcType="REAL" property="successScenarioRate" />
+    <result column="success_api_case_rate" jdbcType="REAL" property="successApiCaseRate" />
+    <result column="success_test_case_rate" jdbcType="REAL" property="successTestCaseRate" />
+    <result column="success_load_test_rate" jdbcType="REAL" property="successLoadTestRate" />
+    <result column="skip_test_case_num" jdbcType="INTEGER" property="skipTestCaseNum" />
+    <result column="issues_num" jdbcType="INTEGER" property="issuesNum" />
+  </resultMap>
+  <sql id="Example_Where_Clause">
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause">
+    <where>
+      <foreach collection="example.oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List">
+    id, organization_name, project_name, test_plan_name, test_plan_report_name, trigger_mode, 
+    start_time, end_time, scenario_num, api_case_num, test_case_num, load_test_num, success_scenario_num, 
+    success_api_case_num, success_test_case_num, success_load_test_num, failure_scenario_num, 
+    failure_api_case_num, failure_test_case_num, failure_load_test_num, success_scenario_rate, 
+    success_api_case_rate, success_test_case_rate, success_load_test_rate, skip_test_case_num, 
+    issues_num
+  </sql>
+  <select id="selectByExample" parameterType="io.metersphere.base.domain.StatisticsTestPlanExample" resultMap="BaseResultMap">
+    select
+    <if test="distinct">
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from statistics_test_plan
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from statistics_test_plan
+    where id = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from statistics_test_plan
+    where id = #{id,jdbcType=VARCHAR}
+  </delete>
+  <delete id="deleteByExample" parameterType="io.metersphere.base.domain.StatisticsTestPlanExample">
+    delete from statistics_test_plan
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="io.metersphere.base.domain.StatisticsTestPlan">
+    insert into statistics_test_plan (id, organization_name, project_name, 
+      test_plan_name, test_plan_report_name, trigger_mode, 
+      start_time, end_time, scenario_num, 
+      api_case_num, test_case_num, load_test_num, 
+      success_scenario_num, success_api_case_num, 
+      success_test_case_num, success_load_test_num, 
+      failure_scenario_num, failure_api_case_num, 
+      failure_test_case_num, failure_load_test_num, 
+      success_scenario_rate, success_api_case_rate, success_test_case_rate, 
+      success_load_test_rate, skip_test_case_num, issues_num
+      )
+    values (#{id,jdbcType=VARCHAR}, #{organizationName,jdbcType=VARCHAR}, #{projectName,jdbcType=VARCHAR}, 
+      #{testPlanName,jdbcType=VARCHAR}, #{testPlanReportName,jdbcType=VARCHAR}, #{triggerMode,jdbcType=VARCHAR}, 
+      #{startTime,jdbcType=TIMESTAMP}, #{endTime,jdbcType=TIMESTAMP}, #{scenarioNum,jdbcType=INTEGER}, 
+      #{apiCaseNum,jdbcType=INTEGER}, #{testCaseNum,jdbcType=INTEGER}, #{loadTestNum,jdbcType=INTEGER}, 
+      #{successScenarioNum,jdbcType=INTEGER}, #{successApiCaseNum,jdbcType=INTEGER}, 
+      #{successTestCaseNum,jdbcType=INTEGER}, #{successLoadTestNum,jdbcType=INTEGER}, 
+      #{failureScenarioNum,jdbcType=INTEGER}, #{failureApiCaseNum,jdbcType=INTEGER}, 
+      #{failureTestCaseNum,jdbcType=INTEGER}, #{failureLoadTestNum,jdbcType=INTEGER}, 
+      #{successScenarioRate,jdbcType=REAL}, #{successApiCaseRate,jdbcType=REAL}, #{successTestCaseRate,jdbcType=REAL}, 
+      #{successLoadTestRate,jdbcType=REAL}, #{skipTestCaseNum,jdbcType=INTEGER}, #{issuesNum,jdbcType=INTEGER}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="io.metersphere.base.domain.StatisticsTestPlan">
+    insert into statistics_test_plan
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="organizationName != null">
+        organization_name,
+      </if>
+      <if test="projectName != null">
+        project_name,
+      </if>
+      <if test="testPlanName != null">
+        test_plan_name,
+      </if>
+      <if test="testPlanReportName != null">
+        test_plan_report_name,
+      </if>
+      <if test="triggerMode != null">
+        trigger_mode,
+      </if>
+      <if test="startTime != null">
+        start_time,
+      </if>
+      <if test="endTime != null">
+        end_time,
+      </if>
+      <if test="scenarioNum != null">
+        scenario_num,
+      </if>
+      <if test="apiCaseNum != null">
+        api_case_num,
+      </if>
+      <if test="testCaseNum != null">
+        test_case_num,
+      </if>
+      <if test="loadTestNum != null">
+        load_test_num,
+      </if>
+      <if test="successScenarioNum != null">
+        success_scenario_num,
+      </if>
+      <if test="successApiCaseNum != null">
+        success_api_case_num,
+      </if>
+      <if test="successTestCaseNum != null">
+        success_test_case_num,
+      </if>
+      <if test="successLoadTestNum != null">
+        success_load_test_num,
+      </if>
+      <if test="failureScenarioNum != null">
+        failure_scenario_num,
+      </if>
+      <if test="failureApiCaseNum != null">
+        failure_api_case_num,
+      </if>
+      <if test="failureTestCaseNum != null">
+        failure_test_case_num,
+      </if>
+      <if test="failureLoadTestNum != null">
+        failure_load_test_num,
+      </if>
+      <if test="successScenarioRate != null">
+        success_scenario_rate,
+      </if>
+      <if test="successApiCaseRate != null">
+        success_api_case_rate,
+      </if>
+      <if test="successTestCaseRate != null">
+        success_test_case_rate,
+      </if>
+      <if test="successLoadTestRate != null">
+        success_load_test_rate,
+      </if>
+      <if test="skipTestCaseNum != null">
+        skip_test_case_num,
+      </if>
+      <if test="issuesNum != null">
+        issues_num,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="organizationName != null">
+        #{organizationName,jdbcType=VARCHAR},
+      </if>
+      <if test="projectName != null">
+        #{projectName,jdbcType=VARCHAR},
+      </if>
+      <if test="testPlanName != null">
+        #{testPlanName,jdbcType=VARCHAR},
+      </if>
+      <if test="testPlanReportName != null">
+        #{testPlanReportName,jdbcType=VARCHAR},
+      </if>
+      <if test="triggerMode != null">
+        #{triggerMode,jdbcType=VARCHAR},
+      </if>
+      <if test="startTime != null">
+        #{startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endTime != null">
+        #{endTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="scenarioNum != null">
+        #{scenarioNum,jdbcType=INTEGER},
+      </if>
+      <if test="apiCaseNum != null">
+        #{apiCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="testCaseNum != null">
+        #{testCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="loadTestNum != null">
+        #{loadTestNum,jdbcType=INTEGER},
+      </if>
+      <if test="successScenarioNum != null">
+        #{successScenarioNum,jdbcType=INTEGER},
+      </if>
+      <if test="successApiCaseNum != null">
+        #{successApiCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="successTestCaseNum != null">
+        #{successTestCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="successLoadTestNum != null">
+        #{successLoadTestNum,jdbcType=INTEGER},
+      </if>
+      <if test="failureScenarioNum != null">
+        #{failureScenarioNum,jdbcType=INTEGER},
+      </if>
+      <if test="failureApiCaseNum != null">
+        #{failureApiCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="failureTestCaseNum != null">
+        #{failureTestCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="failureLoadTestNum != null">
+        #{failureLoadTestNum,jdbcType=INTEGER},
+      </if>
+      <if test="successScenarioRate != null">
+        #{successScenarioRate,jdbcType=REAL},
+      </if>
+      <if test="successApiCaseRate != null">
+        #{successApiCaseRate,jdbcType=REAL},
+      </if>
+      <if test="successTestCaseRate != null">
+        #{successTestCaseRate,jdbcType=REAL},
+      </if>
+      <if test="successLoadTestRate != null">
+        #{successLoadTestRate,jdbcType=REAL},
+      </if>
+      <if test="skipTestCaseNum != null">
+        #{skipTestCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="issuesNum != null">
+        #{issuesNum,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="io.metersphere.base.domain.StatisticsTestPlanExample" resultType="java.lang.Long">
+    select count(*) from statistics_test_plan
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map">
+    update statistics_test_plan
+    <set>
+      <if test="record.id != null">
+        id = #{record.id,jdbcType=VARCHAR},
+      </if>
+      <if test="record.organizationName != null">
+        organization_name = #{record.organizationName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.projectName != null">
+        project_name = #{record.projectName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.testPlanName != null">
+        test_plan_name = #{record.testPlanName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.testPlanReportName != null">
+        test_plan_report_name = #{record.testPlanReportName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.triggerMode != null">
+        trigger_mode = #{record.triggerMode,jdbcType=VARCHAR},
+      </if>
+      <if test="record.startTime != null">
+        start_time = #{record.startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.endTime != null">
+        end_time = #{record.endTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.scenarioNum != null">
+        scenario_num = #{record.scenarioNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.apiCaseNum != null">
+        api_case_num = #{record.apiCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.testCaseNum != null">
+        test_case_num = #{record.testCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.loadTestNum != null">
+        load_test_num = #{record.loadTestNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.successScenarioNum != null">
+        success_scenario_num = #{record.successScenarioNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.successApiCaseNum != null">
+        success_api_case_num = #{record.successApiCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.successTestCaseNum != null">
+        success_test_case_num = #{record.successTestCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.successLoadTestNum != null">
+        success_load_test_num = #{record.successLoadTestNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.failureScenarioNum != null">
+        failure_scenario_num = #{record.failureScenarioNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.failureApiCaseNum != null">
+        failure_api_case_num = #{record.failureApiCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.failureTestCaseNum != null">
+        failure_test_case_num = #{record.failureTestCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.failureLoadTestNum != null">
+        failure_load_test_num = #{record.failureLoadTestNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.successScenarioRate != null">
+        success_scenario_rate = #{record.successScenarioRate,jdbcType=REAL},
+      </if>
+      <if test="record.successApiCaseRate != null">
+        success_api_case_rate = #{record.successApiCaseRate,jdbcType=REAL},
+      </if>
+      <if test="record.successTestCaseRate != null">
+        success_test_case_rate = #{record.successTestCaseRate,jdbcType=REAL},
+      </if>
+      <if test="record.successLoadTestRate != null">
+        success_load_test_rate = #{record.successLoadTestRate,jdbcType=REAL},
+      </if>
+      <if test="record.skipTestCaseNum != null">
+        skip_test_case_num = #{record.skipTestCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.issuesNum != null">
+        issues_num = #{record.issuesNum,jdbcType=INTEGER},
+      </if>
+    </set>
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map">
+    update statistics_test_plan
+    set id = #{record.id,jdbcType=VARCHAR},
+    organization_name = #{record.organizationName,jdbcType=VARCHAR},
+    project_name = #{record.projectName,jdbcType=VARCHAR},
+    test_plan_name = #{record.testPlanName,jdbcType=VARCHAR},
+    test_plan_report_name = #{record.testPlanReportName,jdbcType=VARCHAR},
+    trigger_mode = #{record.triggerMode,jdbcType=VARCHAR},
+    start_time = #{record.startTime,jdbcType=TIMESTAMP},
+    end_time = #{record.endTime,jdbcType=TIMESTAMP},
+    scenario_num = #{record.scenarioNum,jdbcType=INTEGER},
+    api_case_num = #{record.apiCaseNum,jdbcType=INTEGER},
+    test_case_num = #{record.testCaseNum,jdbcType=INTEGER},
+    load_test_num = #{record.loadTestNum,jdbcType=INTEGER},
+    success_scenario_num = #{record.successScenarioNum,jdbcType=INTEGER},
+    success_api_case_num = #{record.successApiCaseNum,jdbcType=INTEGER},
+    success_test_case_num = #{record.successTestCaseNum,jdbcType=INTEGER},
+    success_load_test_num = #{record.successLoadTestNum,jdbcType=INTEGER},
+    failure_scenario_num = #{record.failureScenarioNum,jdbcType=INTEGER},
+    failure_api_case_num = #{record.failureApiCaseNum,jdbcType=INTEGER},
+    failure_test_case_num = #{record.failureTestCaseNum,jdbcType=INTEGER},
+    failure_load_test_num = #{record.failureLoadTestNum,jdbcType=INTEGER},
+    success_scenario_rate = #{record.successScenarioRate,jdbcType=REAL},
+    success_api_case_rate = #{record.successApiCaseRate,jdbcType=REAL},
+    success_test_case_rate = #{record.successTestCaseRate,jdbcType=REAL},
+    success_load_test_rate = #{record.successLoadTestRate,jdbcType=REAL},
+    skip_test_case_num = #{record.skipTestCaseNum,jdbcType=INTEGER},
+    issues_num = #{record.issuesNum,jdbcType=INTEGER}
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="io.metersphere.base.domain.StatisticsTestPlan">
+    update statistics_test_plan
+    <set>
+      <if test="organizationName != null">
+        organization_name = #{organizationName,jdbcType=VARCHAR},
+      </if>
+      <if test="projectName != null">
+        project_name = #{projectName,jdbcType=VARCHAR},
+      </if>
+      <if test="testPlanName != null">
+        test_plan_name = #{testPlanName,jdbcType=VARCHAR},
+      </if>
+      <if test="testPlanReportName != null">
+        test_plan_report_name = #{testPlanReportName,jdbcType=VARCHAR},
+      </if>
+      <if test="triggerMode != null">
+        trigger_mode = #{triggerMode,jdbcType=VARCHAR},
+      </if>
+      <if test="startTime != null">
+        start_time = #{startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endTime != null">
+        end_time = #{endTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="scenarioNum != null">
+        scenario_num = #{scenarioNum,jdbcType=INTEGER},
+      </if>
+      <if test="apiCaseNum != null">
+        api_case_num = #{apiCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="testCaseNum != null">
+        test_case_num = #{testCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="loadTestNum != null">
+        load_test_num = #{loadTestNum,jdbcType=INTEGER},
+      </if>
+      <if test="successScenarioNum != null">
+        success_scenario_num = #{successScenarioNum,jdbcType=INTEGER},
+      </if>
+      <if test="successApiCaseNum != null">
+        success_api_case_num = #{successApiCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="successTestCaseNum != null">
+        success_test_case_num = #{successTestCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="successLoadTestNum != null">
+        success_load_test_num = #{successLoadTestNum,jdbcType=INTEGER},
+      </if>
+      <if test="failureScenarioNum != null">
+        failure_scenario_num = #{failureScenarioNum,jdbcType=INTEGER},
+      </if>
+      <if test="failureApiCaseNum != null">
+        failure_api_case_num = #{failureApiCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="failureTestCaseNum != null">
+        failure_test_case_num = #{failureTestCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="failureLoadTestNum != null">
+        failure_load_test_num = #{failureLoadTestNum,jdbcType=INTEGER},
+      </if>
+      <if test="successScenarioRate != null">
+        success_scenario_rate = #{successScenarioRate,jdbcType=REAL},
+      </if>
+      <if test="successApiCaseRate != null">
+        success_api_case_rate = #{successApiCaseRate,jdbcType=REAL},
+      </if>
+      <if test="successTestCaseRate != null">
+        success_test_case_rate = #{successTestCaseRate,jdbcType=REAL},
+      </if>
+      <if test="successLoadTestRate != null">
+        success_load_test_rate = #{successLoadTestRate,jdbcType=REAL},
+      </if>
+      <if test="skipTestCaseNum != null">
+        skip_test_case_num = #{skipTestCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="issuesNum != null">
+        issues_num = #{issuesNum,jdbcType=INTEGER},
+      </if>
+    </set>
+    where id = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="io.metersphere.base.domain.StatisticsTestPlan">
+    update statistics_test_plan
+    set organization_name = #{organizationName,jdbcType=VARCHAR},
+      project_name = #{projectName,jdbcType=VARCHAR},
+      test_plan_name = #{testPlanName,jdbcType=VARCHAR},
+      test_plan_report_name = #{testPlanReportName,jdbcType=VARCHAR},
+      trigger_mode = #{triggerMode,jdbcType=VARCHAR},
+      start_time = #{startTime,jdbcType=TIMESTAMP},
+      end_time = #{endTime,jdbcType=TIMESTAMP},
+      scenario_num = #{scenarioNum,jdbcType=INTEGER},
+      api_case_num = #{apiCaseNum,jdbcType=INTEGER},
+      test_case_num = #{testCaseNum,jdbcType=INTEGER},
+      load_test_num = #{loadTestNum,jdbcType=INTEGER},
+      success_scenario_num = #{successScenarioNum,jdbcType=INTEGER},
+      success_api_case_num = #{successApiCaseNum,jdbcType=INTEGER},
+      success_test_case_num = #{successTestCaseNum,jdbcType=INTEGER},
+      success_load_test_num = #{successLoadTestNum,jdbcType=INTEGER},
+      failure_scenario_num = #{failureScenarioNum,jdbcType=INTEGER},
+      failure_api_case_num = #{failureApiCaseNum,jdbcType=INTEGER},
+      failure_test_case_num = #{failureTestCaseNum,jdbcType=INTEGER},
+      failure_load_test_num = #{failureLoadTestNum,jdbcType=INTEGER},
+      success_scenario_rate = #{successScenarioRate,jdbcType=REAL},
+      success_api_case_rate = #{successApiCaseRate,jdbcType=REAL},
+      success_test_case_rate = #{successTestCaseRate,jdbcType=REAL},
+      success_load_test_rate = #{successLoadTestRate,jdbcType=REAL},
+      skip_test_case_num = #{skipTestCaseNum,jdbcType=INTEGER},
+      issues_num = #{issuesNum,jdbcType=INTEGER}
+    where id = #{id,jdbcType=VARCHAR}
+  </update>
+</mapper>

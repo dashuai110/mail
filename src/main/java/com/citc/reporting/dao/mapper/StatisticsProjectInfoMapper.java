@@ -1,4 +1,4 @@
-package com.citc.reporting.dao;
+package com.citc.reporting.dao.mapper;
 
 import io.metersphere.base.domain.StatisticsProjectInfo;
 import io.metersphere.base.domain.StatisticsProjectInfoExample;
