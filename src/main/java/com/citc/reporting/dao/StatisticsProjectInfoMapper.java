@@ -1,0 +1,31 @@
+package com.citc.reporting.dao;
+
+import io.metersphere.base.domain.StatisticsProjectInfo;
+import io.metersphere.base.domain.StatisticsProjectInfoExample;
+import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
+
+public interface StatisticsProjectInfoMapper {
+    long countByExample(StatisticsProjectInfoExample example);
+
+    int deleteByExample(StatisticsProjectInfoExample example);
+
+    int deleteByPrimaryKey(String id);
+
+    int insert(StatisticsProjectInfo record);
+
+    int insertSelective(StatisticsProjectInfo record);
+
+    List<StatisticsProjectInfo> selectByExample(StatisticsProjectInfoExample example);
+
+    StatisticsProjectInfo selectByPrimaryKey(String id);
+
+    int updateByExampleSelective(@Param("record") StatisticsProjectInfo record, @Param("example") StatisticsProjectInfoExample example);
+
+    int updateByExample(@Param("record") StatisticsProjectInfo record, @Param("example") StatisticsProjectInfoExample example);
+
+    int updateByPrimaryKeySelective(StatisticsProjectInfo record);
+
+    int updateByPrimaryKey(StatisticsProjectInfo record);
+}
