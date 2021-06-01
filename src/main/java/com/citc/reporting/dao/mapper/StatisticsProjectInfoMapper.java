@@ -1,6 +1,6 @@
 package com.citc.reporting.dao.mapper;
 
-import io.metersphere.base.domain.StatisticsProjectInfo;
+import com.citc.reporting.dao.entity.StatisticsProjectInfo;
 import io.metersphere.base.domain.StatisticsProjectInfoExample;
 import org.apache.ibatis.annotations.Param;
 
