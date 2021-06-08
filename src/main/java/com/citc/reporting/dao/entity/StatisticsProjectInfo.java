@@ -7,8 +7,6 @@ import java.io.Serializable;
 @Data
 public class StatisticsProjectInfo implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-
     private String id;
 
     private String organizationName;
@@ -24,4 +22,7 @@ public class StatisticsProjectInfo implements Serializable {
     private Integer testPlanNum;
 
     private Integer loadTestNum;
+
+    private static final long serialVersionUID = 1L;
+
 }

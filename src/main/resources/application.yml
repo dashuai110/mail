@@ -12,3 +12,7 @@ server:
   port: 9506
   servlet:
     context-path: /
+
+mybatis:
+  type-aliases-package: com.citc.reporting.dao.entity
+  mapper-locations: classpath:mybatis/mapper/*.xml
