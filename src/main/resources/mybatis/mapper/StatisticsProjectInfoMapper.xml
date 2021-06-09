@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="io.metersphere.base.mapperdb2.StatisticsProjectInfoMapper">
-  <resultMap id="BaseResultMap" type="io.metersphere.base.domain.StatisticsProjectInfo">
+<mapper namespace="com.citc.reporting.dao.mapper.StatisticsProjectInfoMapper">
+  <resultMap id="BaseResultMap" type="com.citc.reporting.dao.entity.StatisticsProjectInfo">
     <id column="id" jdbcType="VARCHAR" property="id" />
     <result column="organization_name" jdbcType="VARCHAR" property="organizationName" />
     <result column="project_name" jdbcType="VARCHAR" property="projectName" />
@@ -73,7 +73,7 @@
     id, organization_name, project_name, test_case_num, api_case_num, scenario_num, test_plan_num, 
     load_test_num
   </sql>
-  <select id="selectByExample" parameterType="io.metersphere.base.domain.StatisticsProjectInfoExample" resultMap="BaseResultMap">
+  <select id="selectByExample" parameterType="com.citc.reporting.dao.example.StatisticsProjectInfoExample" resultMap="BaseResultMap">
     select
     <if test="distinct">
       distinct
@@ -97,13 +97,13 @@
     delete from statistics_project_info
     where id = #{id,jdbcType=VARCHAR}
   </delete>
-  <delete id="deleteByExample" parameterType="io.metersphere.base.domain.StatisticsProjectInfoExample">
+  <delete id="deleteByExample" parameterType="com.citc.reporting.dao.example.StatisticsProjectInfoExample">
     delete from statistics_project_info
     <if test="_parameter != null">
       <include refid="Example_Where_Clause" />
     </if>
   </delete>
-  <insert id="insert" parameterType="io.metersphere.base.domain.StatisticsProjectInfo">
+  <insert id="insert" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfo">
     insert into statistics_project_info (id, organization_name, project_name, 
       test_case_num, api_case_num, scenario_num, 
       test_plan_num, load_test_num)
@@ -111,7 +111,7 @@
       #{testCaseNum,jdbcType=INTEGER}, #{apiCaseNum,jdbcType=INTEGER}, #{scenarioNum,jdbcType=INTEGER}, 
       #{testPlanNum,jdbcType=INTEGER}, #{loadTestNum,jdbcType=INTEGER})
   </insert>
-  <insert id="insertSelective" parameterType="io.metersphere.base.domain.StatisticsProjectInfo">
+  <insert id="insertSelective" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfo">
     insert into statistics_project_info
     <trim prefix="(" suffix=")" suffixOverrides=",">
       <if test="id != null">
@@ -166,7 +166,25 @@
       </if>
     </trim>
   </insert>
-  <select id="countByExample" parameterType="io.metersphere.base.domain.StatisticsProjectInfoExample" resultType="java.lang.Long">
+
+    <insert id="bathInsertStatisticsProjectInfo" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfo">
+        insert into statistics_project_info
+        (id,organization_name,project_name,test_case_num,api_case_num,scenario_num,test_plan_num,load_test_num) values
+        <foreach collection="statisticsProjectInfoList" item="statisticsProjectInfo" separator=",">
+          <trim prefix="(" suffix=")" suffixOverrides=",">
+              #{statisticsProjectInfo.id,jdbcType=VARCHAR},
+              #{statisticsProjectInfo.organizationName,jdbcType=VARCHAR},
+              #{statisticsProjectInfo.projectName,jdbcType=VARCHAR},
+              #{statisticsProjectInfo.testCaseNum,jdbcType=INTEGER},
+              #{statisticsProjectInfo.apiCaseNum,jdbcType=INTEGER},
+              #{statisticsProjectInfo.scenarioNum,jdbcType=INTEGER},
+              #{statisticsProjectInfo.testPlanNum,jdbcType=INTEGER},
+              #{statisticsProjectInfo.loadTestNum,jdbcType=INTEGER},
+          </trim>
+        </foreach>
+    </insert>
+
+    <select id="countByExample" parameterType="com.citc.reporting.dao.example.StatisticsProjectInfoExample" resultType="java.lang.Long">
     select count(*) from statistics_project_info
     <if test="_parameter != null">
       <include refid="Example_Where_Clause" />
@@ -218,7 +236,7 @@
       <include refid="Update_By_Example_Where_Clause" />
     </if>
   </update>
-  <update id="updateByPrimaryKeySelective" parameterType="io.metersphere.base.domain.StatisticsProjectInfo">
+  <update id="updateByPrimaryKeySelective" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfo">
     update statistics_project_info
     <set>
       <if test="organizationName != null">
@@ -245,7 +263,7 @@
     </set>
     where id = #{id,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="io.metersphere.base.domain.StatisticsProjectInfo">
+  <update id="updateByPrimaryKey" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfo">
     update statistics_project_info
     set organization_name = #{organizationName,jdbcType=VARCHAR},
       project_name = #{projectName,jdbcType=VARCHAR},

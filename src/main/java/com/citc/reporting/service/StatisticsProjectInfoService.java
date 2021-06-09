@@ -1,92 +1,149 @@
 package com.citc.reporting.service;
 
-import io.metersphere.base.domain.StatisticsProjectInfo;
-import io.metersphere.base.mapperdb2.StatisticsProjectInfoMapper;
-import io.metersphere.controller.RemoteResult;
-import io.metersphere.dto.ProjectDTO;
-import io.metersphere.performance.service.PerformanceTestService;
-import io.metersphere.remoteapi.apitest.service.RemoteApiAutomationService;
-import io.metersphere.remoteapi.apitest.service.RemoteApiTestCaseService;
-import io.metersphere.track.service.TestCaseService;
-import io.metersphere.track.service.TestPlanService;
+import com.citc.reporting.dao.entity.Organization;
+import com.citc.reporting.dao.entity.Project;
+import com.citc.reporting.dao.entity.StatisticsProjectInfo;
+import com.citc.reporting.dao.entity.Workspace;
+import com.citc.reporting.dao.example.ApiScenarioExample;
+import com.citc.reporting.dao.example.ApiTestCaseExample;
+import com.citc.reporting.dao.example.LoadTestExample;
+import com.citc.reporting.dao.example.TestCaseExample;
+import com.citc.reporting.dao.example.TestPlanExample;
+import com.citc.reporting.dao.mapper.ApiScenarioMapper;
+import com.citc.reporting.dao.mapper.ApiTestCaseMapper;
+import com.citc.reporting.dao.mapper.LoadTestMapper;
+import com.citc.reporting.dao.mapper.OrganizationMapper;
+import com.citc.reporting.dao.mapper.ProjectMapper;
+import com.citc.reporting.dao.mapper.StatisticsProjectInfoMapper;
+import com.citc.reporting.dao.mapper.TestCaseMapper;
+import com.citc.reporting.dao.mapper.TestPlanMapper;
+import com.citc.reporting.dao.mapper.WorkspaceMapper;
+import com.citc.reporting.dto.ProjectDTO;
+import com.google.common.collect.Lists;
+import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
-@Transactional(rollbackFor = Exception.class)
 public class StatisticsProjectInfoService {
 
-    /**
-     * 项目表
-     */
-    @Resource
-    private ProjectService projectService;
-    /**
-     * 功能测试
-     */
-    @Resource
-    private TestCaseService testCaseService;
-    /**
-     * 测试计划
-     */
-    @Resource
-    private TestPlanService testPlanService;
-    /**
-     * 性能测试
-     */
-    @Resource
-    private PerformanceTestService performanceTestService;
-    /**
-     * api接口测试
-     */
-    @Resource
-    private RemoteApiTestCaseService remoteApiTestCaseService;
-    /**
-     * 场景测试 / 自动化测试
-     */
-    @Resource
-    private RemoteApiAutomationService remoteApiAutomationService;
-    /**
-     * 项目表
-     */
     @Resource
     private StatisticsProjectInfoMapper statisticsProjectInfoMapper;
+
+    @Resource
+    private ProjectMapper projectMapper;
+
+    @Resource
+    private TestPlanMapper testPlanMapper;
+
+    @Resource
+    private LoadTestMapper loadTestMapper;
+
+    @Resource
+    private TestCaseMapper testCaseMapper;
+
+    @Resource
+    private ApiTestCaseMapper apiTestCaseMapper;
+
+    @Resource
+    private ApiScenarioMapper apiScenarioMapper;
+
+    @Resource
+    private WorkspaceMapper workspaceMapper;
+
+    @Resource
+    private OrganizationMapper organizationMapper;
+
+    private static final int BATH_INSERT_NUM = 100;
 
     /**
      * 每日统计-项目信息
      */
+    @Transactional(rollbackFor = Exception.class)
     public void execute() {
         //先删除存量表内数据
         statisticsProjectInfoMapper.deleteByExample(null);
-        List<ProjectDTO> projectList = projectService.getAllProjectAndOrganization();
+        //查询所有项目及对应的组织名称
+        List<ProjectDTO> projectList = new ArrayList<>();
+        List<Project> projects = projectMapper.selectByExample(null);
+        //获取所有工作空间
+        Map<String,String> workspaceMap = new HashMap<>();
+        List<Workspace> workspaces = workspaceMapper.selectByExample(null);
+        for (Workspace workspace : workspaces) {
+            workspaceMap.put(workspace.getId(),workspace.getOrganizationId());
+        }
+        //获取所有组织
+        Map<String,String> organizationMap = new HashMap<>();
+        List<Organization> organizations = organizationMapper.selectByExample(null);
+        for (Organization organization : organizations) {
+            organizationMap.put(organization.getId(),organization.getName());
+        }
+        //根据项目id 查询项目对应的组织名称
+        for (Project project : projects) {
+            String organizationId = workspaceMap.get(project.getWorkspaceId());
+            String organizationName = organizationMap.get(organizationId);
+            ProjectDTO projectDTO = new ProjectDTO();
+            projectDTO.setId(project.getId());
+            projectDTO.setName(project.getName());
+            projectDTO.setOrganizationName(organizationName);
+            projectList.add(projectDTO);
+        }
+
+        List<StatisticsProjectInfo> statisticsProjectInfoList = new ArrayList<>();
+        //将所有项目信息储存到 统计项目信息表中
         for (ProjectDTO projectDTO : projectList) {
-            StatisticsProjectInfo projectInfo = new StatisticsProjectInfo();
-            //统计项目信息表主键采用项目id
-            projectInfo.setId(projectDTO.getId());
-            //设置项目名称
-            projectInfo.setProjectName(projectDTO.getName());
-            //设置处室名称
-            projectInfo.setOrganizationName(projectDTO.getOrganizationName());
-            //设置测试计划数
-            Integer testPlanNum = testPlanService.getTestPlanNumByProjectId(projectDTO.getId());
-            projectInfo.setTestPlanNum(testPlanNum);
-            //设置性能测试用例数
-            Integer loadTestNum = performanceTestService.getLoadTestNumByProjectId(projectDTO.getId());
-            projectInfo.setLoadTestNum(loadTestNum);
-            //设置功能用例数
-            Integer testCaseNum = testCaseService.getTestCaseNumByProjectId(projectDTO.getId());
-            projectInfo.setTestCaseNum(testCaseNum);
-            //设置接口用例数
-            RemoteResult<Integer> apiTestCaseNumRemoteResult = remoteApiTestCaseService.getApiTestCaseNumByProjectId(projectDTO.getId());
-            projectInfo.setApiCaseNum(apiTestCaseNumRemoteResult.getData());
-            //设置场景数
-            RemoteResult<Integer> apiScenarioNumRemoteResult = remoteApiAutomationService.getApiScenarioNumByProjectId(projectDTO.getId());
-            projectInfo.setScenarioNum(apiScenarioNumRemoteResult.getData());
-            //插入该条数据
-            statisticsProjectInfoMapper.insertSelective(projectInfo);
+            StatisticsProjectInfo statisticsProjectInfo = new StatisticsProjectInfo();
+            //主键用项目ID
+            statisticsProjectInfo.setId(projectDTO.getId());
+            //存项目名称
+            statisticsProjectInfo.setProjectName(projectDTO.getName());
+            //存组织名称
+            statisticsProjectInfo.setOrganizationName(projectDTO.getOrganizationName());
+            //存测试计划数量
+            TestPlanExample testPlanExample = new TestPlanExample();
+            testPlanExample.createCriteria().andProjectIdEqualTo(projectDTO.getId());
+            long testPlanNum = testPlanMapper.countByExample(testPlanExample);
+            statisticsProjectInfo.setTestPlanNum((int) testPlanNum);
+            //存性能测试用例数量
+            LoadTestExample loadTestExample = new LoadTestExample();
+            loadTestExample.createCriteria().andProjectIdEqualTo(projectDTO.getId());
+            long loadTestNum = loadTestMapper.countByExample(loadTestExample);
+            statisticsProjectInfo.setLoadTestNum((int) loadTestNum);
+            //存功能-测试用例数量
+            TestCaseExample testCaseExample = new TestCaseExample();
+            testCaseExample.createCriteria().andProjectIdEqualTo(projectDTO.getId());
+            long testCaseNum = testCaseMapper.countByExample(testCaseExample);
+            statisticsProjectInfo.setTestCaseNum((int) testCaseNum);
+            //存接口用例数量
+            ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
+            apiTestCaseExample.createCriteria().andProjectIdEqualTo(projectDTO.getId());
+            long apiTestCaseNum = apiTestCaseMapper.countByExample(apiTestCaseExample);
+            statisticsProjectInfo.setApiCaseNum((int) apiTestCaseNum);
+            //存场景数量
+            ApiScenarioExample apiScenarioExample = new ApiScenarioExample();
+            apiScenarioExample.createCriteria().andProjectIdEqualTo(projectDTO.getId());
+            long apiScenarioNum = apiScenarioMapper.countByExample(apiScenarioExample);
+            statisticsProjectInfo.setScenarioNum((int) apiScenarioNum);
+            //添加这条数据到集合中
+            statisticsProjectInfoList.add(statisticsProjectInfo);
+        }
+        //分批次批量入库
+        if (CollectionUtils.isNotEmpty(statisticsProjectInfoList)){
+            if (statisticsProjectInfoList.size()>BATH_INSERT_NUM){
+                List<List<StatisticsProjectInfo>> partitionList = Lists.partition(statisticsProjectInfoList, BATH_INSERT_NUM);
+                for (List<StatisticsProjectInfo> statisticsProjectInfos : partitionList) {
+                    statisticsProjectInfoMapper.bathInsertStatisticsProjectInfo(statisticsProjectInfos);
+                }
+            }else {
+                statisticsProjectInfoMapper.bathInsertStatisticsProjectInfo(statisticsProjectInfoList);
+            }
         }
     }
+
 }
