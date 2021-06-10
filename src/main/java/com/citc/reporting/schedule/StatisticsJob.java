@@ -1,0 +1,56 @@
+package com.citc.reporting.schedule;
+
+
+import com.citc.reporting.service.StatisticsProjectInfoService;
+import com.citc.reporting.service.StatisticsTestPlanService;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+
+import javax.annotation.Resource;
+
+
+/**
+ * 定时统计数据，入库
+ */
+@Slf4j
+@Component
+public class StatisticsJob {
+
+    @Resource
+    private StatisticsProjectInfoService statisticsProjectInfoService;
+
+    @Resource
+    private StatisticsTestPlanService statisticsTestPlanService;
+
+    /**
+     * 每日统计-项目信息
+     * 每日 01:00:00 运行
+     */
+    @Scheduled(cron = "0 0 1 ? * *")
+    public void statisticsProjectInfo() {
+        log.info("-----------每日统计-项目信息开始--------------");
+        try {
+            statisticsProjectInfoService.execute();
+        } catch (Exception e) {
+            log.error("Exception: StatisticsJob.statisticsProjectInfo()", e);
+        }
+        log.info("-----------每日统计-项目信息结束--------------");
+    }
+
+    /**
+     * 每日统计-测试计划执行信息
+     * 每日 01:05:00 运行
+     */
+    @Scheduled(cron = "0 5 1 ? * *")
+//    @Scheduled(initialDelay = 300L,fixedDelay = 1000000000L)
+    public void statisticsTestPlan() {
+        log.info("-----------每日统计-测试计划执行信息开始--------------");
+        try {
+            statisticsTestPlanService.execute();
+        } catch (Exception e) {
+            log.error("Exception: StatisticsJob.statisticsTestPlan():",e);
+        }
+        log.info("-----------每日统计-测试计划执行信息结束--------------");
+    }
+}
