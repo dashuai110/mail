@@ -2,9 +2,8 @@ package com.citc.reporting.dao.mapper;
 
 import com.citc.reporting.dao.entity.StatisticsTestPlan;
 import com.citc.reporting.dao.example.StatisticsTestPlanExample;
-import org.apache.ibatis.annotations.Param;
-
 import java.util.List;
+import org.apache.ibatis.annotations.Param;
 
 public interface StatisticsTestPlanMapper {
     long countByExample(StatisticsTestPlanExample example);
@@ -28,4 +27,7 @@ public interface StatisticsTestPlanMapper {
     int updateByPrimaryKeySelective(StatisticsTestPlan record);
 
     int updateByPrimaryKey(StatisticsTestPlan record);
+
+    void bathInsertStatisticsTestPlan(@Param("statisticsTestPlanList") List<StatisticsTestPlan> statisticsTestPlanList);
+
 }
