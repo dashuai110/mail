@@ -2,10 +2,12 @@ package com.citc.reporting.dao.mapper;
 
 import com.citc.reporting.dao.entity.StatisticsTestPlan;
 import com.citc.reporting.dao.example.StatisticsTestPlanExample;
-import java.util.List;
 import org.apache.ibatis.annotations.Param;
 
+import java.util.List;
+
 public interface StatisticsTestPlanMapper {
+
     long countByExample(StatisticsTestPlanExample example);
 
     int deleteByExample(StatisticsTestPlanExample example);

@@ -49,8 +49,9 @@ public class StatisticsJob {
         try {
             statisticsTestPlanService.execute();
         } catch (Exception e) {
-            log.error("Exception: StatisticsJob.statisticsTestPlan():",e);
+            log.error("Exception: StatisticsJob.statisticsTestPlan():", e);
         }
         log.info("-----------每日统计-测试计划执行信息结束--------------");
     }
+
 }
