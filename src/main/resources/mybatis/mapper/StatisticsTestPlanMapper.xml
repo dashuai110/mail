@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="io.metersphere.base.mapperdb2.StatisticsTestPlanMapper">
-  <resultMap id="BaseResultMap" type="io.metersphere.base.domain.StatisticsTestPlan">
+<mapper namespace="com.citc.reporting.dao.mapper.StatisticsTestPlanMapper">
+  <resultMap id="BaseResultMap" type="com.citc.reporting.dao.entity.StatisticsTestPlan">
     <id column="id" jdbcType="VARCHAR" property="id" />
     <result column="organization_name" jdbcType="VARCHAR" property="organizationName" />
     <result column="project_name" jdbcType="VARCHAR" property="projectName" />
@@ -95,7 +95,7 @@
     success_api_case_rate, success_test_case_rate, success_load_test_rate, skip_test_case_num, 
     issues_num
   </sql>
-  <select id="selectByExample" parameterType="io.metersphere.base.domain.StatisticsTestPlanExample" resultMap="BaseResultMap">
+  <select id="selectByExample" parameterType="com.citc.reporting.dao.example.StatisticsTestPlanExample" resultMap="BaseResultMap">
     select
     <if test="distinct">
       distinct
@@ -110,7 +110,7 @@
     </if>
   </select>
   <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
-    select
+    select 
     <include refid="Base_Column_List" />
     from statistics_test_plan
     where id = #{id,jdbcType=VARCHAR}
@@ -119,13 +119,13 @@
     delete from statistics_test_plan
     where id = #{id,jdbcType=VARCHAR}
   </delete>
-  <delete id="deleteByExample" parameterType="io.metersphere.base.domain.StatisticsTestPlanExample">
+  <delete id="deleteByExample" parameterType="com.citc.reporting.dao.example.StatisticsTestPlanExample">
     delete from statistics_test_plan
     <if test="_parameter != null">
       <include refid="Example_Where_Clause" />
     </if>
   </delete>
-  <insert id="insert" parameterType="io.metersphere.base.domain.StatisticsTestPlan">
+  <insert id="insert" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlan">
     insert into statistics_test_plan (id, organization_name, project_name, 
       test_plan_name, test_plan_report_name, trigger_mode, 
       start_time, end_time, scenario_num, 
@@ -149,7 +149,7 @@
       #{successLoadTestRate,jdbcType=REAL}, #{skipTestCaseNum,jdbcType=INTEGER}, #{issuesNum,jdbcType=INTEGER}
       )
   </insert>
-  <insert id="insertSelective" parameterType="io.metersphere.base.domain.StatisticsTestPlan">
+  <insert id="insertSelective" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlan">
     insert into statistics_test_plan
     <trim prefix="(" suffix=")" suffixOverrides=",">
       <if test="id != null">
@@ -312,7 +312,51 @@
       </if>
     </trim>
   </insert>
-  <select id="countByExample" parameterType="io.metersphere.base.domain.StatisticsTestPlanExample" resultType="java.lang.Long">
+
+    <insert id="bathInsertStatisticsTestPlan">
+      insert into statistics_test_plan
+      (id,organization_name,project_name,test_plan_name,
+      test_plan_report_name,trigger_mode,start_time,end_time,
+      scenario_num,api_case_num,test_case_num,load_test_num,
+      success_scenario_num,success_api_case_num,success_test_case_num,
+      success_load_test_num,failure_scenario_num,failure_api_case_num,
+      failure_test_case_num,failure_load_test_num,success_scenario_rate,
+      success_api_case_rate,success_test_case_rate,success_load_test_rate,
+      skip_test_case_num,issues_num)
+      values
+      <foreach collection="statisticsTestPlanList" item="statisticsTestPlan" separator=",">
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            #{statisticsTestPlan.id,jdbcType=VARCHAR},
+            #{statisticsTestPlan.organizationName,jdbcType=VARCHAR},
+            #{statisticsTestPlan.projectName,jdbcType=VARCHAR},
+            #{statisticsTestPlan.testPlanName,jdbcType=VARCHAR},
+            #{statisticsTestPlan.testPlanReportName,jdbcType=VARCHAR},
+            #{statisticsTestPlan.triggerMode,jdbcType=VARCHAR},
+            #{statisticsTestPlan.startTime,jdbcType=TIMESTAMP},
+            #{statisticsTestPlan.endTime,jdbcType=TIMESTAMP},
+            #{statisticsTestPlan.scenarioNum,jdbcType=INTEGER},
+            #{statisticsTestPlan.apiCaseNum,jdbcType=INTEGER},
+            #{statisticsTestPlan.testCaseNum,jdbcType=INTEGER},
+            #{statisticsTestPlan.loadTestNum,jdbcType=INTEGER},
+            #{statisticsTestPlan.successScenarioNum,jdbcType=INTEGER},
+            #{statisticsTestPlan.successApiCaseNum,jdbcType=INTEGER},
+            #{statisticsTestPlan.successTestCaseNum,jdbcType=INTEGER},
+            #{statisticsTestPlan.successLoadTestNum,jdbcType=INTEGER},
+            #{statisticsTestPlan.failureScenarioNum,jdbcType=INTEGER},
+            #{statisticsTestPlan.failureApiCaseNum,jdbcType=INTEGER},
+            #{statisticsTestPlan.failureTestCaseNum,jdbcType=INTEGER},
+            #{statisticsTestPlan.failureLoadTestNum,jdbcType=INTEGER},
+            #{statisticsTestPlan.successScenarioRate,jdbcType=REAL},
+            #{statisticsTestPlan.successApiCaseRate,jdbcType=REAL},
+            #{statisticsTestPlan.successTestCaseRate,jdbcType=REAL},
+            #{statisticsTestPlan.successLoadTestRate,jdbcType=REAL},
+            #{statisticsTestPlan.skipTestCaseNum,jdbcType=INTEGER},
+            #{statisticsTestPlan.issuesNum,jdbcType=INTEGER},
+        </trim>
+      </foreach>
+    </insert>
+
+    <select id="countByExample" parameterType="com.citc.reporting.dao.example.StatisticsTestPlanExample" resultType="java.lang.Long">
     select count(*) from statistics_test_plan
     <if test="_parameter != null">
       <include refid="Example_Where_Clause" />
@@ -407,36 +451,36 @@
   <update id="updateByExample" parameterType="map">
     update statistics_test_plan
     set id = #{record.id,jdbcType=VARCHAR},
-    organization_name = #{record.organizationName,jdbcType=VARCHAR},
-    project_name = #{record.projectName,jdbcType=VARCHAR},
-    test_plan_name = #{record.testPlanName,jdbcType=VARCHAR},
-    test_plan_report_name = #{record.testPlanReportName,jdbcType=VARCHAR},
-    trigger_mode = #{record.triggerMode,jdbcType=VARCHAR},
-    start_time = #{record.startTime,jdbcType=TIMESTAMP},
-    end_time = #{record.endTime,jdbcType=TIMESTAMP},
-    scenario_num = #{record.scenarioNum,jdbcType=INTEGER},
-    api_case_num = #{record.apiCaseNum,jdbcType=INTEGER},
-    test_case_num = #{record.testCaseNum,jdbcType=INTEGER},
-    load_test_num = #{record.loadTestNum,jdbcType=INTEGER},
-    success_scenario_num = #{record.successScenarioNum,jdbcType=INTEGER},
-    success_api_case_num = #{record.successApiCaseNum,jdbcType=INTEGER},
-    success_test_case_num = #{record.successTestCaseNum,jdbcType=INTEGER},
-    success_load_test_num = #{record.successLoadTestNum,jdbcType=INTEGER},
-    failure_scenario_num = #{record.failureScenarioNum,jdbcType=INTEGER},
-    failure_api_case_num = #{record.failureApiCaseNum,jdbcType=INTEGER},
-    failure_test_case_num = #{record.failureTestCaseNum,jdbcType=INTEGER},
-    failure_load_test_num = #{record.failureLoadTestNum,jdbcType=INTEGER},
-    success_scenario_rate = #{record.successScenarioRate,jdbcType=REAL},
-    success_api_case_rate = #{record.successApiCaseRate,jdbcType=REAL},
-    success_test_case_rate = #{record.successTestCaseRate,jdbcType=REAL},
-    success_load_test_rate = #{record.successLoadTestRate,jdbcType=REAL},
-    skip_test_case_num = #{record.skipTestCaseNum,jdbcType=INTEGER},
-    issues_num = #{record.issuesNum,jdbcType=INTEGER}
+      organization_name = #{record.organizationName,jdbcType=VARCHAR},
+      project_name = #{record.projectName,jdbcType=VARCHAR},
+      test_plan_name = #{record.testPlanName,jdbcType=VARCHAR},
+      test_plan_report_name = #{record.testPlanReportName,jdbcType=VARCHAR},
+      trigger_mode = #{record.triggerMode,jdbcType=VARCHAR},
+      start_time = #{record.startTime,jdbcType=TIMESTAMP},
+      end_time = #{record.endTime,jdbcType=TIMESTAMP},
+      scenario_num = #{record.scenarioNum,jdbcType=INTEGER},
+      api_case_num = #{record.apiCaseNum,jdbcType=INTEGER},
+      test_case_num = #{record.testCaseNum,jdbcType=INTEGER},
+      load_test_num = #{record.loadTestNum,jdbcType=INTEGER},
+      success_scenario_num = #{record.successScenarioNum,jdbcType=INTEGER},
+      success_api_case_num = #{record.successApiCaseNum,jdbcType=INTEGER},
+      success_test_case_num = #{record.successTestCaseNum,jdbcType=INTEGER},
+      success_load_test_num = #{record.successLoadTestNum,jdbcType=INTEGER},
+      failure_scenario_num = #{record.failureScenarioNum,jdbcType=INTEGER},
+      failure_api_case_num = #{record.failureApiCaseNum,jdbcType=INTEGER},
+      failure_test_case_num = #{record.failureTestCaseNum,jdbcType=INTEGER},
+      failure_load_test_num = #{record.failureLoadTestNum,jdbcType=INTEGER},
+      success_scenario_rate = #{record.successScenarioRate,jdbcType=REAL},
+      success_api_case_rate = #{record.successApiCaseRate,jdbcType=REAL},
+      success_test_case_rate = #{record.successTestCaseRate,jdbcType=REAL},
+      success_load_test_rate = #{record.successLoadTestRate,jdbcType=REAL},
+      skip_test_case_num = #{record.skipTestCaseNum,jdbcType=INTEGER},
+      issues_num = #{record.issuesNum,jdbcType=INTEGER}
     <if test="_parameter != null">
       <include refid="Update_By_Example_Where_Clause" />
     </if>
   </update>
-  <update id="updateByPrimaryKeySelective" parameterType="io.metersphere.base.domain.StatisticsTestPlan">
+  <update id="updateByPrimaryKeySelective" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlan">
     update statistics_test_plan
     <set>
       <if test="organizationName != null">
@@ -517,7 +561,7 @@
     </set>
     where id = #{id,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="io.metersphere.base.domain.StatisticsTestPlan">
+  <update id="updateByPrimaryKey" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlan">
     update statistics_test_plan
     set organization_name = #{organizationName,jdbcType=VARCHAR},
       project_name = #{projectName,jdbcType=VARCHAR},
