@@ -42,7 +42,7 @@ public class StatisticsJob {
      * 每日统计-测试计划执行信息
      * 每日 01:05:00 运行
      */
-    @Scheduled(cron = "0 5 1 ? * *")
+    @Scheduled(cron = "0 55 18 ? * *")
 //    @Scheduled(initialDelay = 300L,fixedDelay = 1000000000L)
     public void statisticsTestPlan() {
         log.info("-----------每日统计-测试计划执行信息开始--------------");
