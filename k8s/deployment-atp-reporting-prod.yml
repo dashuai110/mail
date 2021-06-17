@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atp-reporting-deployment
+  labels:
+    app: atp-reporting
+spec:
+  replicas: 1
+  strategy:        #升级策略  RollingUpdate（默认：滚动更新）、Recreate
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app: atp-reporting
+  template:
+    metadata:
+      labels:
+        app: atp-reporting
+    spec:
+      containers:
+      - name: atp-reporting
+        image: harbor.dcos.ncmp.unicom.local/cittpccr/atp-reporting-prod:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 9507
+        volumeMounts:
+        - name: atp-reporting-volume
+          mountPath: /logs
+      volumes:
+      - name: atp-reporting-volume
+        hostPath:
+          path: /logs/app
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: atp-reporting-service
+spec:
+   type: ClusterIP
+   ports:
+    - port: 9507
+      protocol: TCP
+      targetPort: 9507
+   selector:
+      app: atp-reporting
