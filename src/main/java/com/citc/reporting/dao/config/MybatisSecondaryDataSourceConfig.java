@@ -6,12 +6,14 @@ import org.mybatis.spring.SqlSessionTemplate;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
 import javax.sql.DataSource;
 
 /**
  * @author zhangfx zhangfx95@dimpt.com
  */
+@Configuration
 @MapperScan(basePackages = "com.citc.reporting.dao.mapper.secondary", sqlSessionFactoryRef = "sqlSessionFactorySecondary")
 public class MybatisSecondaryDataSourceConfig {
 
