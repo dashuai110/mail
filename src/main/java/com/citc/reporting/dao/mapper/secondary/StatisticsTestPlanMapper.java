@@ -1,4 +1,4 @@
-package com.citc.reporting.dao.mapper;
+package com.citc.reporting.dao.mapper.secondary;
 
 import com.citc.reporting.dao.entity.StatisticsTestPlan;
 import com.citc.reporting.dao.example.StatisticsTestPlanExample;

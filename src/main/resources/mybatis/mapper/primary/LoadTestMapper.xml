@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.citc.reporting.dao.mapper.LoadTestMapper">
+<mapper namespace="com.citc.reporting.dao.mapper.primary.LoadTestMapper">
   <resultMap id="BaseResultMap" type="com.citc.reporting.dao.entity.LoadTest">
     <id column="id" jdbcType="VARCHAR" property="id" />
     <result column="project_id" jdbcType="VARCHAR" property="projectId" />
