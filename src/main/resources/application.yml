@@ -15,4 +15,4 @@ server:
 
 mybatis:
   type-aliases-package: com.citc.reporting.dao.entity
-  mapper-locations: classpath:mybatis/mapper/*.xml
+  mapper-locations: classpath:mybatis/mapper/**/*.xml

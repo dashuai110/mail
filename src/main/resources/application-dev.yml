@@ -9,7 +9,14 @@ logging:
 
 spring:
   datasource:
-    url: jdbc:mysql://cittpdev-mysql-mysqlha-0.cittpdev-mysql-mysqlha:3306/temporary_data?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
-    username: root
-    password: root
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    primary:
+      jdbc-url: jdbc:mysql://cittpdev-mysql-mysqlha-0.cittpdev-mysql-mysqlha:3306/metersphere?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      username: root
+      password: root
+      driver-class-name: com.mysql.cj.jdbc.Driver
+  secondary:
+    primary:
+      jdbc-url: jdbc:mysql://cittpdev-mysql-mysqlha-0.cittpdev-mysql-mysqlha:3306/temporary_data?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      username: root
+      password: root
+      driver-class-name: com.mysql.cj.jdbc.Driver
