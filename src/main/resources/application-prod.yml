@@ -2,7 +2,34 @@ logging:
   file:
     path: ${java.io.tmpdir}/logs
   level:
-    com.citc: info
-    com.netflix: error
-    org.hibernate: error
-    org.springframework: error
+    com.citc: DEBUG
+    com.netflix: WARN
+    org.hibernate: INFO
+    org.springframework: INFO
+
+spring:
+  datasource:
+    url: jdbc:mysql://11.254.144.71:3306/temporary_data?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: cittpuser
+    password: LyKzueGsIg51aF@#
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  kafka:
+    properties:
+      security:
+        protocol: ${kafka.security-protocol}
+      sasl:
+        mechanism: ${kafka.sasl-mechanism}
+        jaas:
+          config: ${kafka.sasl-jaas-config}
+  cloud:
+    nacos:
+      discovery:
+        server-addr: nacos-server-service:8848
+kafka:
+  bootstrap-servers: 172.24.128.75:32089,172.24.128.74:32089,172.24.128.73:32089
+  security-protocol: SASL_PLAINTEXT
+  sasl-mechanism: SCRAM-SHA-256
+  sasl-jaas-config: org.apache.kafka.common.security.scram.ScramLoginModule required username="cittppro-kafka" password="jwfusa!Hq@L2LyIX";
+mocker:
+  server:
+    domain: http://172.24.131.173:18850
