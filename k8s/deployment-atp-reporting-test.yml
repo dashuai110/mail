@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
       - name: atp-reporting
-        image: harbor.dcos.ncmp.unicom.local/cittpccr/atp-reporting-test:latest
+        image: harbor.dcos.ncmp.unicom.local/cittpccr/atp-reporting-test:#{Build.BuildNumber}#
         imagePullPolicy: Always
         ports:
         - containerPort: 9507
