@@ -4,11 +4,13 @@ import com.citc.reporting.dao.entity.Organization;
 import com.citc.reporting.dao.entity.Project;
 import com.citc.reporting.dao.entity.StatisticsProjectInfo;
 import com.citc.reporting.dao.entity.Workspace;
+import com.citc.reporting.dao.example.ApiDefinitionExample;
 import com.citc.reporting.dao.example.ApiScenarioExample;
 import com.citc.reporting.dao.example.ApiTestCaseExample;
 import com.citc.reporting.dao.example.LoadTestExample;
 import com.citc.reporting.dao.example.TestCaseExample;
 import com.citc.reporting.dao.example.TestPlanExample;
+import com.citc.reporting.dao.mapper.primary.ApiDefinitionMapper;
 import com.citc.reporting.dao.mapper.primary.ApiScenarioMapper;
 import com.citc.reporting.dao.mapper.primary.ApiTestCaseMapper;
 import com.citc.reporting.dao.mapper.primary.LoadTestMapper;
@@ -60,6 +62,9 @@ public class StatisticsProjectInfoService {
     @Resource
     private OrganizationMapper organizationMapper;
 
+    @Resource
+    private ApiDefinitionMapper apiDefinitionMapper;
+
     private static final int BATH_INSERT_NUM = 100;
 
     /**
@@ -92,6 +97,7 @@ public class StatisticsProjectInfoService {
             projectDTO.setId(project.getId());
             projectDTO.setName(project.getName());
             projectDTO.setOrganizationName(organizationName);
+            projectDTO.setOrganizationId(organizationId);
             projectList.add(projectDTO);
         }
 
@@ -105,6 +111,9 @@ public class StatisticsProjectInfoService {
             statisticsProjectInfo.setProjectName(projectDTO.getName());
             //存组织名称
             statisticsProjectInfo.setOrganizationName(projectDTO.getOrganizationName());
+            //存项目id和组织id
+            statisticsProjectInfo.setProjectId(projectDTO.getId());
+            statisticsProjectInfo.setOrganizationId(projectDTO.getOrganizationId());
             //存测试计划数量
             TestPlanExample testPlanExample = new TestPlanExample();
             testPlanExample.createCriteria().andProjectIdEqualTo(projectDTO.getId());
@@ -127,9 +136,14 @@ public class StatisticsProjectInfoService {
             statisticsProjectInfo.setApiCaseNum((int) apiTestCaseNum);
             //存场景数量
             ApiScenarioExample apiScenarioExample = new ApiScenarioExample();
-            apiScenarioExample.createCriteria().andProjectIdEqualTo(projectDTO.getId());
+            apiScenarioExample.createCriteria().andProjectIdEqualTo(projectDTO.getId()).andStatusNotEqualTo("Trash");
             long apiScenarioNum = apiScenarioMapper.countByExample(apiScenarioExample);
             statisticsProjectInfo.setScenarioNum((int) apiScenarioNum);
+            //存接口数量
+            ApiDefinitionExample apiDefinitionExample = new ApiDefinitionExample();
+            apiDefinitionExample.createCriteria().andProjectIdEqualTo(projectDTO.getId()).andStatusNotEqualTo("Trash");
+            long apiDefinitionNum = apiDefinitionMapper.countByExample(apiDefinitionExample);
+            statisticsProjectInfo.setApiDefinitionNum((int) apiDefinitionNum);
             //添加这条数据到集合中
             statisticsProjectInfoList.add(statisticsProjectInfo);
         }

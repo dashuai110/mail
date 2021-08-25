@@ -29,6 +29,8 @@ public class ProjectDTO {
 
     private String zentaoId;
 
+    private String organizationId;
+
     private boolean repeatable;
 
 }

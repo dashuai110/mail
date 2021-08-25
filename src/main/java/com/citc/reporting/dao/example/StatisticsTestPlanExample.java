@@ -645,6 +645,66 @@ public class StatisticsTestPlanExample {
             return (Criteria) this;
         }
 
+        public Criteria andApiDefinitionNumIsNull() {
+            addCriterion("api_definition_num is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiDefinitionNumIsNotNull() {
+            addCriterion("api_definition_num is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiDefinitionNumEqualTo(Integer value) {
+            addCriterion("api_definition_num =", value, "apiDefinitionNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiDefinitionNumNotEqualTo(Integer value) {
+            addCriterion("api_definition_num <>", value, "apiDefinitionNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiDefinitionNumGreaterThan(Integer value) {
+            addCriterion("api_definition_num >", value, "apiDefinitionNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiDefinitionNumGreaterThanOrEqualTo(Integer value) {
+            addCriterion("api_definition_num >=", value, "apiDefinitionNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiDefinitionNumLessThan(Integer value) {
+            addCriterion("api_definition_num <", value, "apiDefinitionNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiDefinitionNumLessThanOrEqualTo(Integer value) {
+            addCriterion("api_definition_num <=", value, "apiDefinitionNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiDefinitionNumIn(List<Integer> values) {
+            addCriterion("api_definition_num in", values, "apiDefinitionNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiDefinitionNumNotIn(List<Integer> values) {
+            addCriterion("api_definition_num not in", values, "apiDefinitionNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiDefinitionNumBetween(Integer value1, Integer value2) {
+            addCriterion("api_definition_num between", value1, value2, "apiDefinitionNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiDefinitionNumNotBetween(Integer value1, Integer value2) {
+            addCriterion("api_definition_num not between", value1, value2, "apiDefinitionNum");
+            return (Criteria) this;
+        }
+
         public Criteria andScenarioNumIsNull() {
             addCriterion("scenario_num is null");
             return (Criteria) this;
@@ -1722,6 +1782,146 @@ public class StatisticsTestPlanExample {
 
         public Criteria andIssuesNumNotBetween(Integer value1, Integer value2) {
             addCriterion("issues_num not between", value1, value2, "issuesNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andOrganizationIdIsNull() {
+            addCriterion("organization_id is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andOrganizationIdIsNotNull() {
+            addCriterion("organization_id is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andOrganizationIdEqualTo(String value) {
+            addCriterion("organization_id =", value, "organizationId");
+            return (Criteria) this;
+        }
+
+        public Criteria andOrganizationIdNotEqualTo(String value) {
+            addCriterion("organization_id <>", value, "organizationId");
+            return (Criteria) this;
+        }
+
+        public Criteria andOrganizationIdGreaterThan(String value) {
+            addCriterion("organization_id >", value, "organizationId");
+            return (Criteria) this;
+        }
+
+        public Criteria andOrganizationIdGreaterThanOrEqualTo(String value) {
+            addCriterion("organization_id >=", value, "organizationId");
+            return (Criteria) this;
+        }
+
+        public Criteria andOrganizationIdLessThan(String value) {
+            addCriterion("organization_id <", value, "organizationId");
+            return (Criteria) this;
+        }
+
+        public Criteria andOrganizationIdLessThanOrEqualTo(String value) {
+            addCriterion("organization_id <=", value, "organizationId");
+            return (Criteria) this;
+        }
+
+        public Criteria andOrganizationIdLike(String value) {
+            addCriterion("organization_id like", value, "organizationId");
+            return (Criteria) this;
+        }
+
+        public Criteria andOrganizationIdNotLike(String value) {
+            addCriterion("organization_id not like", value, "organizationId");
+            return (Criteria) this;
+        }
+
+        public Criteria andOrganizationIdIn(List<String> values) {
+            addCriterion("organization_id in", values, "organizationId");
+            return (Criteria) this;
+        }
+
+        public Criteria andOrganizationIdNotIn(List<String> values) {
+            addCriterion("organization_id not in", values, "organizationId");
+            return (Criteria) this;
+        }
+
+        public Criteria andOrganizationIdBetween(String value1, String value2) {
+            addCriterion("organization_id between", value1, value2, "organizationId");
+            return (Criteria) this;
+        }
+
+        public Criteria andOrganizationIdNotBetween(String value1, String value2) {
+            addCriterion("organization_id not between", value1, value2, "organizationId");
+            return (Criteria) this;
+        }
+
+        public Criteria andProjectIdIsNull() {
+            addCriterion("project_id is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andProjectIdIsNotNull() {
+            addCriterion("project_id is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andProjectIdEqualTo(String value) {
+            addCriterion("project_id =", value, "projectId");
+            return (Criteria) this;
+        }
+
+        public Criteria andProjectIdNotEqualTo(String value) {
+            addCriterion("project_id <>", value, "projectId");
+            return (Criteria) this;
+        }
+
+        public Criteria andProjectIdGreaterThan(String value) {
+            addCriterion("project_id >", value, "projectId");
+            return (Criteria) this;
+        }
+
+        public Criteria andProjectIdGreaterThanOrEqualTo(String value) {
+            addCriterion("project_id >=", value, "projectId");
+            return (Criteria) this;
+        }
+
+        public Criteria andProjectIdLessThan(String value) {
+            addCriterion("project_id <", value, "projectId");
+            return (Criteria) this;
+        }
+
+        public Criteria andProjectIdLessThanOrEqualTo(String value) {
+            addCriterion("project_id <=", value, "projectId");
+            return (Criteria) this;
+        }
+
+        public Criteria andProjectIdLike(String value) {
+            addCriterion("project_id like", value, "projectId");
+            return (Criteria) this;
+        }
+
+        public Criteria andProjectIdNotLike(String value) {
+            addCriterion("project_id not like", value, "projectId");
+            return (Criteria) this;
+        }
+
+        public Criteria andProjectIdIn(List<String> values) {
+            addCriterion("project_id in", values, "projectId");
+            return (Criteria) this;
+        }
+
+        public Criteria andProjectIdNotIn(List<String> values) {
+            addCriterion("project_id not in", values, "projectId");
+            return (Criteria) this;
+        }
+
+        public Criteria andProjectIdBetween(String value1, String value2) {
+            addCriterion("project_id between", value1, value2, "projectId");
+            return (Criteria) this;
+        }
+
+        public Criteria andProjectIdNotBetween(String value1, String value2) {
+            addCriterion("project_id not between", value1, value2, "projectId");
             return (Criteria) this;
         }
     }

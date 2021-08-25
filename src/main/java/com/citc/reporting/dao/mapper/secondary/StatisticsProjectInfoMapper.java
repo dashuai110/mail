@@ -1,8 +1,10 @@
 package com.citc.reporting.dao.mapper.secondary;
 
 import com.citc.reporting.dao.entity.StatisticsProjectInfo;
-import com.citc.reporting.dao.example.StatisticsProjectInfoExample;
+
 import java.util.List;
+
+import com.citc.reporting.dao.example.StatisticsProjectInfoExample;
 import org.apache.ibatis.annotations.Param;
 
 public interface StatisticsProjectInfoMapper {

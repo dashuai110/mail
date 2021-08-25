@@ -40,10 +40,9 @@ public class StatisticsJob {
 
     /**
      * 每日统计-测试计划执行信息
-     * 每日 01:05:00 运行
+     * 每日 01:20:00 运行
      */
-    @Scheduled(cron = "0 5 1 ? * *")
-//    @Scheduled(initialDelay = 300L,fixedDelay = 1000000000L)
+    @Scheduled(cron = "0 20 1 ? * *")
     public void statisticsTestPlan() {
         log.info("-----------每日统计-测试计划执行信息开始--------------");
         try {
