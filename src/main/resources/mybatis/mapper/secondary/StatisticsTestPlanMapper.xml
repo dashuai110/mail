@@ -31,6 +31,7 @@
     <result column="issues_num" jdbcType="INTEGER" property="issuesNum" />
     <result column="organization_id" jdbcType="VARCHAR" property="organizationId" />
     <result column="project_id" jdbcType="VARCHAR" property="projectId" />
+    <result column="create_time" jdbcType="BIGINT" property="createTime" />
   </resultMap>
   <sql id="Example_Where_Clause">
     <where>
@@ -96,7 +97,8 @@
     load_test_num, success_scenario_num, success_api_case_num, success_test_case_num, 
     success_load_test_num, failure_scenario_num, failure_api_case_num, failure_test_case_num, 
     failure_load_test_num, success_scenario_rate, success_api_case_rate, success_test_case_rate, 
-    success_load_test_rate, skip_test_case_num, issues_num, organization_id, project_id
+    success_load_test_rate, skip_test_case_num, issues_num, organization_id, project_id, 
+    create_time
   </sql>
   <select id="selectByExample" parameterType="com.citc.reporting.dao.example.StatisticsTestPlanExample" resultMap="BaseResultMap">
     select
@@ -139,7 +141,8 @@
       failure_test_case_num, failure_load_test_num, 
       success_scenario_rate, success_api_case_rate, success_test_case_rate, 
       success_load_test_rate, skip_test_case_num, issues_num, 
-      organization_id, project_id)
+      organization_id, project_id, create_time
+      )
     values (#{id,jdbcType=VARCHAR}, #{organizationName,jdbcType=VARCHAR}, #{projectName,jdbcType=VARCHAR}, 
       #{testPlanName,jdbcType=VARCHAR}, #{testPlanReportName,jdbcType=VARCHAR}, #{triggerMode,jdbcType=VARCHAR}, 
       #{startTime,jdbcType=TIMESTAMP}, #{endTime,jdbcType=TIMESTAMP}, #{apiDefinitionNum,jdbcType=INTEGER}, 
@@ -150,7 +153,8 @@
       #{failureTestCaseNum,jdbcType=INTEGER}, #{failureLoadTestNum,jdbcType=INTEGER}, 
       #{successScenarioRate,jdbcType=REAL}, #{successApiCaseRate,jdbcType=REAL}, #{successTestCaseRate,jdbcType=REAL}, 
       #{successLoadTestRate,jdbcType=REAL}, #{skipTestCaseNum,jdbcType=INTEGER}, #{issuesNum,jdbcType=INTEGER}, 
-      #{organizationId,jdbcType=VARCHAR}, #{projectId,jdbcType=VARCHAR})
+      #{organizationId,jdbcType=VARCHAR}, #{projectId,jdbcType=VARCHAR}, #{createTime,jdbcType=BIGINT}
+      )
   </insert>
   <insert id="insertSelective" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlan">
     insert into statistics_test_plan
@@ -242,6 +246,9 @@
       <if test="projectId != null">
         project_id,
       </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
     </trim>
     <trim prefix="values (" suffix=")" suffixOverrides=",">
       <if test="id != null">
@@ -331,6 +338,9 @@
       <if test="projectId != null">
         #{projectId,jdbcType=VARCHAR},
       </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=BIGINT},
+      </if>
     </trim>
   </insert>
 
@@ -343,7 +353,8 @@
       success_load_test_num,failure_scenario_num,failure_api_case_num,
       failure_test_case_num,failure_load_test_num,success_scenario_rate,
       success_api_case_rate,success_test_case_rate,success_load_test_rate,
-      skip_test_case_num,issues_num,organization_id,project_id,api_definition_num)
+      skip_test_case_num,issues_num,organization_id,project_id,api_definition_num,
+      create_time)
       values
       <foreach collection="statisticsTestPlanList" item="statisticsTestPlan" separator=",">
         <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -376,6 +387,7 @@
             #{organizationId,jdbcType=VARCHAR},
             #{projectId,jdbcType=VARCHAR},
             #{apiDefinitionNum,jdbcType=INTEGER},
+            #{createTime,jdbcType=BIGINT},
         </trim>
       </foreach>
     </insert>
@@ -470,6 +482,15 @@
       <if test="record.issuesNum != null">
         issues_num = #{record.issuesNum,jdbcType=INTEGER},
       </if>
+      <if test="record.organizationId != null">
+        organization_id = #{record.organizationId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.projectId != null">
+        project_id = #{record.projectId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.createTime != null">
+        create_time = #{record.createTime,jdbcType=BIGINT},
+      </if>
     </set>
     <if test="_parameter != null">
       <include refid="Update_By_Example_Where_Clause" />
@@ -503,7 +524,10 @@
       success_test_case_rate = #{record.successTestCaseRate,jdbcType=REAL},
       success_load_test_rate = #{record.successLoadTestRate,jdbcType=REAL},
       skip_test_case_num = #{record.skipTestCaseNum,jdbcType=INTEGER},
-      issues_num = #{record.issuesNum,jdbcType=INTEGER}
+      issues_num = #{record.issuesNum,jdbcType=INTEGER},
+      organization_id = #{record.organizationId,jdbcType=VARCHAR},
+      project_id = #{record.projectId,jdbcType=VARCHAR},
+      create_time = #{record.createTime,jdbcType=BIGINT}
     <if test="_parameter != null">
       <include refid="Update_By_Example_Where_Clause" />
     </if>
@@ -589,6 +613,15 @@
       <if test="issuesNum != null">
         issues_num = #{issuesNum,jdbcType=INTEGER},
       </if>
+      <if test="organizationId != null">
+        organization_id = #{organizationId,jdbcType=VARCHAR},
+      </if>
+      <if test="projectId != null">
+        project_id = #{projectId,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=BIGINT},
+      </if>
     </set>
     where id = #{id,jdbcType=VARCHAR}
   </update>
@@ -619,7 +652,10 @@
       success_test_case_rate = #{successTestCaseRate,jdbcType=REAL},
       success_load_test_rate = #{successLoadTestRate,jdbcType=REAL},
       skip_test_case_num = #{skipTestCaseNum,jdbcType=INTEGER},
-      issues_num = #{issuesNum,jdbcType=INTEGER}
+      issues_num = #{issuesNum,jdbcType=INTEGER},
+      organization_id = #{organizationId,jdbcType=VARCHAR},
+      project_id = #{projectId,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=BIGINT}
     where id = #{id,jdbcType=VARCHAR}
   </update>
 </mapper>

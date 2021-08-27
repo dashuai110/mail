@@ -306,6 +306,7 @@ public class StatisticsTestPlanService {
             //创建项目中-关联测试计划-关联api,case执行数量的集合
             Set<String> uniqueApiSet = new HashSet<>();
             Set<String> uniqueCaseSet = new HashSet<>();
+            List<String> scenarioList = new ArrayList<>();
             //查询该项目下所有的case信息
             ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
             apiTestCaseExample.createCriteria().andProjectIdEqualTo(projectDTO.getId());
@@ -328,6 +329,7 @@ public class StatisticsTestPlanService {
             //设置组织id项目id
             statisticsTestPlan.setOrganizationId(projectDTO.getOrganizationId());
             statisticsTestPlan.setProjectId(projectDTO.getId());
+            statisticsTestPlan.setCreateTime(System.currentTimeMillis());
 
             for (TestPlan testPlan : testPlanList) {
                 //根据测试计划id 分页查询一天内新增的测试报告信息
@@ -348,7 +350,7 @@ public class StatisticsTestPlanService {
                     if (CollectionUtils.isNotEmpty(testPlanReportList)) {
                         for (TestPlanReport testPlanReport : testPlanReportList) {
                             //设置测试计划关联的场景中api及case数量
-                            setScenarioRelevanceApiAndCaseNum(testPlanReport,uniqueApiSet,uniqueCaseSet,caseMap);
+                            setScenarioRelevanceApiAndCaseNum(testPlanReport,uniqueApiSet,uniqueCaseSet,caseMap,scenarioList);
                         }
                     }
                 }
@@ -364,6 +366,11 @@ public class StatisticsTestPlanService {
             }else {
                 statisticsTestPlan.setApiCaseNum(0);
             }
+            if (CollectionUtils.isNotEmpty(scenarioList)){
+                statisticsTestPlan.setScenarioNum(scenarioList.size());
+            }else {
+                statisticsTestPlan.setScenarioNum(0);
+            }
             statisticsTestPlanMapper.insert(statisticsTestPlan);
         }
     }
@@ -375,7 +382,7 @@ public class StatisticsTestPlanService {
      * @param uniqueCaseSet  case接口集合
      * @param caseMap   接口用例集合
      */
-    private void setScenarioRelevanceApiAndCaseNum(TestPlanReport testPlanReport, Set<String> uniqueApiSet, Set<String> uniqueCaseSet, Map<String,String> caseMap) {
+    private void setScenarioRelevanceApiAndCaseNum(TestPlanReport testPlanReport, Set<String> uniqueApiSet, Set<String> uniqueCaseSet, Map<String,String> caseMap,List<String> scenarioList) {
         TestPlanApiScenarioExample testPlanApiScenarioExample = new TestPlanApiScenarioExample();
         testPlanApiScenarioExample.createCriteria().andTestPlanIdEqualTo(testPlanReport.getTestPlanId());
         List<TestPlanApiScenario> testPlanApiScenarios = testPlanApiScenarioMapper.selectByExample(testPlanApiScenarioExample);
@@ -383,6 +390,12 @@ public class StatisticsTestPlanService {
             for (TestPlanApiScenario testPlanApiScenario : testPlanApiScenarios) {
                 //查询测试计划关联场景的详细信息
                 ApiScenario apiScenario = apiScenarioMapper.selectByPrimaryKey(testPlanApiScenario.getApiScenarioId());
+                //记录场景信息
+                if (apiScenario == null){
+                    continue;
+                }
+                scenarioList.add(apiScenario.getId());
+                //获取场景中关联的api和case
                 String scenarioDefinition = apiScenario.getScenarioDefinition();
                 JSONObject element = JSON.parseObject(scenarioDefinition);
                 if (element != null && StringUtils.isNotEmpty(element.getString("hashTree"))){

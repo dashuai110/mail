@@ -27,7 +27,7 @@ public class StatisticsJob {
      * 每日统计-项目信息
      * 每日 01:00:00 运行
      */
-    @Scheduled(cron = "0 0 1 ? * *")
+    @Scheduled(cron = "0 0 13 * * ?")
     public void statisticsProjectInfo() {
         log.info("-----------每日统计-项目信息开始--------------");
         try {
@@ -42,7 +42,7 @@ public class StatisticsJob {
      * 每日统计-测试计划执行信息
      * 每日 01:20:00 运行
      */
-    @Scheduled(cron = "0 20 1 ? * *")
+    @Scheduled(cron = "0 10 13 * * ?")
     public void statisticsTestPlan() {
         log.info("-----------每日统计-测试计划执行信息开始--------------");
         try {

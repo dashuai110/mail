@@ -62,6 +62,8 @@ public class StatisticsTestPlan implements Serializable {
 
     private String projectId;
 
+    private Long createTime;
+
     private static final long serialVersionUID = 1L;
 
     public String getId() {
@@ -296,6 +298,14 @@ public class StatisticsTestPlan implements Serializable {
         this.projectId = projectId == null ? null : projectId.trim();
     }
 
+    public Long getCreateTime() {
+        return createTime;
+    }
+
+    public void setCreateTime(Long createTime) {
+        this.createTime = createTime;
+    }
+
     @Override
     public boolean equals(Object that) {
         if (this == that) {
@@ -336,7 +346,8 @@ public class StatisticsTestPlan implements Serializable {
             && (this.getSkipTestCaseNum() == null ? other.getSkipTestCaseNum() == null : this.getSkipTestCaseNum().equals(other.getSkipTestCaseNum()))
             && (this.getIssuesNum() == null ? other.getIssuesNum() == null : this.getIssuesNum().equals(other.getIssuesNum()))
             && (this.getOrganizationId() == null ? other.getOrganizationId() == null : this.getOrganizationId().equals(other.getOrganizationId()))
-            && (this.getProjectId() == null ? other.getProjectId() == null : this.getProjectId().equals(other.getProjectId()));
+            && (this.getProjectId() == null ? other.getProjectId() == null : this.getProjectId().equals(other.getProjectId()))
+            && (this.getCreateTime() == null ? other.getCreateTime() == null : this.getCreateTime().equals(other.getCreateTime()));
     }
 
     @Override
@@ -372,6 +383,7 @@ public class StatisticsTestPlan implements Serializable {
         result = prime * result + ((getIssuesNum() == null) ? 0 : getIssuesNum().hashCode());
         result = prime * result + ((getOrganizationId() == null) ? 0 : getOrganizationId().hashCode());
         result = prime * result + ((getProjectId() == null) ? 0 : getProjectId().hashCode());
+        result = prime * result + ((getCreateTime() == null) ? 0 : getCreateTime().hashCode());
         return result;
     }
 }
