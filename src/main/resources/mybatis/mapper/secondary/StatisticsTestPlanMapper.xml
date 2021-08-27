@@ -10,6 +10,7 @@
     <result column="trigger_mode" jdbcType="VARCHAR" property="triggerMode" />
     <result column="start_time" jdbcType="TIMESTAMP" property="startTime" />
     <result column="end_time" jdbcType="TIMESTAMP" property="endTime" />
+    <result column="test_plan_num" jdbcType="INTEGER" property="testPlanNum" />
     <result column="api_definition_num" jdbcType="INTEGER" property="apiDefinitionNum" />
     <result column="scenario_num" jdbcType="INTEGER" property="scenarioNum" />
     <result column="api_case_num" jdbcType="INTEGER" property="apiCaseNum" />
@@ -93,8 +94,8 @@
   </sql>
   <sql id="Base_Column_List">
     id, organization_name, project_name, test_plan_name, test_plan_report_name, trigger_mode, 
-    start_time, end_time, api_definition_num, scenario_num, api_case_num, test_case_num, 
-    load_test_num, success_scenario_num, success_api_case_num, success_test_case_num, 
+    start_time, end_time, test_plan_num, api_definition_num, scenario_num, api_case_num, 
+    test_case_num, load_test_num, success_scenario_num, success_api_case_num, success_test_case_num, 
     success_load_test_num, failure_scenario_num, failure_api_case_num, failure_test_case_num, 
     failure_load_test_num, success_scenario_rate, success_api_case_rate, success_test_case_rate, 
     success_load_test_rate, skip_test_case_num, issues_num, organization_id, project_id, 
@@ -133,28 +134,28 @@
   <insert id="insert" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlan">
     insert into statistics_test_plan (id, organization_name, project_name, 
       test_plan_name, test_plan_report_name, trigger_mode, 
-      start_time, end_time, api_definition_num, 
-      scenario_num, api_case_num, test_case_num, 
-      load_test_num, success_scenario_num, success_api_case_num, 
-      success_test_case_num, success_load_test_num, 
-      failure_scenario_num, failure_api_case_num, 
-      failure_test_case_num, failure_load_test_num, 
-      success_scenario_rate, success_api_case_rate, success_test_case_rate, 
-      success_load_test_rate, skip_test_case_num, issues_num, 
-      organization_id, project_id, create_time
-      )
+      start_time, end_time, test_plan_num, 
+      api_definition_num, scenario_num, api_case_num, 
+      test_case_num, load_test_num, success_scenario_num, 
+      success_api_case_num, success_test_case_num, 
+      success_load_test_num, failure_scenario_num, 
+      failure_api_case_num, failure_test_case_num, 
+      failure_load_test_num, success_scenario_rate, success_api_case_rate, 
+      success_test_case_rate, success_load_test_rate, skip_test_case_num, 
+      issues_num, organization_id, project_id, 
+      create_time)
     values (#{id,jdbcType=VARCHAR}, #{organizationName,jdbcType=VARCHAR}, #{projectName,jdbcType=VARCHAR}, 
       #{testPlanName,jdbcType=VARCHAR}, #{testPlanReportName,jdbcType=VARCHAR}, #{triggerMode,jdbcType=VARCHAR}, 
-      #{startTime,jdbcType=TIMESTAMP}, #{endTime,jdbcType=TIMESTAMP}, #{apiDefinitionNum,jdbcType=INTEGER}, 
-      #{scenarioNum,jdbcType=INTEGER}, #{apiCaseNum,jdbcType=INTEGER}, #{testCaseNum,jdbcType=INTEGER}, 
-      #{loadTestNum,jdbcType=INTEGER}, #{successScenarioNum,jdbcType=INTEGER}, #{successApiCaseNum,jdbcType=INTEGER}, 
-      #{successTestCaseNum,jdbcType=INTEGER}, #{successLoadTestNum,jdbcType=INTEGER}, 
-      #{failureScenarioNum,jdbcType=INTEGER}, #{failureApiCaseNum,jdbcType=INTEGER}, 
-      #{failureTestCaseNum,jdbcType=INTEGER}, #{failureLoadTestNum,jdbcType=INTEGER}, 
-      #{successScenarioRate,jdbcType=REAL}, #{successApiCaseRate,jdbcType=REAL}, #{successTestCaseRate,jdbcType=REAL}, 
-      #{successLoadTestRate,jdbcType=REAL}, #{skipTestCaseNum,jdbcType=INTEGER}, #{issuesNum,jdbcType=INTEGER}, 
-      #{organizationId,jdbcType=VARCHAR}, #{projectId,jdbcType=VARCHAR}, #{createTime,jdbcType=BIGINT}
-      )
+      #{startTime,jdbcType=TIMESTAMP}, #{endTime,jdbcType=TIMESTAMP}, #{testPlanNum,jdbcType=INTEGER}, 
+      #{apiDefinitionNum,jdbcType=INTEGER}, #{scenarioNum,jdbcType=INTEGER}, #{apiCaseNum,jdbcType=INTEGER}, 
+      #{testCaseNum,jdbcType=INTEGER}, #{loadTestNum,jdbcType=INTEGER}, #{successScenarioNum,jdbcType=INTEGER}, 
+      #{successApiCaseNum,jdbcType=INTEGER}, #{successTestCaseNum,jdbcType=INTEGER}, 
+      #{successLoadTestNum,jdbcType=INTEGER}, #{failureScenarioNum,jdbcType=INTEGER}, 
+      #{failureApiCaseNum,jdbcType=INTEGER}, #{failureTestCaseNum,jdbcType=INTEGER}, 
+      #{failureLoadTestNum,jdbcType=INTEGER}, #{successScenarioRate,jdbcType=REAL}, #{successApiCaseRate,jdbcType=REAL}, 
+      #{successTestCaseRate,jdbcType=REAL}, #{successLoadTestRate,jdbcType=REAL}, #{skipTestCaseNum,jdbcType=INTEGER}, 
+      #{issuesNum,jdbcType=INTEGER}, #{organizationId,jdbcType=VARCHAR}, #{projectId,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=BIGINT})
   </insert>
   <insert id="insertSelective" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlan">
     insert into statistics_test_plan
@@ -182,6 +183,9 @@
       </if>
       <if test="endTime != null">
         end_time,
+      </if>
+      <if test="testPlanNum != null">
+        test_plan_num,
       </if>
       <if test="apiDefinitionNum != null">
         api_definition_num,
@@ -275,6 +279,9 @@
       <if test="endTime != null">
         #{endTime,jdbcType=TIMESTAMP},
       </if>
+      <if test="testPlanNum != null">
+        #{testPlanNum,jdbcType=INTEGER},
+      </if>
       <if test="apiDefinitionNum != null">
         #{apiDefinitionNum,jdbcType=INTEGER},
       </if>
@@ -354,7 +361,7 @@
       failure_test_case_num,failure_load_test_num,success_scenario_rate,
       success_api_case_rate,success_test_case_rate,success_load_test_rate,
       skip_test_case_num,issues_num,organization_id,project_id,api_definition_num,
-      create_time)
+      create_time,test_plan_num)
       values
       <foreach collection="statisticsTestPlanList" item="statisticsTestPlan" separator=",">
         <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -384,10 +391,11 @@
             #{statisticsTestPlan.successLoadTestRate,jdbcType=REAL},
             #{statisticsTestPlan.skipTestCaseNum,jdbcType=INTEGER},
             #{statisticsTestPlan.issuesNum,jdbcType=INTEGER},
-            #{organizationId,jdbcType=VARCHAR},
-            #{projectId,jdbcType=VARCHAR},
-            #{apiDefinitionNum,jdbcType=INTEGER},
-            #{createTime,jdbcType=BIGINT},
+            #{statisticsTestPlan.organizationId,jdbcType=VARCHAR},
+            #{statisticsTestPlan.projectId,jdbcType=VARCHAR},
+            #{statisticsTestPlan.apiDefinitionNum,jdbcType=INTEGER},
+            #{statisticsTestPlan.createTime,jdbcType=BIGINT},
+            #{statisticsTestPlan.testPlanNum,jdbcType=INTEGER}
         </trim>
       </foreach>
     </insert>
@@ -424,6 +432,9 @@
       </if>
       <if test="record.endTime != null">
         end_time = #{record.endTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.testPlanNum != null">
+        test_plan_num = #{record.testPlanNum,jdbcType=INTEGER},
       </if>
       <if test="record.apiDefinitionNum != null">
         api_definition_num = #{record.apiDefinitionNum,jdbcType=INTEGER},
@@ -506,6 +517,7 @@
       trigger_mode = #{record.triggerMode,jdbcType=VARCHAR},
       start_time = #{record.startTime,jdbcType=TIMESTAMP},
       end_time = #{record.endTime,jdbcType=TIMESTAMP},
+      test_plan_num = #{record.testPlanNum,jdbcType=INTEGER},
       api_definition_num = #{record.apiDefinitionNum,jdbcType=INTEGER},
       scenario_num = #{record.scenarioNum,jdbcType=INTEGER},
       api_case_num = #{record.apiCaseNum,jdbcType=INTEGER},
@@ -555,6 +567,9 @@
       </if>
       <if test="endTime != null">
         end_time = #{endTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="testPlanNum != null">
+        test_plan_num = #{testPlanNum,jdbcType=INTEGER},
       </if>
       <if test="apiDefinitionNum != null">
         api_definition_num = #{apiDefinitionNum,jdbcType=INTEGER},
@@ -634,6 +649,7 @@
       trigger_mode = #{triggerMode,jdbcType=VARCHAR},
       start_time = #{startTime,jdbcType=TIMESTAMP},
       end_time = #{endTime,jdbcType=TIMESTAMP},
+      test_plan_num = #{testPlanNum,jdbcType=INTEGER},
       api_definition_num = #{apiDefinitionNum,jdbcType=INTEGER},
       scenario_num = #{scenarioNum,jdbcType=INTEGER},
       api_case_num = #{apiCaseNum,jdbcType=INTEGER},

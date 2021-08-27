@@ -20,6 +20,8 @@ public class StatisticsTestPlan implements Serializable {
 
     private Date endTime;
 
+    private Integer testPlanNum;
+
     private Integer apiDefinitionNum;
 
     private Integer scenarioNum;
@@ -128,6 +130,14 @@ public class StatisticsTestPlan implements Serializable {
 
     public void setEndTime(Date endTime) {
         this.endTime = endTime;
+    }
+
+    public Integer getTestPlanNum() {
+        return testPlanNum;
+    }
+
+    public void setTestPlanNum(Integer testPlanNum) {
+        this.testPlanNum = testPlanNum;
     }
 
     public Integer getApiDefinitionNum() {
@@ -326,6 +336,7 @@ public class StatisticsTestPlan implements Serializable {
             && (this.getTriggerMode() == null ? other.getTriggerMode() == null : this.getTriggerMode().equals(other.getTriggerMode()))
             && (this.getStartTime() == null ? other.getStartTime() == null : this.getStartTime().equals(other.getStartTime()))
             && (this.getEndTime() == null ? other.getEndTime() == null : this.getEndTime().equals(other.getEndTime()))
+            && (this.getTestPlanNum() == null ? other.getTestPlanNum() == null : this.getTestPlanNum().equals(other.getTestPlanNum()))
             && (this.getApiDefinitionNum() == null ? other.getApiDefinitionNum() == null : this.getApiDefinitionNum().equals(other.getApiDefinitionNum()))
             && (this.getScenarioNum() == null ? other.getScenarioNum() == null : this.getScenarioNum().equals(other.getScenarioNum()))
             && (this.getApiCaseNum() == null ? other.getApiCaseNum() == null : this.getApiCaseNum().equals(other.getApiCaseNum()))
@@ -362,6 +373,7 @@ public class StatisticsTestPlan implements Serializable {
         result = prime * result + ((getTriggerMode() == null) ? 0 : getTriggerMode().hashCode());
         result = prime * result + ((getStartTime() == null) ? 0 : getStartTime().hashCode());
         result = prime * result + ((getEndTime() == null) ? 0 : getEndTime().hashCode());
+        result = prime * result + ((getTestPlanNum() == null) ? 0 : getTestPlanNum().hashCode());
         result = prime * result + ((getApiDefinitionNum() == null) ? 0 : getApiDefinitionNum().hashCode());
         result = prime * result + ((getScenarioNum() == null) ? 0 : getScenarioNum().hashCode());
         result = prime * result + ((getApiCaseNum() == null) ? 0 : getApiCaseNum().hashCode());

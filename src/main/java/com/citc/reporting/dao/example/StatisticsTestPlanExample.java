@@ -645,6 +645,66 @@ public class StatisticsTestPlanExample {
             return (Criteria) this;
         }
 
+        public Criteria andTestPlanNumIsNull() {
+            addCriterion("test_plan_num is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestPlanNumIsNotNull() {
+            addCriterion("test_plan_num is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestPlanNumEqualTo(Integer value) {
+            addCriterion("test_plan_num =", value, "testPlanNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestPlanNumNotEqualTo(Integer value) {
+            addCriterion("test_plan_num <>", value, "testPlanNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestPlanNumGreaterThan(Integer value) {
+            addCriterion("test_plan_num >", value, "testPlanNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestPlanNumGreaterThanOrEqualTo(Integer value) {
+            addCriterion("test_plan_num >=", value, "testPlanNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestPlanNumLessThan(Integer value) {
+            addCriterion("test_plan_num <", value, "testPlanNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestPlanNumLessThanOrEqualTo(Integer value) {
+            addCriterion("test_plan_num <=", value, "testPlanNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestPlanNumIn(List<Integer> values) {
+            addCriterion("test_plan_num in", values, "testPlanNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestPlanNumNotIn(List<Integer> values) {
+            addCriterion("test_plan_num not in", values, "testPlanNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestPlanNumBetween(Integer value1, Integer value2) {
+            addCriterion("test_plan_num between", value1, value2, "testPlanNum");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestPlanNumNotBetween(Integer value1, Integer value2) {
+            addCriterion("test_plan_num not between", value1, value2, "testPlanNum");
+            return (Criteria) this;
+        }
+
         public Criteria andApiDefinitionNumIsNull() {
             addCriterion("api_definition_num is null");
             return (Criteria) this;
