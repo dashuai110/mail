@@ -471,125 +471,125 @@ public class StatisticsTestPlanService {
      * @param statisticsTestPlan 统计信息对象
      * @param testPlanReport     测试计划报告对象
      */
-    private void setTestPlanReportCountInfo(StatisticsTestPlan statisticsTestPlan, TestPlanReport testPlanReport) {
-        //查询测试计划报告对应的报告详情数据
-        TestPlanReportDataExample example = new TestPlanReportDataExample();
-        example.createCriteria().andTestPlanReportIdEqualTo(testPlanReport.getId());
-        List<TestPlanReportData> reportDataList = testPlanReportDataMapper.selectByExampleWithBLOBs(example);
-        TestCaseReportAdvanceStatusResultDTO executeResult = null;
-        List<Issues> issuesList = null;
-        //获取测试报告数据及缺陷数
-        if (CollectionUtils.isNotEmpty(reportDataList)) {
-            TestPlanReportData testPlanReportData = reportDataList.get(0);
-            if (StringUtils.isNotEmpty(testPlanReportData.getExecuteResult())) {
-                executeResult = JSON.parseObject(testPlanReportData.getExecuteResult(), TestCaseReportAdvanceStatusResultDTO.class);
-            }
-            if (StringUtils.isNotEmpty(testPlanReportData.getIssuesInfo())) {
-                issuesList = JSON.parseArray(testPlanReportData.getIssuesInfo(), Issues.class);
-            }
-        }
-        if (executeResult != null) {
-            //设置接口用例相关数据
-            List<TestCaseReportStatusResultDTO> apiResultList = executeResult.getApiResult();
-            int apiCaseNum = 0;
-            int successApiCaseNum = 0;
-            int failureApiCaseNum = 0;
-            if (!apiResultList.isEmpty()) {
-                for (TestCaseReportStatusResultDTO statusResultDTO : apiResultList) {
-                    int count = statusResultDTO.getCount();
-                    apiCaseNum += count;
-                    if (PASS.equals(statusResultDTO.getStatus())) {
-                        successApiCaseNum += count;
-                    } else if (FAILURE.equals(statusResultDTO.getStatus())) {
-                        failureApiCaseNum += count;
-                    }
-                }
-            }
-            statisticsTestPlan.setApiCaseNum(apiCaseNum);
-            statisticsTestPlan.setSuccessApiCaseNum(successApiCaseNum);
-            statisticsTestPlan.setFailureApiCaseNum(failureApiCaseNum);
-            if (apiCaseNum > 0) {
-                statisticsTestPlan.setSuccessApiCaseRate((float) successApiCaseNum / apiCaseNum);
-            }
-
-            //设置测试用例相关数据
-            List<TestCaseReportStatusResultDTO> functionalResultList = executeResult.getFunctionalResult();
-            int testCaseNum = 0;
-            int successTestCaseNum = 0;
-            int failureTestCaseNum = 0;
-            int skipTestCaseNum = 0;
-            if (CollectionUtils.isNotEmpty(functionalResultList)) {
-                for (TestCaseReportStatusResultDTO statusResultDTO : functionalResultList) {
-                    int count = statusResultDTO.getCount();
-                    testCaseNum += count;
-                    if (PASS.equals(statusResultDTO.getStatus())) {
-                        successTestCaseNum += count;
-                    } else if (FAILURE.equals(statusResultDTO.getStatus())) {
-                        failureTestCaseNum += count;
-                    } else if (SKIP.equals(statusResultDTO.getStatus())) {
-                        skipTestCaseNum += count;
-                    }
-                }
-            }
-            statisticsTestPlan.setTestCaseNum(testCaseNum);
-            statisticsTestPlan.setSuccessTestCaseNum(successTestCaseNum);
-            statisticsTestPlan.setFailureTestCaseNum(failureTestCaseNum);
-            statisticsTestPlan.setSkipTestCaseNum(skipTestCaseNum);
-            if (testCaseNum > 0) {
-                statisticsTestPlan.setSuccessTestCaseRate((float) successTestCaseNum / testCaseNum);
-            }
-
-            //设置场景测试相关数据
-            List<TestCaseReportStatusResultDTO> scenarioResultList = executeResult.getScenarioResult();
-            int scenarioNum = 0;
-            int successScenarioNum = 0;
-            int failureScenarioNum = 0;
-            if (CollectionUtils.isNotEmpty(scenarioResultList)) {
-                for (TestCaseReportStatusResultDTO statusResultDTO : scenarioResultList) {
-                    int count = statusResultDTO.getCount();
-                    scenarioNum += count;
-                    if (PASS.equals(statusResultDTO.getStatus())) {
-                        successScenarioNum += count;
-                    } else if (FAILURE.equals(statusResultDTO.getStatus())) {
-                        failureScenarioNum += count;
-                    }
-                }
-            }
-            statisticsTestPlan.setScenarioNum(scenarioNum);
-            statisticsTestPlan.setSuccessScenarioNum(successScenarioNum);
-            statisticsTestPlan.setFailureScenarioNum(failureScenarioNum);
-            if (scenarioNum > 0) {
-                statisticsTestPlan.setSuccessScenarioRate((float) successScenarioNum / scenarioNum);
-            }
-
-            //设置性能测试相关数据
-            List<TestCaseReportStatusResultDTO> loadResultList = executeResult.getLoadResult();
-            int loadTestNum = 0;
-            int successLoadTestNum = 0;
-            int failureLoadTestNum = 0;
-            if (CollectionUtils.isNotEmpty(loadResultList)) {
-                for (TestCaseReportStatusResultDTO statusResultDTO : loadResultList) {
-                    int count = statusResultDTO.getCount();
-                    loadTestNum += count;
-                    if (PASS.equals(statusResultDTO.getStatus())) {
-                        successLoadTestNum += count;
-                    } else if (FAILURE.equals(statusResultDTO.getStatus())) {
-                        failureLoadTestNum += count;
-                    }
-                }
-            }
-            statisticsTestPlan.setLoadTestNum(loadTestNum);
-            statisticsTestPlan.setSuccessLoadTestNum(successLoadTestNum);
-            statisticsTestPlan.setFailureLoadTestNum(failureLoadTestNum);
-            if (loadTestNum > 0) {
-                statisticsTestPlan.setSuccessLoadTestRate((float) successLoadTestNum / loadTestNum);
-            }
-        }
-        //设置缺陷数
-        if (CollectionUtils.isNotEmpty(issuesList)) {
-            statisticsTestPlan.setIssuesNum(issuesList.size());
-        }
-    }
+//    private void setTestPlanReportCountInfo(StatisticsTestPlan statisticsTestPlan, TestPlanReport testPlanReport) {
+//        //查询测试计划报告对应的报告详情数据
+//        TestPlanReportDataExample example = new TestPlanReportDataExample();
+//        example.createCriteria().andTestPlanReportIdEqualTo(testPlanReport.getId());
+//        List<TestPlanReportData> reportDataList = testPlanReportDataMapper.selectByExampleWithBLOBs(example);
+//        TestCaseReportAdvanceStatusResultDTO executeResult = null;
+//        List<Issues> issuesList = null;
+//        //获取测试报告数据及缺陷数
+//        if (CollectionUtils.isNotEmpty(reportDataList)) {
+//            TestPlanReportData testPlanReportData = reportDataList.get(0);
+//            if (StringUtils.isNotEmpty(testPlanReportData.getExecuteResult())) {
+//                executeResult = JSON.parseObject(testPlanReportData.getExecuteResult(), TestCaseReportAdvanceStatusResultDTO.class);
+//            }
+//            if (StringUtils.isNotEmpty(testPlanReportData.getIssuesInfo())) {
+//                issuesList = JSON.parseArray(testPlanReportData.getIssuesInfo(), Issues.class);
+//            }
+//        }
+//        if (executeResult != null) {
+//            //设置接口用例相关数据
+//            List<TestCaseReportStatusResultDTO> apiResultList = executeResult.getApiResult();
+//            int apiCaseNum = 0;
+//            int successApiCaseNum = 0;
+//            int failureApiCaseNum = 0;
+//            if (!apiResultList.isEmpty()) {
+//                for (TestCaseReportStatusResultDTO statusResultDTO : apiResultList) {
+//                    int count = statusResultDTO.getCount();
+//                    apiCaseNum += count;
+//                    if (PASS.equals(statusResultDTO.getStatus())) {
+//                        successApiCaseNum += count;
+//                    } else if (FAILURE.equals(statusResultDTO.getStatus())) {
+//                        failureApiCaseNum += count;
+//                    }
+//                }
+//            }
+//            statisticsTestPlan.setApiCaseNum(apiCaseNum);
+//            statisticsTestPlan.setSuccessApiCaseNum(successApiCaseNum);
+//            statisticsTestPlan.setFailureApiCaseNum(failureApiCaseNum);
+//            if (apiCaseNum > 0) {
+//                statisticsTestPlan.setSuccessApiCaseRate((float) successApiCaseNum / apiCaseNum);
+//            }
+//
+//            //设置测试用例相关数据
+//            List<TestCaseReportStatusResultDTO> functionalResultList = executeResult.getFunctionalResult();
+//            int testCaseNum = 0;
+//            int successTestCaseNum = 0;
+//            int failureTestCaseNum = 0;
+//            int skipTestCaseNum = 0;
+//            if (CollectionUtils.isNotEmpty(functionalResultList)) {
+//                for (TestCaseReportStatusResultDTO statusResultDTO : functionalResultList) {
+//                    int count = statusResultDTO.getCount();
+//                    testCaseNum += count;
+//                    if (PASS.equals(statusResultDTO.getStatus())) {
+//                        successTestCaseNum += count;
+//                    } else if (FAILURE.equals(statusResultDTO.getStatus())) {
+//                        failureTestCaseNum += count;
+//                    } else if (SKIP.equals(statusResultDTO.getStatus())) {
+//                        skipTestCaseNum += count;
+//                    }
+//                }
+//            }
+//            statisticsTestPlan.setTestCaseNum(testCaseNum);
+//            statisticsTestPlan.setSuccessTestCaseNum(successTestCaseNum);
+//            statisticsTestPlan.setFailureTestCaseNum(failureTestCaseNum);
+//            statisticsTestPlan.setSkipTestCaseNum(skipTestCaseNum);
+//            if (testCaseNum > 0) {
+//                statisticsTestPlan.setSuccessTestCaseRate((float) successTestCaseNum / testCaseNum);
+//            }
+//
+//            //设置场景测试相关数据
+//            List<TestCaseReportStatusResultDTO> scenarioResultList = executeResult.getScenarioResult();
+//            int scenarioNum = 0;
+//            int successScenarioNum = 0;
+//            int failureScenarioNum = 0;
+//            if (CollectionUtils.isNotEmpty(scenarioResultList)) {
+//                for (TestCaseReportStatusResultDTO statusResultDTO : scenarioResultList) {
+//                    int count = statusResultDTO.getCount();
+//                    scenarioNum += count;
+//                    if (PASS.equals(statusResultDTO.getStatus())) {
+//                        successScenarioNum += count;
+//                    } else if (FAILURE.equals(statusResultDTO.getStatus())) {
+//                        failureScenarioNum += count;
+//                    }
+//                }
+//            }
+//            statisticsTestPlan.setScenarioNum(scenarioNum);
+//            statisticsTestPlan.setSuccessScenarioNum(successScenarioNum);
+//            statisticsTestPlan.setFailureScenarioNum(failureScenarioNum);
+//            if (scenarioNum > 0) {
+//                statisticsTestPlan.setSuccessScenarioRate((float) successScenarioNum / scenarioNum);
+//            }
+//
+//            //设置性能测试相关数据
+//            List<TestCaseReportStatusResultDTO> loadResultList = executeResult.getLoadResult();
+//            int loadTestNum = 0;
+//            int successLoadTestNum = 0;
+//            int failureLoadTestNum = 0;
+//            if (CollectionUtils.isNotEmpty(loadResultList)) {
+//                for (TestCaseReportStatusResultDTO statusResultDTO : loadResultList) {
+//                    int count = statusResultDTO.getCount();
+//                    loadTestNum += count;
+//                    if (PASS.equals(statusResultDTO.getStatus())) {
+//                        successLoadTestNum += count;
+//                    } else if (FAILURE.equals(statusResultDTO.getStatus())) {
+//                        failureLoadTestNum += count;
+//                    }
+//                }
+//            }
+//            statisticsTestPlan.setLoadTestNum(loadTestNum);
+//            statisticsTestPlan.setSuccessLoadTestNum(successLoadTestNum);
+//            statisticsTestPlan.setFailureLoadTestNum(failureLoadTestNum);
+//            if (loadTestNum > 0) {
+//                statisticsTestPlan.setSuccessLoadTestRate((float) successLoadTestNum / loadTestNum);
+//            }
+//        }
+//        //设置缺陷数
+//        if (CollectionUtils.isNotEmpty(issuesList)) {
+//            statisticsTestPlan.setIssuesNum(issuesList.size());
+//        }
+//    }
 
 
     /**
