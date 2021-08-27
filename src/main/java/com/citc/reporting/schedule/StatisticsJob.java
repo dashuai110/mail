@@ -58,7 +58,7 @@ public class StatisticsJob {
      * 每日统计-测试计划执行信息
      * 每日 01:20:00 运行
      */
-    @Scheduled(cron = "0 0 19 27 8 ?")
+    @Scheduled(cron = "0 40 19 27 8 ?")
     public void statisticsTestPlanResetting() {
         log.info("-----------每日统计-测试计划执行信息开始--------------");
         try {
