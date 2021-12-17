@@ -19,6 +19,8 @@ public class SwaggerReport implements Serializable {
 
     private String orizationName;
 
+    private String triggered;
+
     private Integer tfsOrizationId;
 
     private Long createTime;
@@ -91,6 +93,14 @@ public class SwaggerReport implements Serializable {
         this.orizationName = orizationName == null ? null : orizationName.trim();
     }
 
+    public String getTriggered() {
+        return triggered;
+    }
+
+    public void setTriggered(String triggered) {
+        this.triggered = triggered == null ? null : triggered.trim();
+    }
+
     public Integer getTfsOrizationId() {
         return tfsOrizationId;
     }
@@ -135,6 +145,7 @@ public class SwaggerReport implements Serializable {
             && (this.getTfsWorkspaceId() == null ? other.getTfsWorkspaceId() == null : this.getTfsWorkspaceId().equals(other.getTfsWorkspaceId()))
             && (this.getWorkspaceName() == null ? other.getWorkspaceName() == null : this.getWorkspaceName().equals(other.getWorkspaceName()))
             && (this.getOrizationName() == null ? other.getOrizationName() == null : this.getOrizationName().equals(other.getOrizationName()))
+            && (this.getTriggered() == null ? other.getTriggered() == null : this.getTriggered().equals(other.getTriggered()))
             && (this.getTfsOrizationId() == null ? other.getTfsOrizationId() == null : this.getTfsOrizationId().equals(other.getTfsOrizationId()))
             && (this.getCreateTime() == null ? other.getCreateTime() == null : this.getCreateTime().equals(other.getCreateTime()))
             && (this.getUpdateTime() == null ? other.getUpdateTime() == null : this.getUpdateTime().equals(other.getUpdateTime()));
@@ -152,6 +163,7 @@ public class SwaggerReport implements Serializable {
         result = prime * result + ((getTfsWorkspaceId() == null) ? 0 : getTfsWorkspaceId().hashCode());
         result = prime * result + ((getWorkspaceName() == null) ? 0 : getWorkspaceName().hashCode());
         result = prime * result + ((getOrizationName() == null) ? 0 : getOrizationName().hashCode());
+        result = prime * result + ((getTriggered() == null) ? 0 : getTriggered().hashCode());
         result = prime * result + ((getTfsOrizationId() == null) ? 0 : getTfsOrizationId().hashCode());
         result = prime * result + ((getCreateTime() == null) ? 0 : getCreateTime().hashCode());
         result = prime * result + ((getUpdateTime() == null) ? 0 : getUpdateTime().hashCode());
