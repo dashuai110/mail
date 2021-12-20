@@ -9,6 +9,10 @@ public class StatisticsProjectInfo implements Serializable {
 
     private String projectName;
 
+    private String organizationId;
+
+    private String projectId;
+
     private Integer testCaseNum;
 
     private Integer apiCaseNum;
@@ -21,9 +25,11 @@ public class StatisticsProjectInfo implements Serializable {
 
     private Integer apiDefinitionNum;
 
-    private String organizationId;
+    private String tfsProjectId;
 
-    private String projectId;
+    private String tfsCollectionName;
+
+    private String tfsProjectName;
 
     private static final long serialVersionUID = 1L;
 
@@ -49,6 +55,22 @@ public class StatisticsProjectInfo implements Serializable {
 
     public void setProjectName(String projectName) {
         this.projectName = projectName == null ? null : projectName.trim();
+    }
+
+    public String getOrganizationId() {
+        return organizationId;
+    }
+
+    public void setOrganizationId(String organizationId) {
+        this.organizationId = organizationId == null ? null : organizationId.trim();
+    }
+
+    public String getProjectId() {
+        return projectId;
+    }
+
+    public void setProjectId(String projectId) {
+        this.projectId = projectId == null ? null : projectId.trim();
     }
 
     public Integer getTestCaseNum() {
@@ -99,20 +121,28 @@ public class StatisticsProjectInfo implements Serializable {
         this.apiDefinitionNum = apiDefinitionNum;
     }
 
-    public String getOrganizationId() {
-        return organizationId;
+    public String getTfsProjectId() {
+        return tfsProjectId;
     }
 
-    public void setOrganizationId(String organizationId) {
-        this.organizationId = organizationId == null ? null : organizationId.trim();
+    public void setTfsProjectId(String tfsProjectId) {
+        this.tfsProjectId = tfsProjectId == null ? null : tfsProjectId.trim();
     }
 
-    public String getProjectId() {
-        return projectId;
+    public String getTfsCollectionName() {
+        return tfsCollectionName;
     }
 
-    public void setProjectId(String projectId) {
-        this.projectId = projectId == null ? null : projectId.trim();
+    public void setTfsCollectionName(String tfsCollectionName) {
+        this.tfsCollectionName = tfsCollectionName == null ? null : tfsCollectionName.trim();
+    }
+
+    public String getTfsProjectName() {
+        return tfsProjectName;
+    }
+
+    public void setTfsProjectName(String tfsProjectName) {
+        this.tfsProjectName = tfsProjectName == null ? null : tfsProjectName.trim();
     }
 
     @Override
@@ -130,14 +160,17 @@ public class StatisticsProjectInfo implements Serializable {
         return (this.getId() == null ? other.getId() == null : this.getId().equals(other.getId()))
             && (this.getOrganizationName() == null ? other.getOrganizationName() == null : this.getOrganizationName().equals(other.getOrganizationName()))
             && (this.getProjectName() == null ? other.getProjectName() == null : this.getProjectName().equals(other.getProjectName()))
+            && (this.getOrganizationId() == null ? other.getOrganizationId() == null : this.getOrganizationId().equals(other.getOrganizationId()))
+            && (this.getProjectId() == null ? other.getProjectId() == null : this.getProjectId().equals(other.getProjectId()))
             && (this.getTestCaseNum() == null ? other.getTestCaseNum() == null : this.getTestCaseNum().equals(other.getTestCaseNum()))
             && (this.getApiCaseNum() == null ? other.getApiCaseNum() == null : this.getApiCaseNum().equals(other.getApiCaseNum()))
             && (this.getScenarioNum() == null ? other.getScenarioNum() == null : this.getScenarioNum().equals(other.getScenarioNum()))
             && (this.getTestPlanNum() == null ? other.getTestPlanNum() == null : this.getTestPlanNum().equals(other.getTestPlanNum()))
             && (this.getLoadTestNum() == null ? other.getLoadTestNum() == null : this.getLoadTestNum().equals(other.getLoadTestNum()))
             && (this.getApiDefinitionNum() == null ? other.getApiDefinitionNum() == null : this.getApiDefinitionNum().equals(other.getApiDefinitionNum()))
-            && (this.getOrganizationId() == null ? other.getOrganizationId() == null : this.getOrganizationId().equals(other.getOrganizationId()))
-            && (this.getProjectId() == null ? other.getProjectId() == null : this.getProjectId().equals(other.getProjectId()));
+            && (this.getTfsProjectId() == null ? other.getTfsProjectId() == null : this.getTfsProjectId().equals(other.getTfsProjectId()))
+            && (this.getTfsCollectionName() == null ? other.getTfsCollectionName() == null : this.getTfsCollectionName().equals(other.getTfsCollectionName()))
+            && (this.getTfsProjectName() == null ? other.getTfsProjectName() == null : this.getTfsProjectName().equals(other.getTfsProjectName()));
     }
 
     @Override
@@ -147,14 +180,17 @@ public class StatisticsProjectInfo implements Serializable {
         result = prime * result + ((getId() == null) ? 0 : getId().hashCode());
         result = prime * result + ((getOrganizationName() == null) ? 0 : getOrganizationName().hashCode());
         result = prime * result + ((getProjectName() == null) ? 0 : getProjectName().hashCode());
+        result = prime * result + ((getOrganizationId() == null) ? 0 : getOrganizationId().hashCode());
+        result = prime * result + ((getProjectId() == null) ? 0 : getProjectId().hashCode());
         result = prime * result + ((getTestCaseNum() == null) ? 0 : getTestCaseNum().hashCode());
         result = prime * result + ((getApiCaseNum() == null) ? 0 : getApiCaseNum().hashCode());
         result = prime * result + ((getScenarioNum() == null) ? 0 : getScenarioNum().hashCode());
         result = prime * result + ((getTestPlanNum() == null) ? 0 : getTestPlanNum().hashCode());
         result = prime * result + ((getLoadTestNum() == null) ? 0 : getLoadTestNum().hashCode());
         result = prime * result + ((getApiDefinitionNum() == null) ? 0 : getApiDefinitionNum().hashCode());
-        result = prime * result + ((getOrganizationId() == null) ? 0 : getOrganizationId().hashCode());
-        result = prime * result + ((getProjectId() == null) ? 0 : getProjectId().hashCode());
+        result = prime * result + ((getTfsProjectId() == null) ? 0 : getTfsProjectId().hashCode());
+        result = prime * result + ((getTfsCollectionName() == null) ? 0 : getTfsCollectionName().hashCode());
+        result = prime * result + ((getTfsProjectName() == null) ? 0 : getTfsProjectName().hashCode());
         return result;
     }
 }

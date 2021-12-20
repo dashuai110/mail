@@ -16,10 +16,10 @@ import com.citc.reporting.dao.mapper.primary.ApiTestCaseMapper;
 import com.citc.reporting.dao.mapper.primary.LoadTestMapper;
 import com.citc.reporting.dao.mapper.primary.OrganizationMapper;
 import com.citc.reporting.dao.mapper.primary.ProjectMapper;
-import com.citc.reporting.dao.mapper.secondary.StatisticsProjectInfoMapper;
 import com.citc.reporting.dao.mapper.primary.TestCaseMapper;
 import com.citc.reporting.dao.mapper.primary.TestPlanMapper;
 import com.citc.reporting.dao.mapper.primary.WorkspaceMapper;
+import com.citc.reporting.dao.mapper.secondary.StatisticsProjectInfoMapper;
 import com.citc.reporting.dto.ProjectDTO;
 import com.google.common.collect.Lists;
 import org.apache.commons.collections4.CollectionUtils;
@@ -79,9 +79,15 @@ public class StatisticsProjectInfoService {
         List<Project> projects = projectMapper.selectByExample(null);
         //获取所有工作空间
         Map<String,String> workspaceMap = new HashMap<>();
+        Map<String,String> workspaceMaptfsProject = new HashMap<>();
+        Map<String,String> workspacCollectionName = new HashMap<>();
+        Map<String,String> workspaceName = new HashMap<>();
         List<Workspace> workspaces = workspaceMapper.selectByExample(null);
         for (Workspace workspace : workspaces) {
             workspaceMap.put(workspace.getId(),workspace.getOrganizationId());
+            workspaceMaptfsProject.put(workspace.getId(),workspace.getTfsProjectId());
+            workspacCollectionName.put(workspace.getId(),workspace.getTfsCollectionName());
+            workspaceName.put(workspace.getId(),workspace.getName());
         }
         //获取所有组织
         Map<String,String> organizationMap = new HashMap<>();
@@ -92,9 +98,15 @@ public class StatisticsProjectInfoService {
         //根据项目id 查询项目对应的组织名称
         for (Project project : projects) {
             String organizationId = workspaceMap.get(project.getWorkspaceId());
+            String tfsProjectId=workspaceMaptfsProject.get(project.getWorkspaceId());
+            String tfsCollectionName=workspacCollectionName.get(project.getWorkspaceId());
+            String tfsProjectName=workspaceName.get(project.getWorkspaceId());
             String organizationName = organizationMap.get(organizationId);
             ProjectDTO projectDTO = new ProjectDTO();
             projectDTO.setId(project.getId());
+            projectDTO.setTfsCollectionName(tfsCollectionName);
+            projectDTO.setTfsProjectId(tfsProjectId);
+            projectDTO.setTfsProjectName(tfsProjectName);
             projectDTO.setName(project.getName());
             projectDTO.setOrganizationName(organizationName);
             projectDTO.setOrganizationId(organizationId);
@@ -113,6 +125,11 @@ public class StatisticsProjectInfoService {
             statisticsProjectInfo.setOrganizationName(projectDTO.getOrganizationName());
             //存项目id和组织id
             statisticsProjectInfo.setProjectId(projectDTO.getId());
+            //tfs工作空间维度对应的projectname,projectid
+            statisticsProjectInfo.setTfsProjectId(projectDTO.getTfsProjectId());
+            statisticsProjectInfo.setTfsCollectionName(projectDTO.getTfsCollectionName());
+            statisticsProjectInfo.setTfsProjectName(projectDTO.getTfsProjectName());
+//            statisticsProjectInfo.setTfsCollectionName(projectDTO.get);
             statisticsProjectInfo.setOrganizationId(projectDTO.getOrganizationId());
             //存测试计划数量
             TestPlanExample testPlanExample = new TestPlanExample();

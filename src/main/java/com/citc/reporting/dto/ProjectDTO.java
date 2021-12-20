@@ -31,6 +31,13 @@ public class ProjectDTO {
 
     private String organizationId;
 
+    private String tfsProjectName;
+
+    private String tfsCollectionName;
+
+    private String tfsProjectId;
+
     private boolean repeatable;
+
 
 }

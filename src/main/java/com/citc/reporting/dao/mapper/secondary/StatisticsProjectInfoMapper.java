@@ -1,10 +1,8 @@
 package com.citc.reporting.dao.mapper.secondary;
 
 import com.citc.reporting.dao.entity.StatisticsProjectInfo;
-
+import com.citc.reporting.dao.entity.StatisticsProjectInfoExample;
 import java.util.List;
-
-import com.citc.reporting.dao.example.StatisticsProjectInfoExample;
 import org.apache.ibatis.annotations.Param;
 
 public interface StatisticsProjectInfoMapper {
@@ -31,5 +29,4 @@ public interface StatisticsProjectInfoMapper {
     int updateByPrimaryKey(StatisticsProjectInfo record);
     //批量插入项目信息
     void bathInsertStatisticsProjectInfo(@Param("statisticsProjectInfoList") List<StatisticsProjectInfo> statisticsProjectInfoList);
-
 }

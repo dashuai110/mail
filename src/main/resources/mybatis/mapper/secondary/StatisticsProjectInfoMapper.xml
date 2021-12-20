@@ -5,14 +5,17 @@
     <id column="id" jdbcType="VARCHAR" property="id" />
     <result column="organization_name" jdbcType="VARCHAR" property="organizationName" />
     <result column="project_name" jdbcType="VARCHAR" property="projectName" />
+    <result column="organization_id" jdbcType="VARCHAR" property="organizationId" />
+    <result column="project_id" jdbcType="VARCHAR" property="projectId" />
     <result column="test_case_num" jdbcType="INTEGER" property="testCaseNum" />
     <result column="api_case_num" jdbcType="INTEGER" property="apiCaseNum" />
     <result column="scenario_num" jdbcType="INTEGER" property="scenarioNum" />
     <result column="test_plan_num" jdbcType="INTEGER" property="testPlanNum" />
     <result column="load_test_num" jdbcType="INTEGER" property="loadTestNum" />
     <result column="api_definition_num" jdbcType="INTEGER" property="apiDefinitionNum" />
-    <result column="organization_id" jdbcType="VARCHAR" property="organizationId" />
-    <result column="project_id" jdbcType="VARCHAR" property="projectId" />
+    <result column="tfs_project_id" jdbcType="VARCHAR" property="tfsProjectId" />
+    <result column="tfs_collection_name" jdbcType="VARCHAR" property="tfsCollectionName" />
+    <result column="tfs_project_name" jdbcType="VARCHAR" property="tfsProjectName" />
   </resultMap>
   <sql id="Example_Where_Clause">
     <where>
@@ -73,10 +76,11 @@
     </where>
   </sql>
   <sql id="Base_Column_List">
-    id, organization_name, project_name, test_case_num, api_case_num, scenario_num, test_plan_num, 
-    load_test_num, api_definition_num, organization_id, project_id
+    id, organization_name, project_name, organization_id, project_id, test_case_num, 
+    api_case_num, scenario_num, test_plan_num, load_test_num, api_definition_num, tfs_project_id, 
+    tfs_collection_name, tfs_project_name
   </sql>
-  <select id="selectByExample" parameterType="com.citc.reporting.dao.example.StatisticsProjectInfoExample" resultMap="BaseResultMap">
+  <select id="selectByExample" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfoExample" resultMap="BaseResultMap">
     select
     <if test="distinct">
       distinct
@@ -100,7 +104,7 @@
     delete from statistics_project_info
     where id = #{id,jdbcType=VARCHAR}
   </delete>
-  <delete id="deleteByExample" parameterType="com.citc.reporting.dao.example.StatisticsProjectInfoExample">
+  <delete id="deleteByExample" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfoExample">
     delete from statistics_project_info
     <if test="_parameter != null">
       <include refid="Example_Where_Clause" />
@@ -108,13 +112,15 @@
   </delete>
   <insert id="insert" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfo">
     insert into statistics_project_info (id, organization_name, project_name, 
-      test_case_num, api_case_num, scenario_num, 
-      test_plan_num, load_test_num, api_definition_num, 
-      organization_id, project_id)
+      organization_id, project_id, test_case_num, 
+      api_case_num, scenario_num, test_plan_num, 
+      load_test_num, api_definition_num, tfs_project_id, 
+      tfs_collection_name, tfs_project_name)
     values (#{id,jdbcType=VARCHAR}, #{organizationName,jdbcType=VARCHAR}, #{projectName,jdbcType=VARCHAR}, 
-      #{testCaseNum,jdbcType=INTEGER}, #{apiCaseNum,jdbcType=INTEGER}, #{scenarioNum,jdbcType=INTEGER}, 
-      #{testPlanNum,jdbcType=INTEGER}, #{loadTestNum,jdbcType=INTEGER}, #{apiDefinitionNum,jdbcType=INTEGER}, 
-      #{organizationId,jdbcType=VARCHAR}, #{projectId,jdbcType=VARCHAR})
+      #{organizationId,jdbcType=VARCHAR}, #{projectId,jdbcType=VARCHAR}, #{testCaseNum,jdbcType=INTEGER}, 
+      #{apiCaseNum,jdbcType=INTEGER}, #{scenarioNum,jdbcType=INTEGER}, #{testPlanNum,jdbcType=INTEGER}, 
+      #{loadTestNum,jdbcType=INTEGER}, #{apiDefinitionNum,jdbcType=INTEGER}, #{tfsProjectId,jdbcType=VARCHAR}, 
+      #{tfsCollectionName,jdbcType=VARCHAR}, #{tfsProjectName,jdbcType=VARCHAR})
   </insert>
   <insert id="insertSelective" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfo">
     insert into statistics_project_info
@@ -127,6 +133,12 @@
       </if>
       <if test="projectName != null">
         project_name,
+      </if>
+      <if test="organizationId != null">
+        organization_id,
+      </if>
+      <if test="projectId != null">
+        project_id,
       </if>
       <if test="testCaseNum != null">
         test_case_num,
@@ -146,11 +158,14 @@
       <if test="apiDefinitionNum != null">
         api_definition_num,
       </if>
-      <if test="organizationId != null">
-        organization_id,
+      <if test="tfsProjectId != null">
+        tfs_project_id,
       </if>
-      <if test="projectId != null">
-        project_id,
+      <if test="tfsCollectionName != null">
+        tfs_collection_name,
+      </if>
+      <if test="tfsProjectName != null">
+        tfs_project_name,
       </if>
     </trim>
     <trim prefix="values (" suffix=")" suffixOverrides=",">
@@ -162,6 +177,12 @@
       </if>
       <if test="projectName != null">
         #{projectName,jdbcType=VARCHAR},
+      </if>
+      <if test="organizationId != null">
+        #{organizationId,jdbcType=VARCHAR},
+      </if>
+      <if test="projectId != null">
+        #{projectId,jdbcType=VARCHAR},
       </if>
       <if test="testCaseNum != null">
         #{testCaseNum,jdbcType=INTEGER},
@@ -181,36 +202,43 @@
       <if test="apiDefinitionNum != null">
         #{apiDefinitionNum,jdbcType=INTEGER},
       </if>
-      <if test="organizationId != null">
-        #{organizationId,jdbcType=VARCHAR},
+      <if test="tfsProjectId != null">
+        #{tfsProjectId,jdbcType=VARCHAR},
       </if>
-      <if test="projectId != null">
-        #{projectId,jdbcType=VARCHAR},
+      <if test="tfsCollectionName != null">
+        #{tfsCollectionName,jdbcType=VARCHAR},
+      </if>
+      <if test="tfsProjectName != null">
+        #{tfsProjectName,jdbcType=VARCHAR},
       </if>
     </trim>
   </insert>
 
-    <insert id="bathInsertStatisticsProjectInfo" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfo">
-        insert into statistics_project_info
-        (id,organization_name,project_name,test_case_num,api_case_num,scenario_num,test_plan_num,load_test_num,api_definition_num,organization_id,project_id) values
-        <foreach collection="statisticsProjectInfoList" item="statisticsProjectInfo" separator=",">
-          <trim prefix="(" suffix=")" suffixOverrides=",">
-              #{statisticsProjectInfo.id,jdbcType=VARCHAR},
-              #{statisticsProjectInfo.organizationName,jdbcType=VARCHAR},
-              #{statisticsProjectInfo.projectName,jdbcType=VARCHAR},
-              #{statisticsProjectInfo.testCaseNum,jdbcType=INTEGER},
-              #{statisticsProjectInfo.apiCaseNum,jdbcType=INTEGER},
-              #{statisticsProjectInfo.scenarioNum,jdbcType=INTEGER},
-              #{statisticsProjectInfo.testPlanNum,jdbcType=INTEGER},
-              #{statisticsProjectInfo.loadTestNum,jdbcType=INTEGER},
-              #{statisticsProjectInfo.apiDefinitionNum,jdbcType=INTEGER},
-              #{statisticsProjectInfo.organizationId,jdbcType=VARCHAR},
-              #{statisticsProjectInfo.projectId,jdbcType=VARCHAR}
-          </trim>
-        </foreach>
-    </insert>
+  <insert id="bathInsertStatisticsProjectInfo" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfo">
+    insert into statistics_project_info
+    (id,organization_name,project_name,test_case_num,api_case_num,scenario_num,test_plan_num,load_test_num,api_definition_num,organization_id,project_id,tfs_project_id,tfs_collection_name,tfs_project_name) values
+    <foreach collection="statisticsProjectInfoList" item="statisticsProjectInfo" separator=",">
+      <trim prefix="(" suffix=")" suffixOverrides=",">
+        #{statisticsProjectInfo.id,jdbcType=VARCHAR},
+        #{statisticsProjectInfo.organizationName,jdbcType=VARCHAR},
+        #{statisticsProjectInfo.projectName,jdbcType=VARCHAR},
+        #{statisticsProjectInfo.testCaseNum,jdbcType=INTEGER},
+        #{statisticsProjectInfo.apiCaseNum,jdbcType=INTEGER},
+        #{statisticsProjectInfo.scenarioNum,jdbcType=INTEGER},
+        #{statisticsProjectInfo.testPlanNum,jdbcType=INTEGER},
+        #{statisticsProjectInfo.loadTestNum,jdbcType=INTEGER},
+        #{statisticsProjectInfo.apiDefinitionNum,jdbcType=INTEGER},
+        #{statisticsProjectInfo.organizationId,jdbcType=VARCHAR},
+        #{statisticsProjectInfo.projectId,jdbcType=VARCHAR},
+        #{statisticsProjectInfo.tfsProjectId,jdbcType=VARCHAR},
+        #{statisticsProjectInfo.tfsCollectionName,jdbcType=VARCHAR},
+        #{statisticsProjectInfo.tfsProjectName,jdbcType=VARCHAR}
+      </trim>
+    </foreach>
+  </insert>
 
-    <select id="countByExample" parameterType="com.citc.reporting.dao.example.StatisticsProjectInfoExample" resultType="java.lang.Long">
+
+  <select id="countByExample" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfoExample" resultType="java.lang.Long">
     select count(*) from statistics_project_info
     <if test="_parameter != null">
       <include refid="Example_Where_Clause" />
@@ -227,6 +255,12 @@
       </if>
       <if test="record.projectName != null">
         project_name = #{record.projectName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.organizationId != null">
+        organization_id = #{record.organizationId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.projectId != null">
+        project_id = #{record.projectId,jdbcType=VARCHAR},
       </if>
       <if test="record.testCaseNum != null">
         test_case_num = #{record.testCaseNum,jdbcType=INTEGER},
@@ -246,11 +280,14 @@
       <if test="record.apiDefinitionNum != null">
         api_definition_num = #{record.apiDefinitionNum,jdbcType=INTEGER},
       </if>
-      <if test="record.organizationId != null">
-        organization_id = #{record.organizationId,jdbcType=VARCHAR},
+      <if test="record.tfsProjectId != null">
+        tfs_project_id = #{record.tfsProjectId,jdbcType=VARCHAR},
       </if>
-      <if test="record.projectId != null">
-        project_id = #{record.projectId,jdbcType=VARCHAR},
+      <if test="record.tfsCollectionName != null">
+        tfs_collection_name = #{record.tfsCollectionName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.tfsProjectName != null">
+        tfs_project_name = #{record.tfsProjectName,jdbcType=VARCHAR},
       </if>
     </set>
     <if test="_parameter != null">
@@ -262,14 +299,17 @@
     set id = #{record.id,jdbcType=VARCHAR},
       organization_name = #{record.organizationName,jdbcType=VARCHAR},
       project_name = #{record.projectName,jdbcType=VARCHAR},
+      organization_id = #{record.organizationId,jdbcType=VARCHAR},
+      project_id = #{record.projectId,jdbcType=VARCHAR},
       test_case_num = #{record.testCaseNum,jdbcType=INTEGER},
       api_case_num = #{record.apiCaseNum,jdbcType=INTEGER},
       scenario_num = #{record.scenarioNum,jdbcType=INTEGER},
       test_plan_num = #{record.testPlanNum,jdbcType=INTEGER},
       load_test_num = #{record.loadTestNum,jdbcType=INTEGER},
       api_definition_num = #{record.apiDefinitionNum,jdbcType=INTEGER},
-      organization_id = #{record.organizationId,jdbcType=VARCHAR},
-      project_id = #{record.projectId,jdbcType=VARCHAR}
+      tfs_project_id = #{record.tfsProjectId,jdbcType=VARCHAR},
+      tfs_collection_name = #{record.tfsCollectionName,jdbcType=VARCHAR},
+      tfs_project_name = #{record.tfsProjectName,jdbcType=VARCHAR}
     <if test="_parameter != null">
       <include refid="Update_By_Example_Where_Clause" />
     </if>
@@ -282,6 +322,12 @@
       </if>
       <if test="projectName != null">
         project_name = #{projectName,jdbcType=VARCHAR},
+      </if>
+      <if test="organizationId != null">
+        organization_id = #{organizationId,jdbcType=VARCHAR},
+      </if>
+      <if test="projectId != null">
+        project_id = #{projectId,jdbcType=VARCHAR},
       </if>
       <if test="testCaseNum != null">
         test_case_num = #{testCaseNum,jdbcType=INTEGER},
@@ -301,11 +347,14 @@
       <if test="apiDefinitionNum != null">
         api_definition_num = #{apiDefinitionNum,jdbcType=INTEGER},
       </if>
-      <if test="organizationId != null">
-        organization_id = #{organizationId,jdbcType=VARCHAR},
+      <if test="tfsProjectId != null">
+        tfs_project_id = #{tfsProjectId,jdbcType=VARCHAR},
       </if>
-      <if test="projectId != null">
-        project_id = #{projectId,jdbcType=VARCHAR},
+      <if test="tfsCollectionName != null">
+        tfs_collection_name = #{tfsCollectionName,jdbcType=VARCHAR},
+      </if>
+      <if test="tfsProjectName != null">
+        tfs_project_name = #{tfsProjectName,jdbcType=VARCHAR},
       </if>
     </set>
     where id = #{id,jdbcType=VARCHAR}
@@ -314,14 +363,17 @@
     update statistics_project_info
     set organization_name = #{organizationName,jdbcType=VARCHAR},
       project_name = #{projectName,jdbcType=VARCHAR},
+      organization_id = #{organizationId,jdbcType=VARCHAR},
+      project_id = #{projectId,jdbcType=VARCHAR},
       test_case_num = #{testCaseNum,jdbcType=INTEGER},
       api_case_num = #{apiCaseNum,jdbcType=INTEGER},
       scenario_num = #{scenarioNum,jdbcType=INTEGER},
       test_plan_num = #{testPlanNum,jdbcType=INTEGER},
       load_test_num = #{loadTestNum,jdbcType=INTEGER},
       api_definition_num = #{apiDefinitionNum,jdbcType=INTEGER},
-      organization_id = #{organizationId,jdbcType=VARCHAR},
-      project_id = #{projectId,jdbcType=VARCHAR}
+      tfs_project_id = #{tfsProjectId,jdbcType=VARCHAR},
+      tfs_collection_name = #{tfsCollectionName,jdbcType=VARCHAR},
+      tfs_project_name = #{tfsProjectName,jdbcType=VARCHAR}
     where id = #{id,jdbcType=VARCHAR}
   </update>
 </mapper>
