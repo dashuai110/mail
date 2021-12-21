@@ -117,17 +117,22 @@ public class StatisticsProjectInfoService {
             List<ApiDataCountResult> countResultByApiCoverageList = extApiDefinitionMapper.countApiCoverageByProjectID(project.getId());
             if (countResultByApiCoverageList.get(0)!=null){
                 try {
-                    Thread.sleep(2000);
-                    apiCountResult.countApiCoverage(countResultByApiCoverageList);
-                    log.info(project.getName()+"覆盖率"+apiCountResult.getCoverageCount()+"未覆盖数"+apiCountResult.getUncoverageCount()+"%"+project.getId());
-                    long allCount = apiCountResult.getCoverageCount()+apiCountResult.getUncoverageCount();
+                    for (ApiDataCountResult countResult : countResultByApiCoverageList) {
+                        if("coverage".equals(countResult.getGroupField())){
+                            this.coverageCount+= countResult.getCountNumber();
+                        }else if("uncoverage".equals(countResult.getGroupField())){
+                            this.uncoverageCount+= countResult.getCountNumber();
+                        }
+                    }
+                    log.info(project.getName()+"覆盖率"+coverageCount+"未覆盖数"+uncoverageCount+"%"+project.getId());
+                    long allCount = coverageCount+uncoverageCount;
                     if(allCount!=0){
-                        float coverageRageNumber =(float)apiCountResult.getCoverageCount()*100/allCount;
+                        float coverageRageNumber =(float)coverageCount*100/allCount;
                         DecimalFormat df = new DecimalFormat("0.0");
                         projectDTO.setCoverageRage(df.format(coverageRageNumber)+"%");
                         log.info(project.getName()+"项目下统计的覆盖率"+df.format(coverageRageNumber)+"%"+project.getId());
                     }
-                } catch (InterruptedException e) {
+                } catch (Exception e) {
                     e.printStackTrace();
                 }
 
