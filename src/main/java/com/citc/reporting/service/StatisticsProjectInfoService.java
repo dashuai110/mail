@@ -114,7 +114,7 @@ public class StatisticsProjectInfoService {
                 float coverageRageNumber =(float)apiCountResult.getCoverageCount()*100/allCount;
                 DecimalFormat df = new DecimalFormat("0.0");
                 projectDTO.setCoverageRage(df.format(coverageRageNumber)+"%");
-                log.info(project.getName()+"项目下统计的覆盖率"+df.format(coverageRageNumber)+"%");
+                log.info(project.getName()+"项目下统计的覆盖率"+df.format(coverageRageNumber)+"%"+project.getId());
             }
             projectDTO.setTfsCollectionName(tfsCollectionName);
             projectDTO.setTfsProjectId(tfsProjectId);
