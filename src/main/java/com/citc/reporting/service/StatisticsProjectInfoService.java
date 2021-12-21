@@ -115,7 +115,7 @@ public class StatisticsProjectInfoService {
             ProjectDTO projectDTO = new ProjectDTO();
             projectDTO.setId(project.getId());
             List<ApiDataCountResult> countResultByApiCoverageList = extApiDefinitionMapper.countApiCoverageByProjectID(project.getId());
-            if (countResultByApiCoverageList.get(0)!=null){
+            if (countResultByApiCoverageList!=null){
                 try {
                     Thread.sleep(2000);
                     apiCountResult.countApiCoverage(countResultByApiCoverageList);
