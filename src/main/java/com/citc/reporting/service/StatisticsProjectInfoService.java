@@ -115,14 +115,22 @@ public class StatisticsProjectInfoService {
             ProjectDTO projectDTO = new ProjectDTO();
             projectDTO.setId(project.getId());
             List<ApiDataCountResult> countResultByApiCoverageList = extApiDefinitionMapper.countApiCoverageByProjectID(project.getId());
-            apiCountResult.countApiCoverage(countResultByApiCoverageList);
-            log.info(project.getName()+"覆盖率"+apiCountResult.getCoverageCount()+"未覆盖数"+apiCountResult.getUncoverageCount()+"%"+project.getId());
-            long allCount = apiCountResult.getCoverageCount()+apiCountResult.getUncoverageCount();
-            if(allCount!=0){
-                float coverageRageNumber =(float)apiCountResult.getCoverageCount()*100/allCount;
-                DecimalFormat df = new DecimalFormat("0.0");
-                projectDTO.setCoverageRage(df.format(coverageRageNumber)+"%");
-                log.info(project.getName()+"项目下统计的覆盖率"+df.format(coverageRageNumber)+"%"+project.getId());
+            if (countResultByApiCoverageList.get(0)!=null){
+                try {
+                    Thread.sleep(2000);
+                    apiCountResult.countApiCoverage(countResultByApiCoverageList);
+                    log.info(project.getName()+"覆盖率"+apiCountResult.getCoverageCount()+"未覆盖数"+apiCountResult.getUncoverageCount()+"%"+project.getId());
+                    long allCount = apiCountResult.getCoverageCount()+apiCountResult.getUncoverageCount();
+                    if(allCount!=0){
+                        float coverageRageNumber =(float)apiCountResult.getCoverageCount()*100/allCount;
+                        DecimalFormat df = new DecimalFormat("0.0");
+                        projectDTO.setCoverageRage(df.format(coverageRageNumber)+"%");
+                        log.info(project.getName()+"项目下统计的覆盖率"+df.format(coverageRageNumber)+"%"+project.getId());
+                    }
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+
             }
             projectDTO.setTfsCollectionName(tfsCollectionName);
             projectDTO.setTfsProjectId(tfsProjectId);
