@@ -100,8 +100,15 @@ public class StatisticsProjectInfoService {
         //根据项目id 查询项目对应的组织名称 以project维度去新增
         for (Project project : projects) {
             String organizationId = workspaceMap.get(project.getWorkspaceId());
-            String tfsProjectId=workspaceMaptfsProject.get(project.getWorkspaceId());
-            String tfsCollectionName=workspacCollectionName.get(project.getWorkspaceId());
+//            String tfsProjectId=workspaceMaptfsProject.get(project.getWorkspaceId());
+            String tfsProjectId=" ";
+            String tfsCollectionName=" ";
+            Workspace workspacesid = workspaceMapper.selectByPrimaryKey(project.getWorkspaceId());
+            if (workspacesid!=null){
+                 tfsProjectId=workspacesid.getTfsProjectId();
+                 tfsCollectionName=workspacesid.getTfsCollectionName();
+            }
+//            String tfsCollectionName=workspacCollectionName.get(project.getWorkspaceId());
             log.info(project.getName()+"对应的tfsCollectionName"+tfsCollectionName+" "+tfsProjectId);
             String tfsProjectName=workspaceName.get(project.getWorkspaceId());
             String organizationName = organizationMap.get(organizationId);
