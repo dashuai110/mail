@@ -144,6 +144,9 @@ public class StatisticsProjectInfoService {
             projectDTO.setOrganizationName(organizationName);
             projectDTO.setOrganizationId(organizationId);
             projectList.add(projectDTO);
+            
+            coverageCount=0;
+            uncoverageCount=0;
         }
 
         List<StatisticsProjectInfo> statisticsProjectInfoList = new ArrayList<>();
