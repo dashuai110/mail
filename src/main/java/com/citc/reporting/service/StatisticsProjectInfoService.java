@@ -12,6 +12,7 @@ import com.citc.reporting.dao.mapper.secondary.StatisticsProjectInfoMapper;
 import com.citc.reporting.dto.ApiDataCountDTO;
 import com.citc.reporting.dto.ProjectDTO;
 import com.google.common.collect.Lists;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,7 +23,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
+@Slf4j
 @Service
 public class StatisticsProjectInfoService {
 
@@ -101,6 +102,7 @@ public class StatisticsProjectInfoService {
             String organizationId = workspaceMap.get(project.getWorkspaceId());
             String tfsProjectId=workspaceMaptfsProject.get(project.getWorkspaceId());
             String tfsCollectionName=workspacCollectionName.get(project.getWorkspaceId());
+            log.info(project.getName()+"对应的tfsCollectionName"+tfsCollectionName+" "+tfsProjectId);
             String tfsProjectName=workspaceName.get(project.getWorkspaceId());
             String organizationName = organizationMap.get(organizationId);
             ProjectDTO projectDTO = new ProjectDTO();
@@ -112,6 +114,7 @@ public class StatisticsProjectInfoService {
                 float coverageRageNumber =(float)apiCountResult.getCoverageCount()*100/allCount;
                 DecimalFormat df = new DecimalFormat("0.0");
                 projectDTO.setCoverageRage(df.format(coverageRageNumber)+"%");
+                log.info(project.getName()+"项目下统计的覆盖率"+df.format(coverageRageNumber)+"%");
             }
             projectDTO.setTfsCollectionName(tfsCollectionName);
             projectDTO.setTfsProjectId(tfsProjectId);
