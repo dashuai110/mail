@@ -68,7 +68,7 @@
     </where>
   </sql>
   <sql id="Base_Column_List">
-    id, organization_id, `name`, description, create_time, update_time
+    id, organization_id, `name`, description, create_time, update_time,tfs_project_id,tfs_collection_name
   </sql>
   <select id="selectByExample" parameterType="com.citc.reporting.dao.example.WorkspaceExample" resultMap="BaseResultMap">
     select

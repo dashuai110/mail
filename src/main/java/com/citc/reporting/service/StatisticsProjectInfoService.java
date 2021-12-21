@@ -1,25 +1,15 @@
 package com.citc.reporting.service;
 
-import com.citc.reporting.dao.entity.Organization;
-import com.citc.reporting.dao.entity.Project;
-import com.citc.reporting.dao.entity.StatisticsProjectInfo;
-import com.citc.reporting.dao.entity.Workspace;
+import com.citc.reporting.dao.entity.*;
 import com.citc.reporting.dao.example.ApiDefinitionExample;
 import com.citc.reporting.dao.example.ApiScenarioExample;
 import com.citc.reporting.dao.example.ApiTestCaseExample;
 import com.citc.reporting.dao.example.LoadTestExample;
 import com.citc.reporting.dao.example.TestCaseExample;
 import com.citc.reporting.dao.example.TestPlanExample;
-import com.citc.reporting.dao.mapper.primary.ApiDefinitionMapper;
-import com.citc.reporting.dao.mapper.primary.ApiScenarioMapper;
-import com.citc.reporting.dao.mapper.primary.ApiTestCaseMapper;
-import com.citc.reporting.dao.mapper.primary.LoadTestMapper;
-import com.citc.reporting.dao.mapper.primary.OrganizationMapper;
-import com.citc.reporting.dao.mapper.primary.ProjectMapper;
+import com.citc.reporting.dao.mapper.primary.*;
 import com.citc.reporting.dao.mapper.secondary.StatisticsProjectInfoMapper;
-import com.citc.reporting.dao.mapper.primary.TestCaseMapper;
-import com.citc.reporting.dao.mapper.primary.TestPlanMapper;
-import com.citc.reporting.dao.mapper.primary.WorkspaceMapper;
+import com.citc.reporting.dto.ApiDataCountDTO;
 import com.citc.reporting.dto.ProjectDTO;
 import com.google.common.collect.Lists;
 import org.apache.commons.collections4.CollectionUtils;
@@ -27,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -52,7 +43,8 @@ public class StatisticsProjectInfoService {
 
     @Resource
     private ApiTestCaseMapper apiTestCaseMapper;
-
+    @Resource
+    private ExtApiDefinitionMapper  extApiDefinitionMapper;
     @Resource
     private ApiScenarioMapper apiScenarioMapper;
 
@@ -68,20 +60,35 @@ public class StatisticsProjectInfoService {
     private static final int BATH_INSERT_NUM = 100;
 
     /**
+     * 未覆盖
+     */
+    private long uncoverageCount = 0;
+    /**
+     * 已覆盖
+     */
+    private long coverageCount = 0;
+    /**
      * 每日统计-项目信息
      */
     @Transactional(rollbackFor = Exception.class)
     public void execute() {
         //先删除存量表内数据
+        ApiDataCountDTO apiCountResult = new ApiDataCountDTO();
         statisticsProjectInfoMapper.deleteByExample(null);
         //查询所有项目及对应的组织名称
         List<ProjectDTO> projectList = new ArrayList<>();
         List<Project> projects = projectMapper.selectByExample(null);
         //获取所有工作空间
         Map<String,String> workspaceMap = new HashMap<>();
+        Map<String,String> workspaceMaptfsProject = new HashMap<>();
+        Map<String,String> workspacCollectionName = new HashMap<>();
+        Map<String,String> workspaceName = new HashMap<>();
         List<Workspace> workspaces = workspaceMapper.selectByExample(null);
         for (Workspace workspace : workspaces) {
             workspaceMap.put(workspace.getId(),workspace.getOrganizationId());
+            workspaceMaptfsProject.put(workspace.getId(),workspace.getTfsProjectId());
+            workspacCollectionName.put(workspace.getId(),workspace.getTfsCollectionName());
+            workspaceName.put(workspace.getId(),workspace.getName());
         }
         //获取所有组织
         Map<String,String> organizationMap = new HashMap<>();
@@ -89,12 +96,26 @@ public class StatisticsProjectInfoService {
         for (Organization organization : organizations) {
             organizationMap.put(organization.getId(),organization.getName());
         }
-        //根据项目id 查询项目对应的组织名称
+        //根据项目id 查询项目对应的组织名称 以project维度去新增
         for (Project project : projects) {
             String organizationId = workspaceMap.get(project.getWorkspaceId());
+            String tfsProjectId=workspaceMaptfsProject.get(project.getWorkspaceId());
+            String tfsCollectionName=workspacCollectionName.get(project.getWorkspaceId());
+            String tfsProjectName=workspaceName.get(project.getWorkspaceId());
             String organizationName = organizationMap.get(organizationId);
             ProjectDTO projectDTO = new ProjectDTO();
             projectDTO.setId(project.getId());
+            List<ApiDataCountResult> countResultByApiCoverageList = extApiDefinitionMapper.countApiCoverageByProjectID(project.getId());
+            apiCountResult.countApiCoverage(countResultByApiCoverageList);
+            long allCount = apiCountResult.getCoverageCount()+apiCountResult.getUncoverageCount();
+            if(allCount!=0){
+                float coverageRageNumber =(float)apiCountResult.getCoverageCount()*100/allCount;
+                DecimalFormat df = new DecimalFormat("0.0");
+                projectDTO.setCoverageRage(df.format(coverageRageNumber)+"%");
+            }
+            projectDTO.setTfsCollectionName(tfsCollectionName);
+            projectDTO.setTfsProjectId(tfsProjectId);
+            projectDTO.setTfsProjectName(tfsProjectName);
             projectDTO.setName(project.getName());
             projectDTO.setOrganizationName(organizationName);
             projectDTO.setOrganizationId(organizationId);
@@ -111,8 +132,14 @@ public class StatisticsProjectInfoService {
             statisticsProjectInfo.setProjectName(projectDTO.getName());
             //存组织名称
             statisticsProjectInfo.setOrganizationName(projectDTO.getOrganizationName());
+            statisticsProjectInfo.setCoverageRage(projectDTO.getCoverageRage());
             //存项目id和组织id
             statisticsProjectInfo.setProjectId(projectDTO.getId());
+            //tfs工作空间维度对应的projectname,projectid
+            statisticsProjectInfo.setTfsProjectId(projectDTO.getTfsProjectId());
+            statisticsProjectInfo.setTfsCollectionName(projectDTO.getTfsCollectionName());
+            statisticsProjectInfo.setTfsProjectName(projectDTO.getTfsProjectName());
+//            statisticsProjectInfo.setTfsCollectionName(projectDTO.get);
             statisticsProjectInfo.setOrganizationId(projectDTO.getOrganizationId());
             //存测试计划数量
             TestPlanExample testPlanExample = new TestPlanExample();

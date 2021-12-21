@@ -19,6 +19,11 @@ public class Workspace implements Serializable {
 
     private Long updateTime;
 
+    private int tfsId;
+
+    private String  tfsProjectId;
+
+    private String tfsCollectionName;
     private static final long serialVersionUID = 1L;
 
 }
