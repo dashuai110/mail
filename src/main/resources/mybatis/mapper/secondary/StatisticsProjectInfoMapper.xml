@@ -16,6 +16,7 @@
     <result column="tfs_project_id" jdbcType="VARCHAR" property="tfsProjectId" />
     <result column="tfs_collection_name" jdbcType="VARCHAR" property="tfsCollectionName" />
     <result column="tfs_project_name" jdbcType="VARCHAR" property="tfsProjectName" />
+    <result column="coverage_rage" jdbcType="VARCHAR" property="coverageRage" />
   </resultMap>
   <sql id="Example_Where_Clause">
     <where>
@@ -78,7 +79,7 @@
   <sql id="Base_Column_List">
     id, organization_name, project_name, organization_id, project_id, test_case_num, 
     api_case_num, scenario_num, test_plan_num, load_test_num, api_definition_num, tfs_project_id, 
-    tfs_collection_name, tfs_project_name
+    tfs_collection_name, tfs_project_name, coverage_rage
   </sql>
   <select id="selectByExample" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfoExample" resultMap="BaseResultMap">
     select
@@ -115,12 +116,14 @@
       organization_id, project_id, test_case_num, 
       api_case_num, scenario_num, test_plan_num, 
       load_test_num, api_definition_num, tfs_project_id, 
-      tfs_collection_name, tfs_project_name)
+      tfs_collection_name, tfs_project_name, coverage_rage
+      )
     values (#{id,jdbcType=VARCHAR}, #{organizationName,jdbcType=VARCHAR}, #{projectName,jdbcType=VARCHAR}, 
       #{organizationId,jdbcType=VARCHAR}, #{projectId,jdbcType=VARCHAR}, #{testCaseNum,jdbcType=INTEGER}, 
       #{apiCaseNum,jdbcType=INTEGER}, #{scenarioNum,jdbcType=INTEGER}, #{testPlanNum,jdbcType=INTEGER}, 
       #{loadTestNum,jdbcType=INTEGER}, #{apiDefinitionNum,jdbcType=INTEGER}, #{tfsProjectId,jdbcType=VARCHAR}, 
-      #{tfsCollectionName,jdbcType=VARCHAR}, #{tfsProjectName,jdbcType=VARCHAR})
+      #{tfsCollectionName,jdbcType=VARCHAR}, #{tfsProjectName,jdbcType=VARCHAR}, #{coverageRage,jdbcType=VARCHAR}
+      )
   </insert>
   <insert id="insertSelective" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfo">
     insert into statistics_project_info
@@ -167,6 +170,9 @@
       <if test="tfsProjectName != null">
         tfs_project_name,
       </if>
+      <if test="coverageRage != null">
+        coverage_rage,
+      </if>
     </trim>
     <trim prefix="values (" suffix=")" suffixOverrides=",">
       <if test="id != null">
@@ -211,12 +217,15 @@
       <if test="tfsProjectName != null">
         #{tfsProjectName,jdbcType=VARCHAR},
       </if>
+      <if test="coverageRage != null">
+        #{coverageRage,jdbcType=VARCHAR},
+      </if>
     </trim>
   </insert>
 
   <insert id="bathInsertStatisticsProjectInfo" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfo">
     insert into statistics_project_info
-    (id,organization_name,project_name,test_case_num,api_case_num,scenario_num,test_plan_num,load_test_num,api_definition_num,organization_id,project_id,tfs_project_id,tfs_collection_name,tfs_project_name) values
+    (id,organization_name,project_name,test_case_num,api_case_num,scenario_num,test_plan_num,load_test_num,api_definition_num,organization_id,project_id,tfs_project_id,tfs_collection_name,tfs_project_name,coverage_rage) values
     <foreach collection="statisticsProjectInfoList" item="statisticsProjectInfo" separator=",">
       <trim prefix="(" suffix=")" suffixOverrides=",">
         #{statisticsProjectInfo.id,jdbcType=VARCHAR},
@@ -232,12 +241,11 @@
         #{statisticsProjectInfo.projectId,jdbcType=VARCHAR},
         #{statisticsProjectInfo.tfsProjectId,jdbcType=VARCHAR},
         #{statisticsProjectInfo.tfsCollectionName,jdbcType=VARCHAR},
-        #{statisticsProjectInfo.tfsProjectName,jdbcType=VARCHAR}
+        #{statisticsProjectInfo.tfsProjectName,jdbcType=VARCHAR},
+        #{statisticsProjectInfo.coverageRage,jdbcType=VARCHAR}
       </trim>
     </foreach>
   </insert>
-
-
   <select id="countByExample" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfoExample" resultType="java.lang.Long">
     select count(*) from statistics_project_info
     <if test="_parameter != null">
@@ -289,6 +297,9 @@
       <if test="record.tfsProjectName != null">
         tfs_project_name = #{record.tfsProjectName,jdbcType=VARCHAR},
       </if>
+      <if test="record.coverageRage != null">
+        coverage_rage = #{record.coverageRage,jdbcType=VARCHAR},
+      </if>
     </set>
     <if test="_parameter != null">
       <include refid="Update_By_Example_Where_Clause" />
@@ -309,7 +320,8 @@
       api_definition_num = #{record.apiDefinitionNum,jdbcType=INTEGER},
       tfs_project_id = #{record.tfsProjectId,jdbcType=VARCHAR},
       tfs_collection_name = #{record.tfsCollectionName,jdbcType=VARCHAR},
-      tfs_project_name = #{record.tfsProjectName,jdbcType=VARCHAR}
+      tfs_project_name = #{record.tfsProjectName,jdbcType=VARCHAR},
+      coverage_rage = #{record.coverageRage,jdbcType=VARCHAR}
     <if test="_parameter != null">
       <include refid="Update_By_Example_Where_Clause" />
     </if>
@@ -356,6 +368,9 @@
       <if test="tfsProjectName != null">
         tfs_project_name = #{tfsProjectName,jdbcType=VARCHAR},
       </if>
+      <if test="coverageRage != null">
+        coverage_rage = #{coverageRage,jdbcType=VARCHAR},
+      </if>
     </set>
     where id = #{id,jdbcType=VARCHAR}
   </update>
@@ -373,7 +388,8 @@
       api_definition_num = #{apiDefinitionNum,jdbcType=INTEGER},
       tfs_project_id = #{tfsProjectId,jdbcType=VARCHAR},
       tfs_collection_name = #{tfsCollectionName,jdbcType=VARCHAR},
-      tfs_project_name = #{tfsProjectName,jdbcType=VARCHAR}
+      tfs_project_name = #{tfsProjectName,jdbcType=VARCHAR},
+      coverage_rage = #{coverageRage,jdbcType=VARCHAR}
     where id = #{id,jdbcType=VARCHAR}
   </update>
 </mapper>

@@ -1023,6 +1023,76 @@ public class StatisticsProjectInfoExample {
             addCriterion("tfs_project_name not between", value1, value2, "tfsProjectName");
             return (Criteria) this;
         }
+
+        public Criteria andCoverageRageIsNull() {
+            addCriterion("coverage_rage is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageRageIsNotNull() {
+            addCriterion("coverage_rage is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageRageEqualTo(String value) {
+            addCriterion("coverage_rage =", value, "coverageRage");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageRageNotEqualTo(String value) {
+            addCriterion("coverage_rage <>", value, "coverageRage");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageRageGreaterThan(String value) {
+            addCriterion("coverage_rage >", value, "coverageRage");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageRageGreaterThanOrEqualTo(String value) {
+            addCriterion("coverage_rage >=", value, "coverageRage");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageRageLessThan(String value) {
+            addCriterion("coverage_rage <", value, "coverageRage");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageRageLessThanOrEqualTo(String value) {
+            addCriterion("coverage_rage <=", value, "coverageRage");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageRageLike(String value) {
+            addCriterion("coverage_rage like", value, "coverageRage");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageRageNotLike(String value) {
+            addCriterion("coverage_rage not like", value, "coverageRage");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageRageIn(List<String> values) {
+            addCriterion("coverage_rage in", values, "coverageRage");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageRageNotIn(List<String> values) {
+            addCriterion("coverage_rage not in", values, "coverageRage");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageRageBetween(String value1, String value2) {
+            addCriterion("coverage_rage between", value1, value2, "coverageRage");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageRageNotBetween(String value1, String value2) {
+            addCriterion("coverage_rage not between", value1, value2, "coverageRage");
+            return (Criteria) this;
+        }
     }
 
     public static class Criteria extends GeneratedCriteria {

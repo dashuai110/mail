@@ -37,6 +37,8 @@ public class ProjectDTO {
 
     private String tfsProjectId;
 
+    private String coverageRage;
+
     private boolean repeatable;
 
 

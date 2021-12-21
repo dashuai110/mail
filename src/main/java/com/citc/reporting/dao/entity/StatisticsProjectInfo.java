@@ -31,6 +31,8 @@ public class StatisticsProjectInfo implements Serializable {
 
     private String tfsProjectName;
 
+    private String coverageRage;
+
     private static final long serialVersionUID = 1L;
 
     public String getId() {
@@ -145,6 +147,14 @@ public class StatisticsProjectInfo implements Serializable {
         this.tfsProjectName = tfsProjectName == null ? null : tfsProjectName.trim();
     }
 
+    public String getCoverageRage() {
+        return coverageRage;
+    }
+
+    public void setCoverageRage(String coverageRage) {
+        this.coverageRage = coverageRage == null ? null : coverageRage.trim();
+    }
+
     @Override
     public boolean equals(Object that) {
         if (this == that) {
@@ -170,7 +180,8 @@ public class StatisticsProjectInfo implements Serializable {
             && (this.getApiDefinitionNum() == null ? other.getApiDefinitionNum() == null : this.getApiDefinitionNum().equals(other.getApiDefinitionNum()))
             && (this.getTfsProjectId() == null ? other.getTfsProjectId() == null : this.getTfsProjectId().equals(other.getTfsProjectId()))
             && (this.getTfsCollectionName() == null ? other.getTfsCollectionName() == null : this.getTfsCollectionName().equals(other.getTfsCollectionName()))
-            && (this.getTfsProjectName() == null ? other.getTfsProjectName() == null : this.getTfsProjectName().equals(other.getTfsProjectName()));
+            && (this.getTfsProjectName() == null ? other.getTfsProjectName() == null : this.getTfsProjectName().equals(other.getTfsProjectName()))
+            && (this.getCoverageRage() == null ? other.getCoverageRage() == null : this.getCoverageRage().equals(other.getCoverageRage()));
     }
 
     @Override
@@ -191,6 +202,7 @@ public class StatisticsProjectInfo implements Serializable {
         result = prime * result + ((getTfsProjectId() == null) ? 0 : getTfsProjectId().hashCode());
         result = prime * result + ((getTfsCollectionName() == null) ? 0 : getTfsCollectionName().hashCode());
         result = prime * result + ((getTfsProjectName() == null) ? 0 : getTfsProjectName().hashCode());
+        result = prime * result + ((getCoverageRage() == null) ? 0 : getCoverageRage().hashCode());
         return result;
     }
 }
