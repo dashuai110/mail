@@ -116,6 +116,7 @@ public class StatisticsProjectInfoService {
             projectDTO.setId(project.getId());
             List<ApiDataCountResult> countResultByApiCoverageList = extApiDefinitionMapper.countApiCoverageByProjectID(project.getId());
             apiCountResult.countApiCoverage(countResultByApiCoverageList);
+            log.info(project.getName()+"覆盖率"+apiCountResult.getCoverageCount()+"未覆盖数"+apiCountResult.getUncoverageCount()+"%"+project.getId());
             long allCount = apiCountResult.getCoverageCount()+apiCountResult.getUncoverageCount();
             if(allCount!=0){
                 float coverageRageNumber =(float)apiCountResult.getCoverageCount()*100/allCount;
