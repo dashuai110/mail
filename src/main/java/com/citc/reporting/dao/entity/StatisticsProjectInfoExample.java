@@ -1093,6 +1093,146 @@ public class StatisticsProjectInfoExample {
             addCriterion("coverage_rage not between", value1, value2, "coverageRage");
             return (Criteria) this;
         }
+
+        public Criteria andCoverageCountIsNull() {
+            addCriterion("coverage_count is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageCountIsNotNull() {
+            addCriterion("coverage_count is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageCountEqualTo(String value) {
+            addCriterion("coverage_count =", value, "coverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageCountNotEqualTo(String value) {
+            addCriterion("coverage_count <>", value, "coverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageCountGreaterThan(String value) {
+            addCriterion("coverage_count >", value, "coverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageCountGreaterThanOrEqualTo(String value) {
+            addCriterion("coverage_count >=", value, "coverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageCountLessThan(String value) {
+            addCriterion("coverage_count <", value, "coverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageCountLessThanOrEqualTo(String value) {
+            addCriterion("coverage_count <=", value, "coverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageCountLike(String value) {
+            addCriterion("coverage_count like", value, "coverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageCountNotLike(String value) {
+            addCriterion("coverage_count not like", value, "coverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageCountIn(List<String> values) {
+            addCriterion("coverage_count in", values, "coverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageCountNotIn(List<String> values) {
+            addCriterion("coverage_count not in", values, "coverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageCountBetween(String value1, String value2) {
+            addCriterion("coverage_count between", value1, value2, "coverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andCoverageCountNotBetween(String value1, String value2) {
+            addCriterion("coverage_count not between", value1, value2, "coverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andUncoverageCountIsNull() {
+            addCriterion("uncoverage_count is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andUncoverageCountIsNotNull() {
+            addCriterion("uncoverage_count is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andUncoverageCountEqualTo(String value) {
+            addCriterion("uncoverage_count =", value, "uncoverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andUncoverageCountNotEqualTo(String value) {
+            addCriterion("uncoverage_count <>", value, "uncoverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andUncoverageCountGreaterThan(String value) {
+            addCriterion("uncoverage_count >", value, "uncoverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andUncoverageCountGreaterThanOrEqualTo(String value) {
+            addCriterion("uncoverage_count >=", value, "uncoverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andUncoverageCountLessThan(String value) {
+            addCriterion("uncoverage_count <", value, "uncoverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andUncoverageCountLessThanOrEqualTo(String value) {
+            addCriterion("uncoverage_count <=", value, "uncoverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andUncoverageCountLike(String value) {
+            addCriterion("uncoverage_count like", value, "uncoverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andUncoverageCountNotLike(String value) {
+            addCriterion("uncoverage_count not like", value, "uncoverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andUncoverageCountIn(List<String> values) {
+            addCriterion("uncoverage_count in", values, "uncoverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andUncoverageCountNotIn(List<String> values) {
+            addCriterion("uncoverage_count not in", values, "uncoverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andUncoverageCountBetween(String value1, String value2) {
+            addCriterion("uncoverage_count between", value1, value2, "uncoverageCount");
+            return (Criteria) this;
+        }
+
+        public Criteria andUncoverageCountNotBetween(String value1, String value2) {
+            addCriterion("uncoverage_count not between", value1, value2, "uncoverageCount");
+            return (Criteria) this;
+        }
     }
 
     public static class Criteria extends GeneratedCriteria {

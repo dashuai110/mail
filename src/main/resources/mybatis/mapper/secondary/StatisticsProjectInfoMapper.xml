@@ -17,6 +17,406 @@
     <result column="tfs_collection_name" jdbcType="VARCHAR" property="tfsCollectionName" />
     <result column="tfs_project_name" jdbcType="VARCHAR" property="tfsProjectName" />
     <result column="coverage_rage" jdbcType="VARCHAR" property="coverageRage" />
+    <result column="coverage_count" jdbcType="VARCHAR" property="coverageCount" />
+    <result column="uncoverage_count" jdbcType="VARCHAR" property="uncoverageCount" />
+  </resultMap>
+  <sql id="Example_Where_Clause">
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause">
+    <where>
+      <foreach collection="example.oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List">
+    id, organization_name, project_name, organization_id, project_id, test_case_num, 
+    api_case_num, scenario_num, test_plan_num, load_test_num, api_definition_num, tfs_project_id, 
+    tfs_collection_name, tfs_project_name, coverage_rage, coverage_count, uncoverage_count
+  </sql>
+  <select id="selectByExample" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfoExample" resultMap="BaseResultMap">
+    select
+    <if test="distinct">
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from statistics_project_info
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from statistics_project_info
+    where id = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from statistics_project_info
+    where id = #{id,jdbcType=VARCHAR}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfoExample">
+    delete from statistics_project_info
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfo">
+    insert into statistics_project_info (id, organization_name, project_name, 
+      organization_id, project_id, test_case_num, 
+      api_case_num, scenario_num, test_plan_num, 
+      load_test_num, api_definition_num, tfs_project_id, 
+      tfs_collection_name, tfs_project_name, coverage_rage, 
+      coverage_count, uncoverage_count)
+    values (#{id,jdbcType=VARCHAR}, #{organizationName,jdbcType=VARCHAR}, #{projectName,jdbcType=VARCHAR}, 
+      #{organizationId,jdbcType=VARCHAR}, #{projectId,jdbcType=VARCHAR}, #{testCaseNum,jdbcType=INTEGER}, 
+      #{apiCaseNum,jdbcType=INTEGER}, #{scenarioNum,jdbcType=INTEGER}, #{testPlanNum,jdbcType=INTEGER}, 
+      #{loadTestNum,jdbcType=INTEGER}, #{apiDefinitionNum,jdbcType=INTEGER}, #{tfsProjectId,jdbcType=VARCHAR}, 
+      #{tfsCollectionName,jdbcType=VARCHAR}, #{tfsProjectName,jdbcType=VARCHAR}, #{coverageRage,jdbcType=VARCHAR}, 
+      #{coverageCount,jdbcType=VARCHAR}, #{uncoverageCount,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfo">
+    insert into statistics_project_info
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="organizationName != null">
+        organization_name,
+      </if>
+      <if test="projectName != null">
+        project_name,
+      </if>
+      <if test="organizationId != null">
+        organization_id,
+      </if>
+      <if test="projectId != null">
+        project_id,
+      </if>
+      <if test="testCaseNum != null">
+        test_case_num,
+      </if>
+      <if test="apiCaseNum != null">
+        api_case_num,
+      </if>
+      <if test="scenarioNum != null">
+        scenario_num,
+      </if>
+      <if test="testPlanNum != null">
+        test_plan_num,
+      </if>
+      <if test="loadTestNum != null">
+        load_test_num,
+      </if>
+      <if test="apiDefinitionNum != null">
+        api_definition_num,
+      </if>
+      <if test="tfsProjectId != null">
+        tfs_project_id,
+      </if>
+      <if test="tfsCollectionName != null">
+        tfs_collection_name,
+      </if>
+      <if test="tfsProjectName != null">
+        tfs_project_name,
+      </if>
+      <if test="coverageRage != null">
+        coverage_rage,
+      </if>
+      <if test="coverageCount != null">
+        coverage_count,
+      </if>
+      <if test="uncoverageCount != null">
+        uncoverage_count,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="organizationName != null">
+        #{organizationName,jdbcType=VARCHAR},
+      </if>
+      <if test="projectName != null">
+        #{projectName,jdbcType=VARCHAR},
+      </if>
+      <if test="organizationId != null">
+        #{organizationId,jdbcType=VARCHAR},
+      </if>
+      <if test="projectId != null">
+        #{projectId,jdbcType=VARCHAR},
+      </if>
+      <if test="testCaseNum != null">
+        #{testCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="apiCaseNum != null">
+        #{apiCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="scenarioNum != null">
+        #{scenarioNum,jdbcType=INTEGER},
+      </if>
+      <if test="testPlanNum != null">
+        #{testPlanNum,jdbcType=INTEGER},
+      </if>
+      <if test="loadTestNum != null">
+        #{loadTestNum,jdbcType=INTEGER},
+      </if>
+      <if test="apiDefinitionNum != null">
+        #{apiDefinitionNum,jdbcType=INTEGER},
+      </if>
+      <if test="tfsProjectId != null">
+        #{tfsProjectId,jdbcType=VARCHAR},
+      </if>
+      <if test="tfsCollectionName != null">
+        #{tfsCollectionName,jdbcType=VARCHAR},
+      </if>
+      <if test="tfsProjectName != null">
+        #{tfsProjectName,jdbcType=VARCHAR},
+      </if>
+      <if test="coverageRage != null">
+        #{coverageRage,jdbcType=VARCHAR},
+      </if>
+      <if test="coverageCount != null">
+        #{coverageCount,jdbcType=VARCHAR},
+      </if>
+      <if test="uncoverageCount != null">
+        #{uncoverageCount,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfoExample" resultType="java.lang.Long">
+    select count(*) from statistics_project_info
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map">
+    update statistics_project_info
+    <set>
+      <if test="record.id != null">
+        id = #{record.id,jdbcType=VARCHAR},
+      </if>
+      <if test="record.organizationName != null">
+        organization_name = #{record.organizationName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.projectName != null">
+        project_name = #{record.projectName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.organizationId != null">
+        organization_id = #{record.organizationId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.projectId != null">
+        project_id = #{record.projectId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.testCaseNum != null">
+        test_case_num = #{record.testCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.apiCaseNum != null">
+        api_case_num = #{record.apiCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.scenarioNum != null">
+        scenario_num = #{record.scenarioNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.testPlanNum != null">
+        test_plan_num = #{record.testPlanNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.loadTestNum != null">
+        load_test_num = #{record.loadTestNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.apiDefinitionNum != null">
+        api_definition_num = #{record.apiDefinitionNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.tfsProjectId != null">
+        tfs_project_id = #{record.tfsProjectId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.tfsCollectionName != null">
+        tfs_collection_name = #{record.tfsCollectionName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.tfsProjectName != null">
+        tfs_project_name = #{record.tfsProjectName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.coverageRage != null">
+        coverage_rage = #{record.coverageRage,jdbcType=VARCHAR},
+      </if>
+      <if test="record.coverageCount != null">
+        coverage_count = #{record.coverageCount,jdbcType=VARCHAR},
+      </if>
+      <if test="record.uncoverageCount != null">
+        uncoverage_count = #{record.uncoverageCount,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map">
+    update statistics_project_info
+    set id = #{record.id,jdbcType=VARCHAR},
+      organization_name = #{record.organizationName,jdbcType=VARCHAR},
+      project_name = #{record.projectName,jdbcType=VARCHAR},
+      organization_id = #{record.organizationId,jdbcType=VARCHAR},
+      project_id = #{record.projectId,jdbcType=VARCHAR},
+      test_case_num = #{record.testCaseNum,jdbcType=INTEGER},
+      api_case_num = #{record.apiCaseNum,jdbcType=INTEGER},
+      scenario_num = #{record.scenarioNum,jdbcType=INTEGER},
+      test_plan_num = #{record.testPlanNum,jdbcType=INTEGER},
+      load_test_num = #{record.loadTestNum,jdbcType=INTEGER},
+      api_definition_num = #{record.apiDefinitionNum,jdbcType=INTEGER},
+      tfs_project_id = #{record.tfsProjectId,jdbcType=VARCHAR},
+      tfs_collection_name = #{record.tfsCollectionName,jdbcType=VARCHAR},
+      tfs_project_name = #{record.tfsProjectName,jdbcType=VARCHAR},
+      coverage_rage = #{record.coverageRage,jdbcType=VARCHAR},
+      coverage_count = #{record.coverageCount,jdbcType=VARCHAR},
+      uncoverage_count = #{record.uncoverageCount,jdbcType=VARCHAR}
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+
+
+
+  <update id="updateByPrimaryKeySelective" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfo">
+    update statistics_project_info
+    <set>
+      <if test="organizationName != null">
+        organization_name = #{organizationName,jdbcType=VARCHAR},
+      </if>
+      <if test="projectName != null">
+        project_name = #{projectName,jdbcType=VARCHAR},
+      </if>
+      <if test="organizationId != null">
+        organization_id = #{organizationId,jdbcType=VARCHAR},
+      </if>
+      <if test="projectId != null">
+        project_id = #{projectId,jdbcType=VARCHAR},
+      </if>
+      <if test="testCaseNum != null">
+        test_case_num = #{testCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="apiCaseNum != null">
+        api_case_num = #{apiCaseNum,jdbcType=INTEGER},
+      </if>
+      <if test="scenarioNum != null">
+        scenario_num = #{scenarioNum,jdbcType=INTEGER},
+      </if>
+      <if test="testPlanNum != null">
+        test_plan_num = #{testPlanNum,jdbcType=INTEGER},
+      </if>
+      <if test="loadTestNum != null">
+        load_test_num = #{loadTestNum,jdbcType=INTEGER},
+      </if>
+      <if test="apiDefinitionNum != null">
+        api_definition_num = #{apiDefinitionNum,jdbcType=INTEGER},
+      </if>
+      <if test="tfsProjectId != null">
+        tfs_project_id = #{tfsProjectId,jdbcType=VARCHAR},
+      </if>
+      <if test="tfsCollectionName != null">
+        tfs_collection_name = #{tfsCollectionName,jdbcType=VARCHAR},
+      </if>
+      <if test="tfsProjectName != null">
+        tfs_project_name = #{tfsProjectName,jdbcType=VARCHAR},
+      </if>
+      <if test="coverageRage != null">
+        coverage_rage = #{coverageRage,jdbcType=VARCHAR},
+      </if>
+      <if test="coverageCount != null">
+        coverage_count = #{coverageCount,jdbcType=VARCHAR},
+      </if>
+      <if test="uncoverageCount != null">
+        uncoverage_count = #{uncoverageCount,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfo">
+    update statistics_project_info
+    set organization_name = #{organizationName,jdbcType=VARCHAR},
+      project_name = #{projectName,jdbcType=VARCHAR},
+      organization_id = #{organizationId,jdbcType=VARCHAR},
+      project_id = #{projectId,jdbcType=VARCHAR},
+      test_case_num = #{testCaseNum,jdbcType=INTEGER},
+      api_case_num = #{apiCaseNum,jdbcType=INTEGER},
+      scenario_num = #{scenarioNum,jdbcType=INTEGER},
+      test_plan_num = #{testPlanNum,jdbcType=INTEGER},
+      load_test_num = #{loadTestNum,jdbcType=INTEGER},
+      api_definition_num = #{apiDefinitionNum,jdbcType=INTEGER},
+      tfs_project_id = #{tfsProjectId,jdbcType=VARCHAR},
+      tfs_collection_name = #{tfsCollectionName,jdbcType=VARCHAR},
+      tfs_project_name = #{tfsProjectName,jdbcType=VARCHAR},
+      coverage_rage = #{coverageRage,jdbcType=VARCHAR},
+      coverage_count = #{coverageCount,jdbcType=VARCHAR},
+      uncoverage_count = #{uncoverageCount,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=VARCHAR}
+  </update>
+  <resultMap id="BaseResultMap" type="com.citc.reporting.dao.entity.StatisticsProjectInfo">
+    <id column="id" jdbcType="VARCHAR" property="id" />
+    <result column="organization_name" jdbcType="VARCHAR" property="organizationName" />
+    <result column="project_name" jdbcType="VARCHAR" property="projectName" />
+    <result column="organization_id" jdbcType="VARCHAR" property="organizationId" />
+    <result column="project_id" jdbcType="VARCHAR" property="projectId" />
+    <result column="test_case_num" jdbcType="INTEGER" property="testCaseNum" />
+    <result column="api_case_num" jdbcType="INTEGER" property="apiCaseNum" />
+    <result column="scenario_num" jdbcType="INTEGER" property="scenarioNum" />
+    <result column="test_plan_num" jdbcType="INTEGER" property="testPlanNum" />
+    <result column="load_test_num" jdbcType="INTEGER" property="loadTestNum" />
+    <result column="api_definition_num" jdbcType="INTEGER" property="apiDefinitionNum" />
+    <result column="tfs_project_id" jdbcType="VARCHAR" property="tfsProjectId" />
+    <result column="tfs_collection_name" jdbcType="VARCHAR" property="tfsCollectionName" />
+    <result column="tfs_project_name" jdbcType="VARCHAR" property="tfsProjectName" />
+    <result column="coverage_rage" jdbcType="VARCHAR" property="coverageRage" />
   </resultMap>
   <sql id="Example_Where_Clause">
     <where>
@@ -225,7 +625,7 @@
 
   <insert id="bathInsertStatisticsProjectInfo" parameterType="com.citc.reporting.dao.entity.StatisticsProjectInfo">
     insert into statistics_project_info
-    (id,organization_name,project_name,test_case_num,api_case_num,scenario_num,test_plan_num,load_test_num,api_definition_num,organization_id,project_id,tfs_project_id,tfs_collection_name,tfs_project_name,coverage_rage) values
+    (id,organization_name,project_name,test_case_num,api_case_num,scenario_num,test_plan_num,load_test_num,api_definition_num,organization_id,project_id,tfs_project_id,tfs_collection_name,tfs_project_name,coverage_rage,coverage_count,uncoverage_count) values
     <foreach collection="statisticsProjectInfoList" item="statisticsProjectInfo" separator=",">
       <trim prefix="(" suffix=")" suffixOverrides=",">
         #{statisticsProjectInfo.id,jdbcType=VARCHAR},
@@ -242,7 +642,9 @@
         #{statisticsProjectInfo.tfsProjectId,jdbcType=VARCHAR},
         #{statisticsProjectInfo.tfsCollectionName,jdbcType=VARCHAR},
         #{statisticsProjectInfo.tfsProjectName,jdbcType=VARCHAR},
-        #{statisticsProjectInfo.coverageRage,jdbcType=VARCHAR}
+        #{statisticsProjectInfo.coverageRage,jdbcType=VARCHAR},
+        #{statisticsProjectInfo.coverageCount,jdbcType=VARCHAR},
+        #{statisticsProjectInfo.uncoverageCount,jdbcType=VARCHAR}
       </trim>
     </foreach>
   </insert>

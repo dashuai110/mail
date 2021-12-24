@@ -27,6 +27,7 @@ public interface StatisticsProjectInfoMapper {
     int updateByPrimaryKeySelective(StatisticsProjectInfo record);
 
     int updateByPrimaryKey(StatisticsProjectInfo record);
-    //批量插入项目信息
+
     void bathInsertStatisticsProjectInfo(@Param("statisticsProjectInfoList") List<StatisticsProjectInfo> statisticsProjectInfoList);
+
 }

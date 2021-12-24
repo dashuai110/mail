@@ -33,6 +33,10 @@ public class StatisticsProjectInfo implements Serializable {
 
     private String coverageRage;
 
+    private String coverageCount;
+
+    private String uncoverageCount;
+
     private static final long serialVersionUID = 1L;
 
     public String getId() {
@@ -155,6 +159,22 @@ public class StatisticsProjectInfo implements Serializable {
         this.coverageRage = coverageRage == null ? null : coverageRage.trim();
     }
 
+    public String getCoverageCount() {
+        return coverageCount;
+    }
+
+    public void setCoverageCount(String coverageCount) {
+        this.coverageCount = coverageCount == null ? null : coverageCount.trim();
+    }
+
+    public String getUncoverageCount() {
+        return uncoverageCount;
+    }
+
+    public void setUncoverageCount(String uncoverageCount) {
+        this.uncoverageCount = uncoverageCount == null ? null : uncoverageCount.trim();
+    }
+
     @Override
     public boolean equals(Object that) {
         if (this == that) {
@@ -181,7 +201,9 @@ public class StatisticsProjectInfo implements Serializable {
             && (this.getTfsProjectId() == null ? other.getTfsProjectId() == null : this.getTfsProjectId().equals(other.getTfsProjectId()))
             && (this.getTfsCollectionName() == null ? other.getTfsCollectionName() == null : this.getTfsCollectionName().equals(other.getTfsCollectionName()))
             && (this.getTfsProjectName() == null ? other.getTfsProjectName() == null : this.getTfsProjectName().equals(other.getTfsProjectName()))
-            && (this.getCoverageRage() == null ? other.getCoverageRage() == null : this.getCoverageRage().equals(other.getCoverageRage()));
+            && (this.getCoverageRage() == null ? other.getCoverageRage() == null : this.getCoverageRage().equals(other.getCoverageRage()))
+            && (this.getCoverageCount() == null ? other.getCoverageCount() == null : this.getCoverageCount().equals(other.getCoverageCount()))
+            && (this.getUncoverageCount() == null ? other.getUncoverageCount() == null : this.getUncoverageCount().equals(other.getUncoverageCount()));
     }
 
     @Override
@@ -203,6 +225,8 @@ public class StatisticsProjectInfo implements Serializable {
         result = prime * result + ((getTfsCollectionName() == null) ? 0 : getTfsCollectionName().hashCode());
         result = prime * result + ((getTfsProjectName() == null) ? 0 : getTfsProjectName().hashCode());
         result = prime * result + ((getCoverageRage() == null) ? 0 : getCoverageRage().hashCode());
+        result = prime * result + ((getCoverageCount() == null) ? 0 : getCoverageCount().hashCode());
+        result = prime * result + ((getUncoverageCount() == null) ? 0 : getUncoverageCount().hashCode());
         return result;
     }
 }

@@ -135,6 +135,8 @@ public class StatisticsProjectInfoService {
                         float coverageRageNumber =(float)coverageCount*100/allCount;
                         DecimalFormat df = new DecimalFormat("0.0");
                         projectDTO.setCoverageRage(df.format(coverageRageNumber)+"%");
+                        projectDTO.setCoverageCount(String.valueOf(coverageCount));
+                        projectDTO.setUncoverageCount(String.valueOf(uncoverageCount));
                         log.info(project.getName()+"项目下统计的覆盖率"+df.format(coverageRageNumber)+"%"+project.getId());
                     }
                 } catch (Exception e) {
@@ -177,7 +179,9 @@ public class StatisticsProjectInfoService {
             //存组织名称
             statisticsProjectInfo.setOrganizationName(projectDTO.getOrganizationName());
             statisticsProjectInfo.setCoverageRage(projectDTO.getCoverageRage());
-            //存项目id和组织id
+            statisticsProjectInfo.setCoverageCount(projectDTO.getCoverageCount());
+            statisticsProjectInfo.setUncoverageCount(projectDTO.getUncoverageCount());
+            //存项目id和组织id.
             statisticsProjectInfo.setProjectId(projectDTO.getId());
             //tfs工作空间维度对应的projectname,projectid
             statisticsProjectInfo.setTfsProjectId(projectDTO.getTfsProjectId());
