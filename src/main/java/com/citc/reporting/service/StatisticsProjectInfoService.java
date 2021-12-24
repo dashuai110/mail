@@ -9,6 +9,7 @@ import com.citc.reporting.dao.example.TestCaseExample;
 import com.citc.reporting.dao.example.TestPlanExample;
 import com.citc.reporting.dao.mapper.primary.*;
 import com.citc.reporting.dao.mapper.secondary.StatisticsProjectInfoMapper;
+import com.citc.reporting.dao.mapper.secondary.TfsTestAssociatedMapper;
 import com.citc.reporting.dto.ApiDataCountDTO;
 import com.citc.reporting.dto.ProjectDTO;
 import com.google.common.collect.Lists;
@@ -19,10 +20,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+
 @Slf4j
 @Service
 public class StatisticsProjectInfoService {
@@ -44,6 +43,8 @@ public class StatisticsProjectInfoService {
 
     @Resource
     private ApiTestCaseMapper apiTestCaseMapper;
+    @Resource
+    private TfsTestAssociatedMapper tfsTestAssociatedMapper;
     @Resource
     private ExtApiDefinitionMapper  extApiDefinitionMapper;
     @Resource
@@ -144,15 +145,24 @@ public class StatisticsProjectInfoService {
             projectDTO.setOrganizationName(organizationName);
             projectDTO.setOrganizationId(organizationId);
             projectList.add(projectDTO);
-            
+
             coverageCount=0;
             uncoverageCount=0;
         }
 
         List<StatisticsProjectInfo> statisticsProjectInfoList = new ArrayList<>();
+        List<TfsTestAssociated> listproject=new ArrayList<>();
         //将所有项目信息储存到 统计项目信息表中
         for (ProjectDTO projectDTO : projectList) {
             StatisticsProjectInfo statisticsProjectInfo = new StatisticsProjectInfo();
+            TfsTestAssociated tfsTestAssociated=new TfsTestAssociated();
+            tfsTestAssociated.setId(UUID.randomUUID().toString());
+            tfsTestAssociated.setOrganizationId(projectDTO.getOrganizationId());
+            tfsTestAssociated.setOrganizationName(projectDTO.getOrganizationName());
+            tfsTestAssociated.setProjectId(projectDTO.getId());
+            tfsTestAssociated.setWorspaceId(projectDTO.getWorkspaceId());
+            tfsTestAssociated.setProjectName(projectDTO.getTfsProjectName());
+            tfsTestAssociated.setTfsProjectId(projectDTO.getTfsProjectId());
             //主键用项目ID
             statisticsProjectInfo.setId(projectDTO.getId());
             //存项目名称
@@ -200,6 +210,7 @@ public class StatisticsProjectInfoService {
             statisticsProjectInfo.setApiDefinitionNum((int) apiDefinitionNum);
             //添加这条数据到集合中
             statisticsProjectInfoList.add(statisticsProjectInfo);
+            listproject.add(tfsTestAssociated);
         }
         //分批次批量入库
         if (CollectionUtils.isNotEmpty(statisticsProjectInfoList)){
@@ -210,6 +221,17 @@ public class StatisticsProjectInfoService {
                 }
             }else {
                 statisticsProjectInfoMapper.bathInsertStatisticsProjectInfo(statisticsProjectInfoList);
+            }
+        }
+
+        if (CollectionUtils.isNotEmpty(listproject)){
+            if (listproject.size()>BATH_INSERT_NUM){
+                List<List<TfsTestAssociated>> partitionList = Lists.partition(listproject, BATH_INSERT_NUM);
+                for (List<TfsTestAssociated> statisticsProjectInfos : partitionList) {
+                    tfsTestAssociatedMapper.bathInsertStatisticsProjectInfo(statisticsProjectInfos);
+                }
+            }else {
+                tfsTestAssociatedMapper.bathInsertStatisticsProjectInfo(listproject);
             }
         }
     }
