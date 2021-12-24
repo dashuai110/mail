@@ -7,6 +7,7 @@
     <result column="description" jdbcType="VARCHAR" property="description" />
     <result column="create_time" jdbcType="BIGINT" property="createTime" />
     <result column="update_time" jdbcType="BIGINT" property="updateTime" />
+    <result column="tfs_id" jdbcType="INTEGER" property="tfsId" />
   </resultMap>
   <sql id="Example_Where_Clause">
     <where>
@@ -67,7 +68,7 @@
     </where>
   </sql>
   <sql id="Base_Column_List">
-    id, `name`, description, create_time, update_time
+    id, `name`, description, create_time, update_time,tfs_id,tfs_collection_name
   </sql>
   <select id="selectByExample" parameterType="com.citc.reporting.dao.example.OrganizationExample" resultMap="BaseResultMap">
     select
