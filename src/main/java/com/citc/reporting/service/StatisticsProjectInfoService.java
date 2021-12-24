@@ -95,9 +95,10 @@ public class StatisticsProjectInfoService {
         }
         //获取所有组织
         Map<String,String> organizationMap = new HashMap<>();
+        Map<String,String> organizationMapName = new HashMap<>();
         List<Organization> organizations = organizationMapper.selectByExample(null);
         for (Organization organization : organizations) {
-            organizationMap.put(organization.getId(),organization.getName());
+            organizationMapName.put(organization.getId(),organization.getName());
             organizationMap.put(organization.getId(),String.valueOf(organization.getTfsId()));
         }
         //根据项目id 查询项目对应的组织名称 以project维度去新增
@@ -114,7 +115,7 @@ public class StatisticsProjectInfoService {
 //            String tfsCollectionName=workspacCollectionName.get(project.getWorkspaceId());
             log.info(project.getName()+"对应的tfsCollectionName"+tfsCollectionName+" "+tfsProjectId);
             String tfsProjectName=workspaceName.get(project.getWorkspaceId());
-            String organizationName = organizationMap.get(organizationId);
+            String organizationName = organizationMapName.get(organizationId);
             String tfsorizationid=organizationMap.get(organizationId);
             ProjectDTO projectDTO = new ProjectDTO();
             projectDTO.setId(project.getId());
