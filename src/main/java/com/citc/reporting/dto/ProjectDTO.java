@@ -39,6 +39,7 @@ public class ProjectDTO {
 
     private String coverageRage;
 
+    private String tfsorizationId;
     private boolean repeatable;
 
 

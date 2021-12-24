@@ -17,6 +17,10 @@ public class Organization implements Serializable {
 
     private Long updateTime;
 
+
+    private int tfsId;;
+
+    private String tfsCollectionName;
     private static final long serialVersionUID = 1L;
 
 }
