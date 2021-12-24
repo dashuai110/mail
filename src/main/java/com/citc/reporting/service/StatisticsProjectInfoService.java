@@ -77,6 +77,7 @@ public class StatisticsProjectInfoService {
         //先删除存量表内数据
         ApiDataCountDTO apiCountResult = new ApiDataCountDTO();
         statisticsProjectInfoMapper.deleteByExample(null);
+        tfsTestAssociatedMapper.deleteByExample(null);
         //查询所有项目及对应的组织名称
         List<ProjectDTO> projectList = new ArrayList<>();
         List<Project> projects = projectMapper.selectByExample(null);
@@ -97,6 +98,7 @@ public class StatisticsProjectInfoService {
         List<Organization> organizations = organizationMapper.selectByExample(null);
         for (Organization organization : organizations) {
             organizationMap.put(organization.getId(),organization.getName());
+            organizationMap.put(organization.getId(),String.valueOf(organization.getTfsId()));
         }
         //根据项目id 查询项目对应的组织名称 以project维度去新增
         for (Project project : projects) {
@@ -113,6 +115,7 @@ public class StatisticsProjectInfoService {
             log.info(project.getName()+"对应的tfsCollectionName"+tfsCollectionName+" "+tfsProjectId);
             String tfsProjectName=workspaceName.get(project.getWorkspaceId());
             String organizationName = organizationMap.get(organizationId);
+            String tfsorizationid=organizationMap.get(organizationId);
             ProjectDTO projectDTO = new ProjectDTO();
             projectDTO.setId(project.getId());
             List<ApiDataCountResult> countResultByApiCoverageList = extApiDefinitionMapper.countApiCoverageByProjectID(project.getId());
@@ -144,6 +147,8 @@ public class StatisticsProjectInfoService {
             projectDTO.setName(project.getName());
             projectDTO.setOrganizationName(organizationName);
             projectDTO.setOrganizationId(organizationId);
+            projectDTO.setWorkspaceId(project.getWorkspaceId());
+            projectDTO.setTfsorizationId(tfsorizationid);
             projectList.add(projectDTO);
 
             coverageCount=0;
@@ -163,6 +168,7 @@ public class StatisticsProjectInfoService {
             tfsTestAssociated.setWorspaceId(projectDTO.getWorkspaceId());
             tfsTestAssociated.setProjectName(projectDTO.getTfsProjectName());
             tfsTestAssociated.setTfsProjectId(projectDTO.getTfsProjectId());
+            tfsTestAssociated.setTfsOrizationId(projectDTO.getTfsorizationId());
             //主键用项目ID
             statisticsProjectInfo.setId(projectDTO.getId());
             //存项目名称
