@@ -1,6 +1,7 @@
 package com.citc.reporting.schedule;
 
 
+import com.citc.reporting.service.StatisticsApiInfoService;
 import com.citc.reporting.service.StatisticsProjectInfoService;
 import com.citc.reporting.service.StatisticsTestPlanService;
 import lombok.extern.slf4j.Slf4j;
@@ -22,6 +23,8 @@ public class StatisticsJob {
 
     @Resource
     private StatisticsTestPlanService statisticsTestPlanService;
+    @Resource
+    private StatisticsApiInfoService statisticsApiInfoService;
 
     /**
      * 每日统计-项目信息
@@ -38,6 +41,23 @@ public class StatisticsJob {
         }
         log.info("-----------每日统计-项目信息结束--------------");
     }
+
+    /**
+     * 每日统计-接口总数信息
+     * 每10分钟一次运行
+     */
+
+    @Scheduled(cron = "0 0/1 * * * ?")
+    public void statisticsApiInfo() {
+        log.info("-----------每日统计-接口信息开始--------------");
+        try {
+            statisticsApiInfoService.execute();
+        } catch (Exception e) {
+            log.error("Exception: StatisticsJob.statisticsProjectInfo()", e);
+        }
+        log.info("-----------每日统计-接口信息结束--------------");
+    }
+
 
     /**
      * 每日统计-测试计划执行信息
