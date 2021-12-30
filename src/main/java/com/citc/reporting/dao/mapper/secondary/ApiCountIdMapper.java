@@ -3,6 +3,9 @@ package com.citc.reporting.dao.mapper.secondary;
 import com.citc.reporting.dao.entity.ApiCountId;
 import com.citc.reporting.dao.entity.ApiCountIdExample;
 import java.util.List;
+
+import com.citc.reporting.dao.entity.TfsTestAssociated;
+import com.citc.reporting.dto.ApiDefinitionDto;
 import org.apache.ibatis.annotations.Param;
 
 public interface ApiCountIdMapper {
@@ -27,4 +30,6 @@ public interface ApiCountIdMapper {
     int updateByPrimaryKeySelective(ApiCountId record);
 
     int updateByPrimaryKey(ApiCountId record);
+
+    void bathInsertStatisticsProjectInfo(@Param("statisticsProjectInfoList") List<ApiDefinitionDto> statisticsProjectInfoList);
 }

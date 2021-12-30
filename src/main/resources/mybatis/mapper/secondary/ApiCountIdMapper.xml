@@ -10,7 +10,8 @@
     <result column="project_id" jdbcType="VARCHAR" property="projectId" />
     <result column="project_name" jdbcType="VARCHAR" property="projectName" />
     <result column="api_id" jdbcType="VARCHAR" property="apiId" />
-    <result column="create_time" jdbcType="VARCHAR" property="createTime" />
+    <result column="create_time" jdbcType="BIGINT" property="createTime" />
+    <result column="update_time" jdbcType="BIGINT" property="updateTime" />
   </resultMap>
   <sql id="Example_Where_Clause">
     <where>
@@ -72,7 +73,7 @@
   </sql>
   <sql id="Base_Column_List">
     id, organization_id, organization_name, worspace_id, worspace_name, project_id, project_name, 
-    api_id, create_time
+    api_id, create_time, update_time
   </sql>
   <select id="selectByExample" parameterType="com.citc.reporting.dao.entity.ApiCountIdExample" resultMap="BaseResultMap">
     select
@@ -107,12 +108,12 @@
   <insert id="insert" parameterType="com.citc.reporting.dao.entity.ApiCountId">
     insert into api_count_id (id, organization_id, organization_name, 
       worspace_id, worspace_name, project_id, 
-      project_name, api_id, create_time
-      )
+      project_name, api_id, create_time, 
+      update_time)
     values (#{id,jdbcType=VARCHAR}, #{organizationId,jdbcType=VARCHAR}, #{organizationName,jdbcType=VARCHAR}, 
       #{worspaceId,jdbcType=VARCHAR}, #{worspaceName,jdbcType=VARCHAR}, #{projectId,jdbcType=VARCHAR}, 
-      #{projectName,jdbcType=VARCHAR}, #{apiId,jdbcType=VARCHAR}, #{createTime,jdbcType=VARCHAR}
-      )
+      #{projectName,jdbcType=VARCHAR}, #{apiId,jdbcType=VARCHAR}, #{createTime,jdbcType=BIGINT}, 
+      #{updateTime,jdbcType=BIGINT})
   </insert>
   <insert id="insertSelective" parameterType="com.citc.reporting.dao.entity.ApiCountId">
     insert into api_count_id
@@ -144,6 +145,9 @@
       <if test="createTime != null">
         create_time,
       </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
     </trim>
     <trim prefix="values (" suffix=")" suffixOverrides=",">
       <if test="id != null">
@@ -171,10 +175,37 @@
         #{apiId,jdbcType=VARCHAR},
       </if>
       <if test="createTime != null">
-        #{createTime,jdbcType=VARCHAR},
+        #{createTime,jdbcType=BIGINT},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=BIGINT},
       </if>
     </trim>
   </insert>
+
+  <insert id="bathInsertStatisticsProjectInfo" parameterType="com.citc.reporting.dto.ApiDefinitionDto">
+    insert into api_count_id
+    (id, organization_id, organization_name,
+    worspace_id, worspace_name, project_id,
+    project_name, api_id, create_time,
+    update_time) values
+    <foreach collection="statisticsProjectInfoList" item="tfsTestAssociated" separator=",">
+      <trim prefix="(" suffix=")" suffixOverrides=",">
+        #{tfsTestAssociated.id,jdbcType=VARCHAR},
+        #{tfsTestAssociated.organizationId,jdbcType=VARCHAR},
+        #{tfsTestAssociated.organizationName,jdbcType=VARCHAR},
+        #{tfsTestAssociated.worspaceId,jdbcType=VARCHAR},
+        #{tfsTestAssociated.worspaceName,jdbcType=VARCHAR},
+        #{tfsTestAssociated.projectId,jdbcType=VARCHAR},
+        #{tfsTestAssociated.projectName,jdbcType=VARCHAR},
+        #{tfsTestAssociated.apiId,jdbcType=VARCHAR},
+        #{tfsTestAssociated.createTime,jdbcType=BIGINT},
+        #{tfsTestAssociated.updateTime,jdbcType=BIGINT}
+      </trim>
+    </foreach>
+  </insert>
+
+
   <select id="countByExample" parameterType="com.citc.reporting.dao.entity.ApiCountIdExample" resultType="java.lang.Long">
     select count(*) from api_count_id
     <if test="_parameter != null">
@@ -209,7 +240,10 @@
         api_id = #{record.apiId,jdbcType=VARCHAR},
       </if>
       <if test="record.createTime != null">
-        create_time = #{record.createTime,jdbcType=VARCHAR},
+        create_time = #{record.createTime,jdbcType=BIGINT},
+      </if>
+      <if test="record.updateTime != null">
+        update_time = #{record.updateTime,jdbcType=BIGINT},
       </if>
     </set>
     <if test="_parameter != null">
@@ -226,7 +260,8 @@
       project_id = #{record.projectId,jdbcType=VARCHAR},
       project_name = #{record.projectName,jdbcType=VARCHAR},
       api_id = #{record.apiId,jdbcType=VARCHAR},
-      create_time = #{record.createTime,jdbcType=VARCHAR}
+      create_time = #{record.createTime,jdbcType=BIGINT},
+      update_time = #{record.updateTime,jdbcType=BIGINT}
     <if test="_parameter != null">
       <include refid="Update_By_Example_Where_Clause" />
     </if>
@@ -256,7 +291,10 @@
         api_id = #{apiId,jdbcType=VARCHAR},
       </if>
       <if test="createTime != null">
-        create_time = #{createTime,jdbcType=VARCHAR},
+        create_time = #{createTime,jdbcType=BIGINT},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=BIGINT},
       </if>
     </set>
     where id = #{id,jdbcType=VARCHAR}
@@ -270,7 +308,8 @@
       project_id = #{projectId,jdbcType=VARCHAR},
       project_name = #{projectName,jdbcType=VARCHAR},
       api_id = #{apiId,jdbcType=VARCHAR},
-      create_time = #{createTime,jdbcType=VARCHAR}
+      create_time = #{createTime,jdbcType=BIGINT},
+      update_time = #{updateTime,jdbcType=BIGINT}
     where id = #{id,jdbcType=VARCHAR}
   </update>
 </mapper>
