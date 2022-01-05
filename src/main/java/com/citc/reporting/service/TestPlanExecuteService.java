@@ -1,0 +1,195 @@
+package com.citc.reporting.service;
+
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONArray;
+import com.alibaba.fastjson.JSONObject;
+import com.citc.reporting.dao.entity.ApiScenario;
+import com.citc.reporting.dao.entity.ApiTestCase;
+import com.citc.reporting.dao.entity.Organization;
+import com.citc.reporting.dao.entity.Project;
+import com.citc.reporting.dao.entity.StatisticsTestPlanExecute;
+import com.citc.reporting.dao.entity.TestPlan;
+import com.citc.reporting.dao.entity.TestPlanApiCase;
+import com.citc.reporting.dao.entity.TestPlanApiScenario;
+import com.citc.reporting.dao.entity.Workspace;
+import com.citc.reporting.dao.example.ApiTestCaseExample;
+import com.citc.reporting.dao.example.TestPlanApiCaseExample;
+import com.citc.reporting.dao.example.TestPlanApiScenarioExample;
+import com.citc.reporting.dao.example.TestPlanExample;
+import com.citc.reporting.dao.mapper.primary.ApiScenarioMapper;
+import com.citc.reporting.dao.mapper.primary.ApiTestCaseMapper;
+import com.citc.reporting.dao.mapper.primary.OrganizationMapper;
+import com.citc.reporting.dao.mapper.primary.ProjectMapper;
+import com.citc.reporting.dao.mapper.primary.TestPlanApiCaseMapper;
+import com.citc.reporting.dao.mapper.primary.TestPlanApiScenarioMapper;
+import com.citc.reporting.dao.mapper.primary.TestPlanMapper;
+import com.citc.reporting.dao.mapper.primary.TestPlanReportDataMapper;
+import com.citc.reporting.dao.mapper.primary.TestPlanReportMapper;
+import com.citc.reporting.dao.mapper.primary.WorkspaceMapper;
+import com.citc.reporting.dao.mapper.secondary.StatisticsTestPlanExecuteMapper;
+import com.citc.reporting.dao.mapper.secondary.StatisticsTestPlanMapper;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.annotation.Resource;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.UUID;
+
+@Service
+@Transactional(rollbackFor = Exception.class)
+public class TestPlanExecuteService {
+    @Resource
+    private ProjectMapper projectMapper;
+
+    @Resource
+    private WorkspaceMapper workspaceMapper;
+
+    @Resource
+    private OrganizationMapper organizationMapper;
+
+    @Resource
+    private TestPlanMapper testPlanMapper;
+
+    @Resource
+    private TestPlanApiCaseMapper testPlanApiCaseMapper;
+
+    @Resource
+    private ApiTestCaseMapper apiTestCaseMapper;
+
+    @Resource
+    private TestPlanApiScenarioMapper testPlanApiScenarioMapper;
+
+    @Resource
+    private ApiScenarioMapper apiScenarioMapper;
+
+    @Resource
+    private StatisticsTestPlanExecuteMapper statisticsTestPlanExecuteMapper;
+
+    /**
+     * 记录测试计划关联接口执行信息(包含关联场景中的接口)
+     * @param testPlanId
+     */
+
+    public void saveResult(String testPlanId) {
+        //生成执行时间
+        long execTime = System.currentTimeMillis();
+        //获取该测试计划对应的组织、工作空间、项目信息
+        TestPlan testPlan = testPlanMapper.selectByPrimaryKey(testPlanId);
+        Workspace workspace = null;
+        if (StringUtils.isNotEmpty(testPlan.getWorkspaceId())){
+            workspace = workspaceMapper.selectByPrimaryKey(testPlan.getWorkspaceId());
+        }
+        Organization organization = null;
+        if (workspace!=null){
+            organization = organizationMapper.selectByPrimaryKey(workspace.getOrganizationId());
+        }
+        Project project = null;
+        if (StringUtils.isNotEmpty(testPlan.getProjectId())){
+            project = projectMapper.selectByPrimaryKey(testPlan.getProjectId());
+        }
+
+        List<StatisticsTestPlanExecute> testPlanExecuteList = new ArrayList<>();
+
+        //统计测试计划关联接口
+        TestPlanApiCaseExample testPlanApiCaseExample = new TestPlanApiCaseExample();
+        testPlanApiCaseExample.createCriteria().andTestPlanIdEqualTo(testPlanId);
+        List<TestPlanApiCase> testPlanApiCases = testPlanApiCaseMapper.selectByExample(testPlanApiCaseExample);
+        if (CollectionUtils.isNotEmpty(testPlanApiCases)){
+            for (TestPlanApiCase testPlanApiCase : testPlanApiCases) {
+                ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
+                apiTestCaseExample.createCriteria().andIdEqualTo(testPlanApiCase.getApiCaseId());
+                List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(apiTestCaseExample);
+                if (CollectionUtils.isNotEmpty(apiTestCases)){
+                    addTestPlanExecute(apiTestCases.get(0).getApiDefinitionId(),testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
+                }
+            }
+        }
+
+        //统计测试计划关联场景中包含的接口
+        TestPlanApiScenarioExample testPlanApiScenarioExample = new TestPlanApiScenarioExample();
+        testPlanApiScenarioExample.createCriteria().andTestPlanIdEqualTo(testPlanId);
+        List<TestPlanApiScenario> testPlanApiScenarios = testPlanApiScenarioMapper.selectByExample(testPlanApiScenarioExample);
+        if (CollectionUtils.isNotEmpty(testPlanApiScenarios)){
+            for (TestPlanApiScenario testPlanApiScenario : testPlanApiScenarios) {
+                ApiScenario apiScenario = apiScenarioMapper.selectByPrimaryKey(testPlanApiScenario.getApiScenarioId());
+                if (apiScenario == null){
+                    continue;
+                }
+                //获取场景中关联的api或case或scenario
+                String scenarioDefinition = apiScenario.getScenarioDefinition();
+                JSONObject element = JSON.parseObject(scenarioDefinition);
+                if (element != null && StringUtils.isNotEmpty(element.getString("hashTree"))) {
+                    JSONArray elements = element.getJSONArray("hashTree");
+                    if (CollectionUtils.isEmpty(elements)) {
+                        continue;
+                    }
+                    //获取到场景关联的每个步骤
+                    for (Object jsonObject : elements) {
+                        getDefinitionApiInfo((JSONObject) jsonObject,testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
+                    }
+
+                }
+            }
+        }
+
+        if (CollectionUtils.isNotEmpty(testPlanExecuteList)){
+            statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+        }
+
+    }
+
+    private void getDefinitionApiInfo(JSONObject jsonObject, List<StatisticsTestPlanExecute> testPlanExecuteList,
+                                      Organization organization, Workspace workspace, Project project,
+                                      TestPlan testPlan, String testPlanId, long execTime) {
+        if (StringUtils.isNotEmpty(jsonObject.getString("type"))
+                && StringUtils.isNotEmpty(jsonObject.getString("id"))
+                && "HTTPSamplerProxy".equals(jsonObject.getString("type"))){
+            //添加到统计结果集
+            addTestPlanExecute(jsonObject.getString("id"),testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
+        }else if (StringUtils.isNotEmpty(jsonObject.getString("type"))
+                && StringUtils.isNotEmpty(jsonObject.getString("id"))
+                && "scenario".equals(jsonObject.getString("type"))){
+            //递归添加统计结果集
+            JSONArray scenarioArray = jsonObject.getJSONArray("hashTree");
+            if (CollectionUtils.isNotEmpty(scenarioArray)){
+                for (Object step : scenarioArray) {
+                    getDefinitionApiInfo((JSONObject) step,testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
+                }
+            }
+        }
+    }
+
+
+    private void addTestPlanExecute(String apiId,List<StatisticsTestPlanExecute> testPlanExecuteList,
+                                   Organization organization,Workspace workspace, Project project,
+                                   TestPlan testPlan,String testPlanId,long execTime){
+        StatisticsTestPlanExecute testPlanExecute = new StatisticsTestPlanExecute();
+        if (organization!=null){
+            testPlanExecute.setOrganizationId(organization.getId());
+            testPlanExecute.setOrganizationName(organization.getName());
+        }
+        if (workspace!=null){
+            testPlanExecute.setWorkspaceId(workspace.getId());
+            testPlanExecute.setWorkspaceName(workspace.getName());
+        }
+        if (project!=null){
+            testPlanExecute.setProjectName(project.getName());
+        }
+        testPlanExecute.setProjectId(testPlan.getProjectId());
+        testPlanExecute.setTestPlanId(testPlanId);
+        testPlanExecute.setApiId(apiId);
+        testPlanExecute.setId(UUID.randomUUID().toString());
+        testPlanExecute.setExecTime(execTime);
+        testPlanExecuteList.add(testPlanExecute);
+    }
+
+}
