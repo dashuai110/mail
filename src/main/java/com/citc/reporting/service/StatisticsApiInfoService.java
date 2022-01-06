@@ -47,9 +47,9 @@ public class StatisticsApiInfoService {
             Project project=projectMapper.selectByPrimaryKey(apiDefinition.getProjectId());
             if (project!=null){
                  workspace = workspaceMapper.selectByPrimaryKey(project.getWorkspaceId());
-                 apiDefinitionDto.setWorspaceId(workspace.getId());
-                 apiDefinitionDto.setWorspaceName(workspace.getName());
                  if (workspace!=null){
+                     apiDefinitionDto.setWorspaceId(workspace.getId());
+                     apiDefinitionDto.setWorspaceName(workspace.getName());
                      organization=organizationMapper.selectByPrimaryKey(workspace.getOrganizationId());
                      if (organization!=null){
                          apiDefinitionDto.setOrganizationId(organization.getId());
