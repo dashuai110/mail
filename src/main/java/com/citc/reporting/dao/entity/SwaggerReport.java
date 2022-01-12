@@ -3,7 +3,7 @@ package com.citc.reporting.dao.entity;
 import java.io.Serializable;
 
 public class SwaggerReport implements Serializable {
-    private Long id;
+    private String id;
 
     private String countApi;
 
@@ -19,22 +19,22 @@ public class SwaggerReport implements Serializable {
 
     private String orizationName;
 
-    private String triggered;
-
     private Integer tfsOrizationId;
 
     private Long createTime;
 
     private Long updateTime;
 
+    private String triggered;
+
     private static final long serialVersionUID = 1L;
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setId(String id) {
+        this.id = id == null ? null : id.trim();
     }
 
     public String getCountApi() {
@@ -93,14 +93,6 @@ public class SwaggerReport implements Serializable {
         this.orizationName = orizationName == null ? null : orizationName.trim();
     }
 
-    public String getTriggered() {
-        return triggered;
-    }
-
-    public void setTriggered(String triggered) {
-        this.triggered = triggered == null ? null : triggered.trim();
-    }
-
     public Integer getTfsOrizationId() {
         return tfsOrizationId;
     }
@@ -125,6 +117,14 @@ public class SwaggerReport implements Serializable {
         this.updateTime = updateTime;
     }
 
+    public String getTriggered() {
+        return triggered;
+    }
+
+    public void setTriggered(String triggered) {
+        this.triggered = triggered == null ? null : triggered.trim();
+    }
+
     @Override
     public boolean equals(Object that) {
         if (this == that) {
@@ -145,10 +145,10 @@ public class SwaggerReport implements Serializable {
             && (this.getTfsWorkspaceId() == null ? other.getTfsWorkspaceId() == null : this.getTfsWorkspaceId().equals(other.getTfsWorkspaceId()))
             && (this.getWorkspaceName() == null ? other.getWorkspaceName() == null : this.getWorkspaceName().equals(other.getWorkspaceName()))
             && (this.getOrizationName() == null ? other.getOrizationName() == null : this.getOrizationName().equals(other.getOrizationName()))
-            && (this.getTriggered() == null ? other.getTriggered() == null : this.getTriggered().equals(other.getTriggered()))
             && (this.getTfsOrizationId() == null ? other.getTfsOrizationId() == null : this.getTfsOrizationId().equals(other.getTfsOrizationId()))
             && (this.getCreateTime() == null ? other.getCreateTime() == null : this.getCreateTime().equals(other.getCreateTime()))
-            && (this.getUpdateTime() == null ? other.getUpdateTime() == null : this.getUpdateTime().equals(other.getUpdateTime()));
+            && (this.getUpdateTime() == null ? other.getUpdateTime() == null : this.getUpdateTime().equals(other.getUpdateTime()))
+            && (this.getTriggered() == null ? other.getTriggered() == null : this.getTriggered().equals(other.getTriggered()));
     }
 
     @Override
@@ -163,10 +163,10 @@ public class SwaggerReport implements Serializable {
         result = prime * result + ((getTfsWorkspaceId() == null) ? 0 : getTfsWorkspaceId().hashCode());
         result = prime * result + ((getWorkspaceName() == null) ? 0 : getWorkspaceName().hashCode());
         result = prime * result + ((getOrizationName() == null) ? 0 : getOrizationName().hashCode());
-        result = prime * result + ((getTriggered() == null) ? 0 : getTriggered().hashCode());
         result = prime * result + ((getTfsOrizationId() == null) ? 0 : getTfsOrizationId().hashCode());
         result = prime * result + ((getCreateTime() == null) ? 0 : getCreateTime().hashCode());
         result = prime * result + ((getUpdateTime() == null) ? 0 : getUpdateTime().hashCode());
+        result = prime * result + ((getTriggered() == null) ? 0 : getTriggered().hashCode());
         return result;
     }
 }
