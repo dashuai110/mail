@@ -10,7 +10,7 @@ public interface SwaggerReportMapper {
 
     int deleteByExample(SwaggerReportExample example);
 
-    int deleteByPrimaryKey(String id);
+    int deleteByPrimaryKey(Long id);
 
     int insert(SwaggerReport record);
 
@@ -18,7 +18,7 @@ public interface SwaggerReportMapper {
 
     List<SwaggerReport> selectByExample(SwaggerReportExample example);
 
-    SwaggerReport selectByPrimaryKey(String id);
+    SwaggerReport selectByPrimaryKey(Long id);
 
     int updateByExampleSelective(@Param("record") SwaggerReport record, @Param("example") SwaggerReportExample example);
 

@@ -3,7 +3,7 @@ package com.citc.reporting.dao.entity;
 import java.io.Serializable;
 
 public class SwaggerReport implements Serializable {
-    private String id;
+    private Long id;
 
     private String countApi;
 
@@ -27,14 +27,16 @@ public class SwaggerReport implements Serializable {
 
     private String triggered;
 
+    private String importSwaggerId;
+
     private static final long serialVersionUID = 1L;
 
-    public String getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(String id) {
-        this.id = id == null ? null : id.trim();
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getCountApi() {
@@ -125,6 +127,14 @@ public class SwaggerReport implements Serializable {
         this.triggered = triggered == null ? null : triggered.trim();
     }
 
+    public String getImportSwaggerId() {
+        return importSwaggerId;
+    }
+
+    public void setImportSwaggerId(String importSwaggerId) {
+        this.importSwaggerId = importSwaggerId == null ? null : importSwaggerId.trim();
+    }
+
     @Override
     public boolean equals(Object that) {
         if (this == that) {
@@ -148,7 +158,8 @@ public class SwaggerReport implements Serializable {
             && (this.getTfsOrizationId() == null ? other.getTfsOrizationId() == null : this.getTfsOrizationId().equals(other.getTfsOrizationId()))
             && (this.getCreateTime() == null ? other.getCreateTime() == null : this.getCreateTime().equals(other.getCreateTime()))
             && (this.getUpdateTime() == null ? other.getUpdateTime() == null : this.getUpdateTime().equals(other.getUpdateTime()))
-            && (this.getTriggered() == null ? other.getTriggered() == null : this.getTriggered().equals(other.getTriggered()));
+            && (this.getTriggered() == null ? other.getTriggered() == null : this.getTriggered().equals(other.getTriggered()))
+            && (this.getImportSwaggerId() == null ? other.getImportSwaggerId() == null : this.getImportSwaggerId().equals(other.getImportSwaggerId()));
     }
 
     @Override
@@ -167,6 +178,7 @@ public class SwaggerReport implements Serializable {
         result = prime * result + ((getCreateTime() == null) ? 0 : getCreateTime().hashCode());
         result = prime * result + ((getUpdateTime() == null) ? 0 : getUpdateTime().hashCode());
         result = prime * result + ((getTriggered() == null) ? 0 : getTriggered().hashCode());
+        result = prime * result + ((getImportSwaggerId() == null) ? 0 : getImportSwaggerId().hashCode());
         return result;
     }
 }

@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.citc.reporting.dao.mapper.secondary.SwaggerReportMapper">
   <resultMap id="BaseResultMap" type="com.citc.reporting.dao.entity.SwaggerReport">
-    <id column="id" jdbcType="VARCHAR" property="id" />
+    <id column="id" jdbcType="BIGINT" property="id" />
     <result column="count_api" jdbcType="VARCHAR" property="countApi" />
     <result column="type" jdbcType="VARCHAR" property="type" />
     <result column="project_id" jdbcType="VARCHAR" property="projectId" />
@@ -14,6 +14,7 @@
     <result column="create_time" jdbcType="BIGINT" property="createTime" />
     <result column="update_time" jdbcType="BIGINT" property="updateTime" />
     <result column="triggered" jdbcType="VARCHAR" property="triggered" />
+    <result column="import_swagger_id" jdbcType="VARCHAR" property="importSwaggerId" />
   </resultMap>
   <sql id="Example_Where_Clause">
     <where>
@@ -75,7 +76,7 @@
   </sql>
   <sql id="Base_Column_List">
     id, count_api, `type`, project_id, project_name, tfs_workspace_id, workspace_name, 
-    orization_name, tfs_orization_id, create_time, update_time, triggered
+    orization_name, tfs_orization_id, create_time, update_time, triggered, import_swagger_id
   </sql>
   <select id="selectByExample" parameterType="com.citc.reporting.dao.entity.SwaggerReportExample" resultMap="BaseResultMap">
     select
@@ -91,15 +92,15 @@
       order by ${orderByClause}
     </if>
   </select>
-  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
     select 
     <include refid="Base_Column_List" />
     from swagger_report
-    where id = #{id,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
   </select>
-  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
     delete from swagger_report
-    where id = #{id,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
   </delete>
   <delete id="deleteByExample" parameterType="com.citc.reporting.dao.entity.SwaggerReportExample">
     delete from swagger_report
@@ -111,13 +112,13 @@
     insert into swagger_report (id, count_api, `type`, 
       project_id, project_name, tfs_workspace_id, 
       workspace_name, orization_name, tfs_orization_id, 
-      create_time, update_time, triggered
-      )
-    values (#{id,jdbcType=VARCHAR}, #{countApi,jdbcType=VARCHAR}, #{type,jdbcType=VARCHAR}, 
+      create_time, update_time, triggered, 
+      import_swagger_id)
+    values (#{id,jdbcType=BIGINT}, #{countApi,jdbcType=VARCHAR}, #{type,jdbcType=VARCHAR}, 
       #{projectId,jdbcType=VARCHAR}, #{projectName,jdbcType=VARCHAR}, #{tfsWorkspaceId,jdbcType=INTEGER}, 
       #{workspaceName,jdbcType=VARCHAR}, #{orizationName,jdbcType=VARCHAR}, #{tfsOrizationId,jdbcType=INTEGER}, 
-      #{createTime,jdbcType=BIGINT}, #{updateTime,jdbcType=BIGINT}, #{triggered,jdbcType=VARCHAR}
-      )
+      #{createTime,jdbcType=BIGINT}, #{updateTime,jdbcType=BIGINT}, #{triggered,jdbcType=VARCHAR}, 
+      #{importSwaggerId,jdbcType=VARCHAR})
   </insert>
   <insert id="insertSelective" parameterType="com.citc.reporting.dao.entity.SwaggerReport">
     insert into swagger_report
@@ -158,10 +159,13 @@
       <if test="triggered != null">
         triggered,
       </if>
+      <if test="importSwaggerId != null">
+        import_swagger_id,
+      </if>
     </trim>
     <trim prefix="values (" suffix=")" suffixOverrides=",">
       <if test="id != null">
-        #{id,jdbcType=VARCHAR},
+        #{id,jdbcType=BIGINT},
       </if>
       <if test="countApi != null">
         #{countApi,jdbcType=VARCHAR},
@@ -196,6 +200,9 @@
       <if test="triggered != null">
         #{triggered,jdbcType=VARCHAR},
       </if>
+      <if test="importSwaggerId != null">
+        #{importSwaggerId,jdbcType=VARCHAR},
+      </if>
     </trim>
   </insert>
   <select id="countByExample" parameterType="com.citc.reporting.dao.entity.SwaggerReportExample" resultType="java.lang.Long">
@@ -208,7 +215,7 @@
     update swagger_report
     <set>
       <if test="record.id != null">
-        id = #{record.id,jdbcType=VARCHAR},
+        id = #{record.id,jdbcType=BIGINT},
       </if>
       <if test="record.countApi != null">
         count_api = #{record.countApi,jdbcType=VARCHAR},
@@ -243,6 +250,9 @@
       <if test="record.triggered != null">
         triggered = #{record.triggered,jdbcType=VARCHAR},
       </if>
+      <if test="record.importSwaggerId != null">
+        import_swagger_id = #{record.importSwaggerId,jdbcType=VARCHAR},
+      </if>
     </set>
     <if test="_parameter != null">
       <include refid="Update_By_Example_Where_Clause" />
@@ -250,7 +260,7 @@
   </update>
   <update id="updateByExample" parameterType="map">
     update swagger_report
-    set id = #{record.id,jdbcType=VARCHAR},
+    set id = #{record.id,jdbcType=BIGINT},
       count_api = #{record.countApi,jdbcType=VARCHAR},
       `type` = #{record.type,jdbcType=VARCHAR},
       project_id = #{record.projectId,jdbcType=VARCHAR},
@@ -261,7 +271,8 @@
       tfs_orization_id = #{record.tfsOrizationId,jdbcType=INTEGER},
       create_time = #{record.createTime,jdbcType=BIGINT},
       update_time = #{record.updateTime,jdbcType=BIGINT},
-      triggered = #{record.triggered,jdbcType=VARCHAR}
+      triggered = #{record.triggered,jdbcType=VARCHAR},
+      import_swagger_id = #{record.importSwaggerId,jdbcType=VARCHAR}
     <if test="_parameter != null">
       <include refid="Update_By_Example_Where_Clause" />
     </if>
@@ -302,8 +313,11 @@
       <if test="triggered != null">
         triggered = #{triggered,jdbcType=VARCHAR},
       </if>
+      <if test="importSwaggerId != null">
+        import_swagger_id = #{importSwaggerId,jdbcType=VARCHAR},
+      </if>
     </set>
-    where id = #{id,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
   </update>
   <update id="updateByPrimaryKey" parameterType="com.citc.reporting.dao.entity.SwaggerReport">
     update swagger_report
@@ -317,7 +331,8 @@
       tfs_orization_id = #{tfsOrizationId,jdbcType=INTEGER},
       create_time = #{createTime,jdbcType=BIGINT},
       update_time = #{updateTime,jdbcType=BIGINT},
-      triggered = #{triggered,jdbcType=VARCHAR}
-    where id = #{id,jdbcType=VARCHAR}
+      triggered = #{triggered,jdbcType=VARCHAR},
+      import_swagger_id = #{importSwaggerId,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
   </update>
 </mapper>
