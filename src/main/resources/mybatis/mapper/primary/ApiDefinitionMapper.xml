@@ -19,6 +19,7 @@
     <result column="update_time" jdbcType="BIGINT" property="updateTime" />
     <result column="num" jdbcType="INTEGER" property="num" />
     <result column="tags" jdbcType="VARCHAR" property="tags" />
+    <result column="import_swagger_id" jdbcType="VARCHAR" property="importSwaggerId" />
   </resultMap>
   <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.citc.reporting.dao.entity.ApiDefinition">
     <result column="description" jdbcType="LONGVARCHAR" property="description" />
@@ -86,12 +87,12 @@
   <sql id="Base_Column_List">
     id, project_id, `name`, `method`, protocol, `path`, module_path, environment_id, 
     schedule, `status`, module_id, user_id, import_update_status, create_time, update_time, 
-    num, tags
+    num, tags, import_swagger_id
   </sql>
   <sql id="Blob_Column_List">
     description, request, response
   </sql>
-  <select id="selectByExampleWithBLOBs" parameterType="com.citc.reporting.dao.example.ApiDefinitionExample" resultMap="ResultMapWithBLOBs">
+  <select id="selectByExampleWithBLOBs" parameterType="com.citc.reporting.dao.entity.ApiDefinitionExample" resultMap="ResultMapWithBLOBs">
     select
     <if test="distinct">
       distinct
@@ -107,7 +108,7 @@
       order by ${orderByClause}
     </if>
   </select>
-  <select id="selectByExample" parameterType="com.citc.reporting.dao.example.ApiDefinitionExample" resultMap="BaseResultMap">
+  <select id="selectByExample" parameterType="com.citc.reporting.dao.entity.ApiDefinitionExample" resultMap="BaseResultMap">
     select
     <if test="distinct">
       distinct
@@ -133,7 +134,7 @@
     delete from api_definition
     where id = #{id,jdbcType=VARCHAR}
   </delete>
-  <delete id="deleteByExample" parameterType="com.citc.reporting.dao.example.ApiDefinitionExample">
+  <delete id="deleteByExample" parameterType="com.citc.reporting.dao.entity.ApiDefinitionExample">
     delete from api_definition
     <if test="_parameter != null">
       <include refid="Example_Where_Clause" />
@@ -145,15 +146,17 @@
       module_path, environment_id, schedule, 
       `status`, module_id, user_id, 
       import_update_status, create_time, update_time, 
-      num, tags, description, 
-      request, response)
+      num, tags, import_swagger_id, 
+      description, request, response
+      )
     values (#{id,jdbcType=VARCHAR}, #{projectId,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, 
       #{method,jdbcType=VARCHAR}, #{protocol,jdbcType=VARCHAR}, #{path,jdbcType=VARCHAR}, 
       #{modulePath,jdbcType=VARCHAR}, #{environmentId,jdbcType=VARCHAR}, #{schedule,jdbcType=VARCHAR}, 
       #{status,jdbcType=VARCHAR}, #{moduleId,jdbcType=VARCHAR}, #{userId,jdbcType=VARCHAR}, 
       #{importUpdateStatus,jdbcType=INTEGER}, #{createTime,jdbcType=BIGINT}, #{updateTime,jdbcType=BIGINT}, 
-      #{num,jdbcType=INTEGER}, #{tags,jdbcType=VARCHAR}, #{description,jdbcType=LONGVARCHAR}, 
-      #{request,jdbcType=LONGVARCHAR}, #{response,jdbcType=LONGVARCHAR})
+      #{num,jdbcType=INTEGER}, #{tags,jdbcType=VARCHAR}, #{importSwaggerId,jdbcType=VARCHAR}, 
+      #{description,jdbcType=LONGVARCHAR}, #{request,jdbcType=LONGVARCHAR}, #{response,jdbcType=LONGVARCHAR}
+      )
   </insert>
   <insert id="insertSelective" parameterType="com.citc.reporting.dao.entity.ApiDefinition">
     insert into api_definition
@@ -208,6 +211,9 @@
       </if>
       <if test="tags != null">
         tags,
+      </if>
+      <if test="importSwaggerId != null">
+        import_swagger_id,
       </if>
       <if test="description != null">
         description,
@@ -271,6 +277,9 @@
       <if test="tags != null">
         #{tags,jdbcType=VARCHAR},
       </if>
+      <if test="importSwaggerId != null">
+        #{importSwaggerId,jdbcType=VARCHAR},
+      </if>
       <if test="description != null">
         #{description,jdbcType=LONGVARCHAR},
       </if>
@@ -282,7 +291,7 @@
       </if>
     </trim>
   </insert>
-  <select id="countByExample" parameterType="com.citc.reporting.dao.example.ApiDefinitionExample" resultType="java.lang.Long">
+  <select id="countByExample" parameterType="com.citc.reporting.dao.entity.ApiDefinitionExample" resultType="java.lang.Long">
     select count(*) from api_definition
     <if test="_parameter != null">
       <include refid="Example_Where_Clause" />
@@ -342,6 +351,9 @@
       <if test="record.tags != null">
         tags = #{record.tags,jdbcType=VARCHAR},
       </if>
+      <if test="record.importSwaggerId != null">
+        import_swagger_id = #{record.importSwaggerId,jdbcType=VARCHAR},
+      </if>
       <if test="record.description != null">
         description = #{record.description,jdbcType=LONGVARCHAR},
       </if>
@@ -375,6 +387,7 @@
       update_time = #{record.updateTime,jdbcType=BIGINT},
       num = #{record.num,jdbcType=INTEGER},
       tags = #{record.tags,jdbcType=VARCHAR},
+      import_swagger_id = #{record.importSwaggerId,jdbcType=VARCHAR},
       description = #{record.description,jdbcType=LONGVARCHAR},
       request = #{record.request,jdbcType=LONGVARCHAR},
       response = #{record.response,jdbcType=LONGVARCHAR}
@@ -400,7 +413,8 @@
       create_time = #{record.createTime,jdbcType=BIGINT},
       update_time = #{record.updateTime,jdbcType=BIGINT},
       num = #{record.num,jdbcType=INTEGER},
-      tags = #{record.tags,jdbcType=VARCHAR}
+      tags = #{record.tags,jdbcType=VARCHAR},
+      import_swagger_id = #{record.importSwaggerId,jdbcType=VARCHAR}
     <if test="_parameter != null">
       <include refid="Update_By_Example_Where_Clause" />
     </if>
@@ -456,6 +470,9 @@
       <if test="tags != null">
         tags = #{tags,jdbcType=VARCHAR},
       </if>
+      <if test="importSwaggerId != null">
+        import_swagger_id = #{importSwaggerId,jdbcType=VARCHAR},
+      </if>
       <if test="description != null">
         description = #{description,jdbcType=LONGVARCHAR},
       </if>
@@ -486,6 +503,7 @@
       update_time = #{updateTime,jdbcType=BIGINT},
       num = #{num,jdbcType=INTEGER},
       tags = #{tags,jdbcType=VARCHAR},
+      import_swagger_id = #{importSwaggerId,jdbcType=VARCHAR},
       description = #{description,jdbcType=LONGVARCHAR},
       request = #{request,jdbcType=LONGVARCHAR},
       response = #{response,jdbcType=LONGVARCHAR}
@@ -508,7 +526,8 @@
       create_time = #{createTime,jdbcType=BIGINT},
       update_time = #{updateTime,jdbcType=BIGINT},
       num = #{num,jdbcType=INTEGER},
-      tags = #{tags,jdbcType=VARCHAR}
+      tags = #{tags,jdbcType=VARCHAR},
+      import_swagger_id = #{importSwaggerId,jdbcType=VARCHAR}
     where id = #{id,jdbcType=VARCHAR}
   </update>
 </mapper>

@@ -1,10 +1,9 @@
 package com.citc.reporting.dao.mapper.primary;
 
 import com.citc.reporting.dao.entity.ApiDefinition;
-import com.citc.reporting.dao.example.ApiDefinitionExample;
-import org.apache.ibatis.annotations.Param;
-
+import com.citc.reporting.dao.entity.ApiDefinitionExample;
 import java.util.List;
+import org.apache.ibatis.annotations.Param;
 
 public interface ApiDefinitionMapper {
     long countByExample(ApiDefinitionExample example);

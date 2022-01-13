@@ -1,7 +1,6 @@
 package com.citc.reporting.service;
 
 import com.citc.reporting.dao.entity.*;
-import com.citc.reporting.dao.example.ApiDefinitionExample;
 import com.citc.reporting.dao.example.ApiScenarioExample;
 import com.citc.reporting.dao.example.ApiTestCaseExample;
 import com.citc.reporting.dao.example.LoadTestExample;
