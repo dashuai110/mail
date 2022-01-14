@@ -37,9 +37,12 @@ public class SwaggerimportinfoService {
         List<SwaggerReport> swaggerReports = swaggerReportMapper.selectByExample(null);
         for (SwaggerReport swaggerReport : swaggerReports) {
             ApiDefinitionSwaggerReport apiDefinitionSwaggerReport = new ApiDefinitionSwaggerReport();
-            ApiDefinitionExample apiDefinitionExample = new ApiDefinitionExample();
-            apiDefinitionExample.createCriteria().andImportSwaggerIdEqualTo(swaggerReport.getImportSwaggerId());
-            List<ApiDefinition> apiDefinitionList = apiDefinitionMapper.selectByExample(apiDefinitionExample);
+            List<ApiDefinition> apiDefinitionList=null;
+            if (swaggerReport.getImportSwaggerId()!=null){
+                ApiDefinitionExample apiDefinitionExample = new ApiDefinitionExample();
+                apiDefinitionExample.createCriteria().andImportSwaggerIdEqualTo(swaggerReport.getImportSwaggerId());
+               apiDefinitionList = apiDefinitionMapper.selectByExample(apiDefinitionExample);
+            }
             if (apiDefinitionList != null) {
                 for (ApiDefinition apiDefinition : apiDefinitionList) {
                     apiDefinitionSwaggerReport.setCreateTime(System.currentTimeMillis());
