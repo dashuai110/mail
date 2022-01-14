@@ -55,8 +55,9 @@ public class SwaggerimportinfoService {
                     apiDefinitionSwaggerReport.setTriggered(swaggerReport.getTriggered());
                     apiDefinitionSwaggerReport.setType(swaggerReport.getType());
                     apiDefinitionSwaggerReport.setUpdateTime(System.currentTimeMillis());
-                    apiDefinitionSwaggerReportList.add(apiDefinitionSwaggerReport);
                 }
+
+                apiDefinitionSwaggerReportList.add(apiDefinitionSwaggerReport);
             }
             //分批次批量入库
             if (CollectionUtils.isNotEmpty(apiDefinitionSwaggerReportList)) {
