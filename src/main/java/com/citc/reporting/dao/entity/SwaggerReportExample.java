@@ -644,76 +644,6 @@ public class SwaggerReportExample {
             return (Criteria) this;
         }
 
-        public Criteria andTriggeredIsNull() {
-            addCriterion("triggered is null");
-            return (Criteria) this;
-        }
-
-        public Criteria andTriggeredIsNotNull() {
-            addCriterion("triggered is not null");
-            return (Criteria) this;
-        }
-
-        public Criteria andTriggeredEqualTo(String value) {
-            addCriterion("triggered =", value, "triggered");
-            return (Criteria) this;
-        }
-
-        public Criteria andTriggeredNotEqualTo(String value) {
-            addCriterion("triggered <>", value, "triggered");
-            return (Criteria) this;
-        }
-
-        public Criteria andTriggeredGreaterThan(String value) {
-            addCriterion("triggered >", value, "triggered");
-            return (Criteria) this;
-        }
-
-        public Criteria andTriggeredGreaterThanOrEqualTo(String value) {
-            addCriterion("triggered >=", value, "triggered");
-            return (Criteria) this;
-        }
-
-        public Criteria andTriggeredLessThan(String value) {
-            addCriterion("triggered <", value, "triggered");
-            return (Criteria) this;
-        }
-
-        public Criteria andTriggeredLessThanOrEqualTo(String value) {
-            addCriterion("triggered <=", value, "triggered");
-            return (Criteria) this;
-        }
-
-        public Criteria andTriggeredLike(String value) {
-            addCriterion("triggered like", value, "triggered");
-            return (Criteria) this;
-        }
-
-        public Criteria andTriggeredNotLike(String value) {
-            addCriterion("triggered not like", value, "triggered");
-            return (Criteria) this;
-        }
-
-        public Criteria andTriggeredIn(List<String> values) {
-            addCriterion("triggered in", values, "triggered");
-            return (Criteria) this;
-        }
-
-        public Criteria andTriggeredNotIn(List<String> values) {
-            addCriterion("triggered not in", values, "triggered");
-            return (Criteria) this;
-        }
-
-        public Criteria andTriggeredBetween(String value1, String value2) {
-            addCriterion("triggered between", value1, value2, "triggered");
-            return (Criteria) this;
-        }
-
-        public Criteria andTriggeredNotBetween(String value1, String value2) {
-            addCriterion("triggered not between", value1, value2, "triggered");
-            return (Criteria) this;
-        }
-
         public Criteria andTfsOrizationIdIsNull() {
             addCriterion("tfs_orization_id is null");
             return (Criteria) this;
@@ -891,6 +821,146 @@ public class SwaggerReportExample {
 
         public Criteria andUpdateTimeNotBetween(Long value1, Long value2) {
             addCriterion("update_time not between", value1, value2, "updateTime");
+            return (Criteria) this;
+        }
+
+        public Criteria andTriggeredIsNull() {
+            addCriterion("triggered is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andTriggeredIsNotNull() {
+            addCriterion("triggered is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andTriggeredEqualTo(String value) {
+            addCriterion("triggered =", value, "triggered");
+            return (Criteria) this;
+        }
+
+        public Criteria andTriggeredNotEqualTo(String value) {
+            addCriterion("triggered <>", value, "triggered");
+            return (Criteria) this;
+        }
+
+        public Criteria andTriggeredGreaterThan(String value) {
+            addCriterion("triggered >", value, "triggered");
+            return (Criteria) this;
+        }
+
+        public Criteria andTriggeredGreaterThanOrEqualTo(String value) {
+            addCriterion("triggered >=", value, "triggered");
+            return (Criteria) this;
+        }
+
+        public Criteria andTriggeredLessThan(String value) {
+            addCriterion("triggered <", value, "triggered");
+            return (Criteria) this;
+        }
+
+        public Criteria andTriggeredLessThanOrEqualTo(String value) {
+            addCriterion("triggered <=", value, "triggered");
+            return (Criteria) this;
+        }
+
+        public Criteria andTriggeredLike(String value) {
+            addCriterion("triggered like", value, "triggered");
+            return (Criteria) this;
+        }
+
+        public Criteria andTriggeredNotLike(String value) {
+            addCriterion("triggered not like", value, "triggered");
+            return (Criteria) this;
+        }
+
+        public Criteria andTriggeredIn(List<String> values) {
+            addCriterion("triggered in", values, "triggered");
+            return (Criteria) this;
+        }
+
+        public Criteria andTriggeredNotIn(List<String> values) {
+            addCriterion("triggered not in", values, "triggered");
+            return (Criteria) this;
+        }
+
+        public Criteria andTriggeredBetween(String value1, String value2) {
+            addCriterion("triggered between", value1, value2, "triggered");
+            return (Criteria) this;
+        }
+
+        public Criteria andTriggeredNotBetween(String value1, String value2) {
+            addCriterion("triggered not between", value1, value2, "triggered");
+            return (Criteria) this;
+        }
+
+        public Criteria andImportSwaggerIdIsNull() {
+            addCriterion("import_swagger_id is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andImportSwaggerIdIsNotNull() {
+            addCriterion("import_swagger_id is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andImportSwaggerIdEqualTo(String value) {
+            addCriterion("import_swagger_id =", value, "importSwaggerId");
+            return (Criteria) this;
+        }
+
+        public Criteria andImportSwaggerIdNotEqualTo(String value) {
+            addCriterion("import_swagger_id <>", value, "importSwaggerId");
+            return (Criteria) this;
+        }
+
+        public Criteria andImportSwaggerIdGreaterThan(String value) {
+            addCriterion("import_swagger_id >", value, "importSwaggerId");
+            return (Criteria) this;
+        }
+
+        public Criteria andImportSwaggerIdGreaterThanOrEqualTo(String value) {
+            addCriterion("import_swagger_id >=", value, "importSwaggerId");
+            return (Criteria) this;
+        }
+
+        public Criteria andImportSwaggerIdLessThan(String value) {
+            addCriterion("import_swagger_id <", value, "importSwaggerId");
+            return (Criteria) this;
+        }
+
+        public Criteria andImportSwaggerIdLessThanOrEqualTo(String value) {
+            addCriterion("import_swagger_id <=", value, "importSwaggerId");
+            return (Criteria) this;
+        }
+
+        public Criteria andImportSwaggerIdLike(String value) {
+            addCriterion("import_swagger_id like", value, "importSwaggerId");
+            return (Criteria) this;
+        }
+
+        public Criteria andImportSwaggerIdNotLike(String value) {
+            addCriterion("import_swagger_id not like", value, "importSwaggerId");
+            return (Criteria) this;
+        }
+
+        public Criteria andImportSwaggerIdIn(List<String> values) {
+            addCriterion("import_swagger_id in", values, "importSwaggerId");
+            return (Criteria) this;
+        }
+
+        public Criteria andImportSwaggerIdNotIn(List<String> values) {
+            addCriterion("import_swagger_id not in", values, "importSwaggerId");
+            return (Criteria) this;
+        }
+
+        public Criteria andImportSwaggerIdBetween(String value1, String value2) {
+            addCriterion("import_swagger_id between", value1, value2, "importSwaggerId");
+            return (Criteria) this;
+        }
+
+        public Criteria andImportSwaggerIdNotBetween(String value1, String value2) {
+            addCriterion("import_swagger_id not between", value1, value2, "importSwaggerId");
             return (Criteria) this;
         }
     }

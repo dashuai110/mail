@@ -37,6 +37,8 @@ public class ApiDefinition implements Serializable {
 
     private String tags;
 
+    private String importSwaggerId;
+
     private String description;
 
     private String request;
@@ -181,6 +183,14 @@ public class ApiDefinition implements Serializable {
         this.tags = tags == null ? null : tags.trim();
     }
 
+    public String getImportSwaggerId() {
+        return importSwaggerId;
+    }
+
+    public void setImportSwaggerId(String importSwaggerId) {
+        this.importSwaggerId = importSwaggerId == null ? null : importSwaggerId.trim();
+    }
+
     public String getDescription() {
         return description;
     }
@@ -234,6 +244,7 @@ public class ApiDefinition implements Serializable {
             && (this.getUpdateTime() == null ? other.getUpdateTime() == null : this.getUpdateTime().equals(other.getUpdateTime()))
             && (this.getNum() == null ? other.getNum() == null : this.getNum().equals(other.getNum()))
             && (this.getTags() == null ? other.getTags() == null : this.getTags().equals(other.getTags()))
+            && (this.getImportSwaggerId() == null ? other.getImportSwaggerId() == null : this.getImportSwaggerId().equals(other.getImportSwaggerId()))
             && (this.getDescription() == null ? other.getDescription() == null : this.getDescription().equals(other.getDescription()))
             && (this.getRequest() == null ? other.getRequest() == null : this.getRequest().equals(other.getRequest()))
             && (this.getResponse() == null ? other.getResponse() == null : this.getResponse().equals(other.getResponse()));
@@ -260,6 +271,7 @@ public class ApiDefinition implements Serializable {
         result = prime * result + ((getUpdateTime() == null) ? 0 : getUpdateTime().hashCode());
         result = prime * result + ((getNum() == null) ? 0 : getNum().hashCode());
         result = prime * result + ((getTags() == null) ? 0 : getTags().hashCode());
+        result = prime * result + ((getImportSwaggerId() == null) ? 0 : getImportSwaggerId().hashCode());
         result = prime * result + ((getDescription() == null) ? 0 : getDescription().hashCode());
         result = prime * result + ((getRequest() == null) ? 0 : getRequest().hashCode());
         result = prime * result + ((getResponse() == null) ? 0 : getResponse().hashCode());

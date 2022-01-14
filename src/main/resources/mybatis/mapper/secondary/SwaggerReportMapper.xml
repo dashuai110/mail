@@ -10,10 +10,11 @@
     <result column="tfs_workspace_id" jdbcType="INTEGER" property="tfsWorkspaceId" />
     <result column="workspace_name" jdbcType="VARCHAR" property="workspaceName" />
     <result column="orization_name" jdbcType="VARCHAR" property="orizationName" />
-    <result column="triggered" jdbcType="VARCHAR" property="triggered" />
     <result column="tfs_orization_id" jdbcType="INTEGER" property="tfsOrizationId" />
     <result column="create_time" jdbcType="BIGINT" property="createTime" />
     <result column="update_time" jdbcType="BIGINT" property="updateTime" />
+    <result column="triggered" jdbcType="VARCHAR" property="triggered" />
+    <result column="import_swagger_id" jdbcType="VARCHAR" property="importSwaggerId" />
   </resultMap>
   <sql id="Example_Where_Clause">
     <where>
@@ -75,7 +76,7 @@
   </sql>
   <sql id="Base_Column_List">
     id, count_api, `type`, project_id, project_name, tfs_workspace_id, workspace_name, 
-    orization_name, triggered, tfs_orization_id, create_time, update_time
+    orization_name, tfs_orization_id, create_time, update_time, triggered, import_swagger_id
   </sql>
   <select id="selectByExample" parameterType="com.citc.reporting.dao.entity.SwaggerReportExample" resultMap="BaseResultMap">
     select
@@ -110,14 +111,14 @@
   <insert id="insert" parameterType="com.citc.reporting.dao.entity.SwaggerReport">
     insert into swagger_report (id, count_api, `type`, 
       project_id, project_name, tfs_workspace_id, 
-      workspace_name, orization_name, triggered, 
-      tfs_orization_id, create_time, update_time
-      )
+      workspace_name, orization_name, tfs_orization_id, 
+      create_time, update_time, triggered, 
+      import_swagger_id)
     values (#{id,jdbcType=BIGINT}, #{countApi,jdbcType=VARCHAR}, #{type,jdbcType=VARCHAR}, 
       #{projectId,jdbcType=VARCHAR}, #{projectName,jdbcType=VARCHAR}, #{tfsWorkspaceId,jdbcType=INTEGER}, 
-      #{workspaceName,jdbcType=VARCHAR}, #{orizationName,jdbcType=VARCHAR}, #{triggered,jdbcType=VARCHAR}, 
-      #{tfsOrizationId,jdbcType=INTEGER}, #{createTime,jdbcType=BIGINT}, #{updateTime,jdbcType=BIGINT}
-      )
+      #{workspaceName,jdbcType=VARCHAR}, #{orizationName,jdbcType=VARCHAR}, #{tfsOrizationId,jdbcType=INTEGER}, 
+      #{createTime,jdbcType=BIGINT}, #{updateTime,jdbcType=BIGINT}, #{triggered,jdbcType=VARCHAR}, 
+      #{importSwaggerId,jdbcType=VARCHAR})
   </insert>
   <insert id="insertSelective" parameterType="com.citc.reporting.dao.entity.SwaggerReport">
     insert into swagger_report
@@ -146,9 +147,6 @@
       <if test="orizationName != null">
         orization_name,
       </if>
-      <if test="triggered != null">
-        triggered,
-      </if>
       <if test="tfsOrizationId != null">
         tfs_orization_id,
       </if>
@@ -157,6 +155,12 @@
       </if>
       <if test="updateTime != null">
         update_time,
+      </if>
+      <if test="triggered != null">
+        triggered,
+      </if>
+      <if test="importSwaggerId != null">
+        import_swagger_id,
       </if>
     </trim>
     <trim prefix="values (" suffix=")" suffixOverrides=",">
@@ -184,9 +188,6 @@
       <if test="orizationName != null">
         #{orizationName,jdbcType=VARCHAR},
       </if>
-      <if test="triggered != null">
-        #{triggered,jdbcType=VARCHAR},
-      </if>
       <if test="tfsOrizationId != null">
         #{tfsOrizationId,jdbcType=INTEGER},
       </if>
@@ -195,6 +196,12 @@
       </if>
       <if test="updateTime != null">
         #{updateTime,jdbcType=BIGINT},
+      </if>
+      <if test="triggered != null">
+        #{triggered,jdbcType=VARCHAR},
+      </if>
+      <if test="importSwaggerId != null">
+        #{importSwaggerId,jdbcType=VARCHAR},
       </if>
     </trim>
   </insert>
@@ -231,9 +238,6 @@
       <if test="record.orizationName != null">
         orization_name = #{record.orizationName,jdbcType=VARCHAR},
       </if>
-      <if test="record.triggered != null">
-        triggered = #{record.triggered,jdbcType=VARCHAR},
-      </if>
       <if test="record.tfsOrizationId != null">
         tfs_orization_id = #{record.tfsOrizationId,jdbcType=INTEGER},
       </if>
@@ -242,6 +246,12 @@
       </if>
       <if test="record.updateTime != null">
         update_time = #{record.updateTime,jdbcType=BIGINT},
+      </if>
+      <if test="record.triggered != null">
+        triggered = #{record.triggered,jdbcType=VARCHAR},
+      </if>
+      <if test="record.importSwaggerId != null">
+        import_swagger_id = #{record.importSwaggerId,jdbcType=VARCHAR},
       </if>
     </set>
     <if test="_parameter != null">
@@ -258,10 +268,11 @@
       tfs_workspace_id = #{record.tfsWorkspaceId,jdbcType=INTEGER},
       workspace_name = #{record.workspaceName,jdbcType=VARCHAR},
       orization_name = #{record.orizationName,jdbcType=VARCHAR},
-      triggered = #{record.triggered,jdbcType=VARCHAR},
       tfs_orization_id = #{record.tfsOrizationId,jdbcType=INTEGER},
       create_time = #{record.createTime,jdbcType=BIGINT},
-      update_time = #{record.updateTime,jdbcType=BIGINT}
+      update_time = #{record.updateTime,jdbcType=BIGINT},
+      triggered = #{record.triggered,jdbcType=VARCHAR},
+      import_swagger_id = #{record.importSwaggerId,jdbcType=VARCHAR}
     <if test="_parameter != null">
       <include refid="Update_By_Example_Where_Clause" />
     </if>
@@ -290,9 +301,6 @@
       <if test="orizationName != null">
         orization_name = #{orizationName,jdbcType=VARCHAR},
       </if>
-      <if test="triggered != null">
-        triggered = #{triggered,jdbcType=VARCHAR},
-      </if>
       <if test="tfsOrizationId != null">
         tfs_orization_id = #{tfsOrizationId,jdbcType=INTEGER},
       </if>
@@ -301,6 +309,12 @@
       </if>
       <if test="updateTime != null">
         update_time = #{updateTime,jdbcType=BIGINT},
+      </if>
+      <if test="triggered != null">
+        triggered = #{triggered,jdbcType=VARCHAR},
+      </if>
+      <if test="importSwaggerId != null">
+        import_swagger_id = #{importSwaggerId,jdbcType=VARCHAR},
       </if>
     </set>
     where id = #{id,jdbcType=BIGINT}
@@ -314,10 +328,11 @@
       tfs_workspace_id = #{tfsWorkspaceId,jdbcType=INTEGER},
       workspace_name = #{workspaceName,jdbcType=VARCHAR},
       orization_name = #{orizationName,jdbcType=VARCHAR},
-      triggered = #{triggered,jdbcType=VARCHAR},
       tfs_orization_id = #{tfsOrizationId,jdbcType=INTEGER},
       create_time = #{createTime,jdbcType=BIGINT},
-      update_time = #{updateTime,jdbcType=BIGINT}
+      update_time = #{updateTime,jdbcType=BIGINT},
+      triggered = #{triggered,jdbcType=VARCHAR},
+      import_swagger_id = #{importSwaggerId,jdbcType=VARCHAR}
     where id = #{id,jdbcType=BIGINT}
   </update>
 </mapper>
