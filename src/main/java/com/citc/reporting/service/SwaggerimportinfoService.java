@@ -32,11 +32,10 @@ public class SwaggerimportinfoService {
         //先删除存量表内数据
         apiDefinitionSwaggerReportMapper.deleteByExample(null);
         //查询记录总数的表找到对应的关联id
-        List<ApiDefinitionSwaggerReport> apiDefinitionSwaggerReportList = new ArrayList<>();
-
         List<SwaggerReport> swaggerReports = swaggerReportMapper.selectByExample(null);
         for (SwaggerReport swaggerReport : swaggerReports) {
-            ApiDefinitionSwaggerReport apiDefinitionSwaggerReport = new ApiDefinitionSwaggerReport();
+            List<ApiDefinitionSwaggerReport> apiDefinitionSwaggerReportList= new ArrayList<>();;
+
             List<ApiDefinition> apiDefinitionList=null;
             if (swaggerReport.getImportSwaggerId()!=null){
                 ApiDefinitionExample apiDefinitionExample = new ApiDefinitionExample();
@@ -45,6 +44,7 @@ public class SwaggerimportinfoService {
             }
             if (apiDefinitionList != null) {
                 for (ApiDefinition apiDefinition : apiDefinitionList) {
+                    ApiDefinitionSwaggerReport apiDefinitionSwaggerReport = new ApiDefinitionSwaggerReport();
                     apiDefinitionSwaggerReport.setCreateTime(System.currentTimeMillis());
                     apiDefinitionSwaggerReport.setMethod(apiDefinition.getMethod());
                     apiDefinitionSwaggerReport.setImportSwaggerId(apiDefinition.getImportSwaggerId());
@@ -55,23 +55,20 @@ public class SwaggerimportinfoService {
                     apiDefinitionSwaggerReport.setTriggered(swaggerReport.getTriggered());
                     apiDefinitionSwaggerReport.setType(swaggerReport.getType());
                     apiDefinitionSwaggerReport.setUpdateTime(System.currentTimeMillis());
+                    apiDefinitionSwaggerReportList.add(apiDefinitionSwaggerReport);
                 }
-
-                apiDefinitionSwaggerReportList.add(apiDefinitionSwaggerReport);
-            }
-            //分批次批量入库
-            if (CollectionUtils.isNotEmpty(apiDefinitionSwaggerReportList)) {
-                if (apiDefinitionSwaggerReportList.size() > BATH_INSERT_NUM) {
-                    List<List<ApiDefinitionSwaggerReport>> apiDefinitionSwaggerReportListData = Lists.partition(apiDefinitionSwaggerReportList, BATH_INSERT_NUM);
-                    for (List<ApiDefinitionSwaggerReport> statisticsProjectInfos : apiDefinitionSwaggerReportListData) {
-                        apiDefinitionSwaggerReportMapper.bathInsertStatisticsProjectInfo(statisticsProjectInfos);
+                //分批次批量入库
+                if (CollectionUtils.isNotEmpty(apiDefinitionSwaggerReportList)) {
+                    if (apiDefinitionSwaggerReportList.size() > BATH_INSERT_NUM) {
+                        List<List<ApiDefinitionSwaggerReport>> apiDefinitionSwaggerReportListData = Lists.partition(apiDefinitionSwaggerReportList, BATH_INSERT_NUM);
+                        for (List<ApiDefinitionSwaggerReport> statisticsProjectInfos : apiDefinitionSwaggerReportListData) {
+                            apiDefinitionSwaggerReportMapper.bathInsertStatisticsProjectInfo(statisticsProjectInfos);
+                        }
+                    } else {
+                        apiDefinitionSwaggerReportMapper.bathInsertStatisticsProjectInfo(apiDefinitionSwaggerReportList);
                     }
-                } else {
-                    apiDefinitionSwaggerReportMapper.bathInsertStatisticsProjectInfo(apiDefinitionSwaggerReportList);
                 }
             }
-
-
         }
     }
 }
