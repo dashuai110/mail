@@ -32,4 +32,6 @@ public interface StatisticsTestPlanExecuteMapper {
     int updateByPrimaryKey(StatisticsTestPlanExecute record);
 
     void bathInsertStatisticsTestPlanExecute(@Param("StatisticsTestPlanExecuteList") List<StatisticsTestPlanExecute> statisticsTestPlanExecuteList);
+
+    int batchDeleteStatistics(@Param("StatisticsTestPlanExecuteList") List<StatisticsTestPlanExecute> StatisticsTestPlanExecuteList);
 }

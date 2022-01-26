@@ -6,6 +6,7 @@ import com.citc.reporting.dao.mapper.primary.OrganizationMapper;
 import com.citc.reporting.dao.mapper.primary.ProjectMapper;
 import com.citc.reporting.dao.mapper.primary.WorkspaceMapper;
 import com.citc.reporting.dao.mapper.secondary.ApiCountIdMapper;
+import com.citc.reporting.dao.mapper.secondary.StatisticsTestPlanExecuteMapper;
 import com.citc.reporting.dto.ApiDefinitionDto;
 import com.google.common.collect.Lists;
 import lombok.extern.slf4j.Slf4j;
@@ -27,9 +28,15 @@ public class StatisticsApiInfoService {
     private ProjectMapper projectMapper;
     @Resource
     private OrganizationMapper organizationMapper;
+
     private static final int BATH_INSERT_NUM = 100;
+
     @Resource
     ApiCountIdMapper apiCountIdMapper;
+
+    @Resource
+    StatisticsTestPlanExecuteMapper statisticsTestPlanExecuteMapper;
+
     @Transactional(rollbackFor = Exception.class)
     public void execute() {
         //先删除存量表内数据
@@ -76,12 +83,23 @@ public class StatisticsApiInfoService {
             }
         }
 
+        //
+        List<String> idList = new ArrayList<>();
+        for (ApiDefinitionDto apiDefinitionDto : projectList) {
+            idList.add(apiDefinitionDto.getApiId());
+        }
+        if (!CollectionUtils.isEmpty(idList)) {
+            List<StatisticsTestPlanExecute> delStatisticsTestPlanExecuteList = new ArrayList<>();
+            List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = statisticsTestPlanExecuteMapper.selectByExample(null);
+            for (StatisticsTestPlanExecute statisticsTestPlanExecute : statisticsTestPlanExecutes) {
+                if (!idList.contains(statisticsTestPlanExecute.getApiId())) {
+                    delStatisticsTestPlanExecuteList.add(statisticsTestPlanExecute);
+                }
+            }
 
+            // 批量删除
+            statisticsTestPlanExecuteMapper.batchDeleteStatistics(delStatisticsTestPlanExecuteList);
+        }
     }
-
-
-
-
-
 }
 

@@ -325,7 +325,7 @@ public class StatisticsTestPlanService {
             //设置组织id项目id
             statisticsTestPlan.setOrganizationId(projectDTO.getOrganizationId());
             statisticsTestPlan.setProjectId(projectDTO.getId());
-            statisticsTestPlan.setCreateTime(endTime-10L);
+            statisticsTestPlan.setCreateTime(endTime-2L);
 
             for (TestPlan testPlan : testPlanList) {
                 //根据测试计划id 分页查询一天内新增的测试报告信息
