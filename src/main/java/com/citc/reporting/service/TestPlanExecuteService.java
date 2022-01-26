@@ -186,6 +186,13 @@ public class TestPlanExecuteService {
         }
         testPlanExecute.setProjectId(testPlan.getProjectId());
         testPlanExecute.setTestPlanId(testPlanId);
+
+        ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
+        apiTestCaseExample.createCriteria().andIdEqualTo(apiId);
+        List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(apiTestCaseExample);
+        if (CollectionUtils.isNotEmpty(apiTestCases)){
+            apiId = apiTestCases.get(0).getApiDefinitionId();
+        }
         testPlanExecute.setApiId(apiId);
         testPlanExecute.setId(UUID.randomUUID().toString());
         testPlanExecute.setExecTime(execTime);
