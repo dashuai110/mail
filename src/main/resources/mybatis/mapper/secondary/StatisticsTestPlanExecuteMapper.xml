@@ -315,7 +315,7 @@
   
   <delete id="batchDeleteStatistics" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlanExecute">
         delete from statistics_test_plan_execute where id in
-        <foreach collection='StatisticsTestPlanExecuteList' item='StatisticsTestPlanExecute' open='(' separator=',' close=')'>
+        <foreach collection="StatisticsTestPlanExecuteList" item="StatisticsTestPlanExecute" open="(" separator="," close=")">
           #{StatisticsTestPlanExecute.id,jdbcType=VARCHAR}
         </foreach>
   </delete>
