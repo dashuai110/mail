@@ -152,10 +152,21 @@ public class TestPlanExecuteService {
                                       TestPlan testPlan, String testPlanId, long execTime) {
         if (StringUtils.isNotEmpty(jsonObject.getString("type"))
                 && StringUtils.isNotEmpty(jsonObject.getString("id"))
-                && "HTTPSamplerProxy".equals(jsonObject.getString("type"))){
+                && "HTTPSamplerProxy".equals(jsonObject.getString("type"))
+                && "API".equals(jsonObject.getString("refType"))){
             //添加到统计结果集
             addTestPlanExecute(jsonObject.getString("id"),testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
         }else if (StringUtils.isNotEmpty(jsonObject.getString("type"))
+                && StringUtils.isNotEmpty(jsonObject.getString("id"))
+                && "HTTPSamplerProxy".equals(jsonObject.getString("type"))
+                && "CASE".equals(jsonObject.getString("refType"))){
+            ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
+            apiTestCaseExample.createCriteria().andIdEqualTo(jsonObject.getString("id"));
+            List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(apiTestCaseExample);
+            if (CollectionUtils.isNotEmpty(apiTestCases)){
+                addTestPlanExecute(apiTestCases.get(0).getApiDefinitionId(),testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
+            }
+        } else if (StringUtils.isNotEmpty(jsonObject.getString("type"))
                 && StringUtils.isNotEmpty(jsonObject.getString("id"))
                 && "scenario".equals(jsonObject.getString("type"))){
             //递归添加统计结果集
@@ -186,13 +197,6 @@ public class TestPlanExecuteService {
         }
         testPlanExecute.setProjectId(testPlan.getProjectId());
         testPlanExecute.setTestPlanId(testPlanId);
-
-        ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
-        apiTestCaseExample.createCriteria().andIdEqualTo(apiId);
-        List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(apiTestCaseExample);
-        if (CollectionUtils.isNotEmpty(apiTestCases)){
-            apiId = apiTestCases.get(0).getApiDefinitionId();
-        }
         testPlanExecute.setApiId(apiId);
         testPlanExecute.setId(UUID.randomUUID().toString());
         testPlanExecute.setExecTime(execTime);
