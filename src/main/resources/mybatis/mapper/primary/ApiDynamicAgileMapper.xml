@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.citc.reporting.dao.mapper.primary.ApiDynamicAgileMapper">
+  <resultMap id="BaseResultMap" type="com.citc.reporting.dao.entity.ApiDynamicAgile">
+    <id column="id" jdbcType="VARCHAR" property="id" />
+    <result column="test_plan_id" jdbcType="VARCHAR" property="testPlanId" />
+    <result column="exec_scenario_test_num" jdbcType="INTEGER" property="execScenarioTestNum" />
+    <result column="exec_api_num" jdbcType="INTEGER" property="execApiNum" />
+    <result column="test_api_num" jdbcType="INTEGER" property="testApiNum" />
+    <result column="api_test_rate" jdbcType="DOUBLE" property="apiTestRate" />
+    <result column="work_space_id" jdbcType="VARCHAR" property="workSpaceId" />
+    <result column="project_id" jdbcType="VARCHAR" property="projectId" />
+    <result column="create_time" jdbcType="BIGINT" property="createTime" />
+    <result column="update_time" jdbcType="BIGINT" property="updateTime" />
+  </resultMap>
+  <sql id="Example_Where_Clause">
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause">
+    <where>
+      <foreach collection="example.oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List">
+    id, test_plan_id, exec_scenario_test_num, exec_api_num, test_api_num, api_test_rate, 
+    work_space_id, project_id, create_time, update_time
+  </sql>
+  <select id="selectByExample" parameterType="com.citc.reporting.dao.entity.ApiDynamicAgileExample" resultMap="BaseResultMap">
+    select
+    <if test="distinct">
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from api_dynamic_agile
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from api_dynamic_agile
+    where id = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from api_dynamic_agile
+    where id = #{id,jdbcType=VARCHAR}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.citc.reporting.dao.entity.ApiDynamicAgileExample">
+    delete from api_dynamic_agile
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.citc.reporting.dao.entity.ApiDynamicAgile">
+    insert into api_dynamic_agile (id, test_plan_id, exec_scenario_test_num, 
+      exec_api_num, test_api_num, api_test_rate, 
+      work_space_id, project_id, create_time, 
+      update_time)
+    values (#{id,jdbcType=VARCHAR}, #{testPlanId,jdbcType=VARCHAR}, #{execScenarioTestNum,jdbcType=INTEGER}, 
+      #{execApiNum,jdbcType=INTEGER}, #{testApiNum,jdbcType=INTEGER}, #{apiTestRate,jdbcType=DOUBLE}, 
+      #{workSpaceId,jdbcType=VARCHAR}, #{projectId,jdbcType=VARCHAR}, #{createTime,jdbcType=BIGINT}, 
+      #{updateTime,jdbcType=BIGINT})
+  </insert>
+  <insert id="insertSelective" parameterType="com.citc.reporting.dao.entity.ApiDynamicAgile">
+    insert into api_dynamic_agile
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="testPlanId != null">
+        test_plan_id,
+      </if>
+      <if test="execScenarioTestNum != null">
+        exec_scenario_test_num,
+      </if>
+      <if test="execApiNum != null">
+        exec_api_num,
+      </if>
+      <if test="testApiNum != null">
+        test_api_num,
+      </if>
+      <if test="apiTestRate != null">
+        api_test_rate,
+      </if>
+      <if test="workSpaceId != null">
+        work_space_id,
+      </if>
+      <if test="projectId != null">
+        project_id,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="testPlanId != null">
+        #{testPlanId,jdbcType=VARCHAR},
+      </if>
+      <if test="execScenarioTestNum != null">
+        #{execScenarioTestNum,jdbcType=INTEGER},
+      </if>
+      <if test="execApiNum != null">
+        #{execApiNum,jdbcType=INTEGER},
+      </if>
+      <if test="testApiNum != null">
+        #{testApiNum,jdbcType=INTEGER},
+      </if>
+      <if test="apiTestRate != null">
+        #{apiTestRate,jdbcType=DOUBLE},
+      </if>
+      <if test="workSpaceId != null">
+        #{workSpaceId,jdbcType=VARCHAR},
+      </if>
+      <if test="projectId != null">
+        #{projectId,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=BIGINT},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=BIGINT},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.citc.reporting.dao.entity.ApiDynamicAgileExample" resultType="java.lang.Long">
+    select count(*) from api_dynamic_agile
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map">
+    update api_dynamic_agile
+    <set>
+      <if test="record.id != null">
+        id = #{record.id,jdbcType=VARCHAR},
+      </if>
+      <if test="record.testPlanId != null">
+        test_plan_id = #{record.testPlanId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.execScenarioTestNum != null">
+        exec_scenario_test_num = #{record.execScenarioTestNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.execApiNum != null">
+        exec_api_num = #{record.execApiNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.testApiNum != null">
+        test_api_num = #{record.testApiNum,jdbcType=INTEGER},
+      </if>
+      <if test="record.apiTestRate != null">
+        api_test_rate = #{record.apiTestRate,jdbcType=DOUBLE},
+      </if>
+      <if test="record.workSpaceId != null">
+        work_space_id = #{record.workSpaceId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.projectId != null">
+        project_id = #{record.projectId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.createTime != null">
+        create_time = #{record.createTime,jdbcType=BIGINT},
+      </if>
+      <if test="record.updateTime != null">
+        update_time = #{record.updateTime,jdbcType=BIGINT},
+      </if>
+    </set>
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map">
+    update api_dynamic_agile
+    set id = #{record.id,jdbcType=VARCHAR},
+      test_plan_id = #{record.testPlanId,jdbcType=VARCHAR},
+      exec_scenario_test_num = #{record.execScenarioTestNum,jdbcType=INTEGER},
+      exec_api_num = #{record.execApiNum,jdbcType=INTEGER},
+      test_api_num = #{record.testApiNum,jdbcType=INTEGER},
+      api_test_rate = #{record.apiTestRate,jdbcType=DOUBLE},
+      work_space_id = #{record.workSpaceId,jdbcType=VARCHAR},
+      project_id = #{record.projectId,jdbcType=VARCHAR},
+      create_time = #{record.createTime,jdbcType=BIGINT},
+      update_time = #{record.updateTime,jdbcType=BIGINT}
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.citc.reporting.dao.entity.ApiDynamicAgile">
+    update api_dynamic_agile
+    <set>
+      <if test="testPlanId != null">
+        test_plan_id = #{testPlanId,jdbcType=VARCHAR},
+      </if>
+      <if test="execScenarioTestNum != null">
+        exec_scenario_test_num = #{execScenarioTestNum,jdbcType=INTEGER},
+      </if>
+      <if test="execApiNum != null">
+        exec_api_num = #{execApiNum,jdbcType=INTEGER},
+      </if>
+      <if test="testApiNum != null">
+        test_api_num = #{testApiNum,jdbcType=INTEGER},
+      </if>
+      <if test="apiTestRate != null">
+        api_test_rate = #{apiTestRate,jdbcType=DOUBLE},
+      </if>
+      <if test="workSpaceId != null">
+        work_space_id = #{workSpaceId,jdbcType=VARCHAR},
+      </if>
+      <if test="projectId != null">
+        project_id = #{projectId,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=BIGINT},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=BIGINT},
+      </if>
+    </set>
+    where id = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.citc.reporting.dao.entity.ApiDynamicAgile">
+    update api_dynamic_agile
+    set test_plan_id = #{testPlanId,jdbcType=VARCHAR},
+      exec_scenario_test_num = #{execScenarioTestNum,jdbcType=INTEGER},
+      exec_api_num = #{execApiNum,jdbcType=INTEGER},
+      test_api_num = #{testApiNum,jdbcType=INTEGER},
+      api_test_rate = #{apiTestRate,jdbcType=DOUBLE},
+      work_space_id = #{workSpaceId,jdbcType=VARCHAR},
+      project_id = #{projectId,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=BIGINT},
+      update_time = #{updateTime,jdbcType=BIGINT}
+    where id = #{id,jdbcType=VARCHAR}
+  </update>
+</mapper>

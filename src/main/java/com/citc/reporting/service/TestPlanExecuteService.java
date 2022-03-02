@@ -3,29 +3,12 @@ package com.citc.reporting.service;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.citc.reporting.dao.entity.ApiScenario;
-import com.citc.reporting.dao.entity.ApiTestCase;
-import com.citc.reporting.dao.entity.Organization;
-import com.citc.reporting.dao.entity.Project;
-import com.citc.reporting.dao.entity.StatisticsTestPlanExecute;
-import com.citc.reporting.dao.entity.TestPlan;
-import com.citc.reporting.dao.entity.TestPlanApiCase;
-import com.citc.reporting.dao.entity.TestPlanApiScenario;
-import com.citc.reporting.dao.entity.Workspace;
+import com.citc.reporting.dao.entity.*;
 import com.citc.reporting.dao.example.ApiTestCaseExample;
 import com.citc.reporting.dao.example.TestPlanApiCaseExample;
 import com.citc.reporting.dao.example.TestPlanApiScenarioExample;
 import com.citc.reporting.dao.example.TestPlanExample;
-import com.citc.reporting.dao.mapper.primary.ApiScenarioMapper;
-import com.citc.reporting.dao.mapper.primary.ApiTestCaseMapper;
-import com.citc.reporting.dao.mapper.primary.OrganizationMapper;
-import com.citc.reporting.dao.mapper.primary.ProjectMapper;
-import com.citc.reporting.dao.mapper.primary.TestPlanApiCaseMapper;
-import com.citc.reporting.dao.mapper.primary.TestPlanApiScenarioMapper;
-import com.citc.reporting.dao.mapper.primary.TestPlanMapper;
-import com.citc.reporting.dao.mapper.primary.TestPlanReportDataMapper;
-import com.citc.reporting.dao.mapper.primary.TestPlanReportMapper;
-import com.citc.reporting.dao.mapper.primary.WorkspaceMapper;
+import com.citc.reporting.dao.mapper.primary.*;
 import com.citc.reporting.dao.mapper.secondary.StatisticsTestPlanExecuteMapper;
 import com.citc.reporting.dao.mapper.secondary.StatisticsTestPlanMapper;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -60,6 +43,9 @@ public class TestPlanExecuteService {
     private TestPlanMapper testPlanMapper;
 
     @Resource
+    private ApiDynamicAgileMapper apiDynamicAgileMapper;
+
+    @Resource
     private TestPlanApiCaseMapper testPlanApiCaseMapper;
 
     @Resource
@@ -79,7 +65,7 @@ public class TestPlanExecuteService {
      * @param testPlanId
      */
 
-    public void saveResult(String testPlanId) {
+    public void     saveResult(String testPlanId) {
         //生成执行时间
         long execTime = System.currentTimeMillis();
         //获取该测试计划对应的组织、工作空间、项目信息
@@ -143,6 +129,34 @@ public class TestPlanExecuteService {
 
         if (CollectionUtils.isNotEmpty(testPlanExecuteList)){
             statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+        }
+
+    }
+
+    //测试计划动态查询入库
+    public void saveDynamicAgile(String testPlanId ){
+        //生成执行时间
+        long execTime = System.currentTimeMillis();
+        //获取该测试计划对应的组织、工作空间、项目信息 从backend端发送来的id肯定是complete
+        TestPlan testPlan = testPlanMapper.selectByPrimaryKey(testPlanId);
+        ApiDynamicAgileExample apiDynamicAgileExample = new ApiDynamicAgileExample();
+        apiDynamicAgileExample.createCriteria().andTestPlanIdEqualTo(testPlanId);
+        List<ApiDynamicAgile> apiDynamicAgiles= apiDynamicAgileMapper.selectByExample(apiDynamicAgileExample);
+        TestPlanApiScenarioExample testPlanApiScenarioExample = new TestPlanApiScenarioExample();
+        testPlanApiScenarioExample.createCriteria().andTestPlanIdEqualTo(testPlanId);
+        List<TestPlanApiScenario> testPlanApiScenarios = testPlanApiScenarioMapper.selectByExample(testPlanApiScenarioExample);
+        //统计测试计划关联接口
+        TestPlanApiCaseExample testPlanApiCaseExample = new TestPlanApiCaseExample();
+        testPlanApiCaseExample.createCriteria().andTestPlanIdEqualTo(testPlanId);
+        List<TestPlanApiCase> testPlanApiCases = testPlanApiCaseMapper.selectByExample(testPlanApiCaseExample);
+
+        //存在存储过测试计划只对其进行更新
+        if (apiDynamicAgiles.size()!=0){
+          ApiDynamicAgile apiDynamicAgile=new ApiDynamicAgile();
+          apiDynamicAgile.setTestPlanId(testPlanId);
+          apiDynamicAgile.setUpdateTime(execTime);
+          apiDynamicAgile.setExecScenarioTestNum(testPlanApiScenarios.size());
+//          apiDynamicAgile.set
         }
 
     }
