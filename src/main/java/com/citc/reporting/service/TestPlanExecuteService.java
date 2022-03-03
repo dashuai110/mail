@@ -7,25 +7,16 @@ import com.citc.reporting.dao.entity.*;
 import com.citc.reporting.dao.example.ApiTestCaseExample;
 import com.citc.reporting.dao.example.TestPlanApiCaseExample;
 import com.citc.reporting.dao.example.TestPlanApiScenarioExample;
-import com.citc.reporting.dao.example.TestPlanExample;
 import com.citc.reporting.dao.mapper.primary.*;
 import com.citc.reporting.dao.mapper.secondary.StatisticsTestPlanExecuteMapper;
-import com.citc.reporting.dao.mapper.secondary.StatisticsTestPlanMapper;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional(rollbackFor = Exception.class)
@@ -44,6 +35,8 @@ public class TestPlanExecuteService {
 
     @Resource
     private ApiDynamicAgileMapper apiDynamicAgileMapper;
+
+    private static List<List<StatisticsTestPlanExecute>> segmentData = new ArrayList<List<StatisticsTestPlanExecute>>();
 
     @Resource
     private TestPlanApiCaseMapper testPlanApiCaseMapper;
@@ -128,6 +121,7 @@ public class TestPlanExecuteService {
         }
 
         if (CollectionUtils.isNotEmpty(testPlanExecuteList)){
+            segmentData.add(testPlanExecuteList);
             statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
         }
 
@@ -149,14 +143,40 @@ public class TestPlanExecuteService {
         TestPlanApiCaseExample testPlanApiCaseExample = new TestPlanApiCaseExample();
         testPlanApiCaseExample.createCriteria().andTestPlanIdEqualTo(testPlanId);
         List<TestPlanApiCase> testPlanApiCases = testPlanApiCaseMapper.selectByExample(testPlanApiCaseExample);
-
+        List<StatisticsTestPlanExecute> testPlanExecuteList;
         //存在存储过测试计划只对其进行更新
         if (apiDynamicAgiles.size()!=0){
-          ApiDynamicAgile apiDynamicAgile=new ApiDynamicAgile();
-          apiDynamicAgile.setTestPlanId(testPlanId);
-          apiDynamicAgile.setUpdateTime(execTime);
-          apiDynamicAgile.setExecScenarioTestNum(testPlanApiScenarios.size());
-//          apiDynamicAgile.set
+            for (ApiDynamicAgile apiDynamicAgilelist : apiDynamicAgiles){
+                ApiDynamicAgile apiDynamicAgile=new ApiDynamicAgile();
+                apiDynamicAgile.setTestPlanId(testPlanId);
+                apiDynamicAgile.setUpdateTime(execTime);
+                apiDynamicAgile.setId(apiDynamicAgilelist.getId());
+                apiDynamicAgile.setExecScenarioTestNum(testPlanApiScenarios.size());
+                if (segmentData.size()!=0){
+                    testPlanExecuteList=segmentData.get(0);
+                    apiDynamicAgile.setExecApiNum(testPlanExecuteList.size());
+                    List<StatisticsTestPlanExecute> distinctList = testPlanExecuteList.stream().collect(Collectors.collectingAndThen(
+                            Collectors.toCollection(() -> new TreeSet<>(Comparator.comparing(StatisticsTestPlanExecute::getApiId))), ArrayList::new));
+                    apiDynamicAgile.setTestApiNum(distinctList.size());
+                    apiDynamicAgile.setApiTestRate(distinctList.size()/(testPlanExecuteList.size()*1.0));
+                }
+                apiDynamicAgileMapper.updateByPrimaryKey(apiDynamicAgile);
+            }
+        }else {
+            ApiDynamicAgile apiDynamicAgile=new ApiDynamicAgile();
+            apiDynamicAgile.setTestPlanId(testPlanId);
+            apiDynamicAgile.setCreateTime(execTime);
+            apiDynamicAgile.setId(UUID.randomUUID().toString());
+            apiDynamicAgile.setExecScenarioTestNum(testPlanApiScenarios.size());
+            if (segmentData.size()!=0){
+                testPlanExecuteList=segmentData.get(0);
+                apiDynamicAgile.setExecApiNum(testPlanExecuteList.size());
+                List<StatisticsTestPlanExecute> distinctList = testPlanExecuteList.stream().collect(Collectors.collectingAndThen(
+                        Collectors.toCollection(() -> new TreeSet<>(Comparator.comparing(StatisticsTestPlanExecute::getApiId))), ArrayList::new));
+                apiDynamicAgile.setTestApiNum(distinctList.size());
+                apiDynamicAgile.setApiTestRate(distinctList.size()/(testPlanExecuteList.size()*1.0));
+            }
+            apiDynamicAgileMapper.insert(apiDynamicAgile);
         }
 
     }
