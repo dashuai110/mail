@@ -142,6 +142,7 @@ public class TestPlanExecuteService {
         ApiDynamicAgileExample apiDynamicAgileExample = new ApiDynamicAgileExample();
         apiDynamicAgileExample.createCriteria().andTestPlanIdEqualTo(testPlanId);
         List<ApiDynamicAgile> apiDynamicAgiles= apiDynamicAgileMapper.selectByExample(apiDynamicAgileExample);
+
         TestPlanApiScenarioExample testPlanApiScenarioExample = new TestPlanApiScenarioExample();
         testPlanApiScenarioExample.createCriteria().andTestPlanIdEqualTo(testPlanId);
         List<TestPlanApiScenario> testPlanApiScenarios = testPlanApiScenarioMapper.selectByExample(testPlanApiScenarioExample);
@@ -151,26 +152,29 @@ public class TestPlanExecuteService {
         List<TestPlanApiCase> testPlanApiCases = testPlanApiCaseMapper.selectByExample(testPlanApiCaseExample);
         List<String> testPlanExecuteList;
         //存在存储过测试计划只对其进行更新
-        if (apiDynamicAgiles.size()!=0){
-            for (ApiDynamicAgile apiDynamicAgilelist : apiDynamicAgiles){
-                ApiDynamicAgile apiDynamicAgile=new ApiDynamicAgile();
-                apiDynamicAgile.setProjectId(testPlan.getProjectId());
-                apiDynamicAgile.setWorkSpaceId(testPlan.getWorkspaceId());
-                apiDynamicAgile.setTestPlanId(testPlanId);
-                apiDynamicAgile.setUpdateTime(execTime);
-                apiDynamicAgile.setId(apiDynamicAgilelist.getId());
-                apiDynamicAgile.setExecScenarioTestNum(apiDynamicAgilelist.getExecScenarioTestNum()+1);
-                if (segmentData.size()!=0){
-                    testPlanExecuteList=segmentData.get(0);
-                    apiDynamicAgile.setExecApiNum(testPlanExecuteList.size());
-                    List<String> distinctList = testPlanExecuteList.stream().distinct().collect(Collectors.toList());
-                    apiDynamicAgile.setTestApiNum(distinctList.size());
-                    apiDynamicAgile.setApiTestRate(distinctList.size()/(testPlanExecuteList.size()*1.0));
-                    segmentData.clear();
-                }
-                apiDynamicAgileMapper.updateByPrimaryKey(apiDynamicAgile);
-            }
-        }else {
+//        if (apiDynamicAgiles.size()!=0){
+//            for (ApiDynamicAgile apiDynamicAgilelist : apiDynamicAgiles){
+//                ApiDynamicAgile apiDynamicAgile=new ApiDynamicAgile();
+//                apiDynamicAgile.setProjectId(testPlan.getProjectId());
+//                apiDynamicAgile.setWorkSpaceId(testPlan.getWorkspaceId());
+//                apiDynamicAgile.setTestPlanId(testPlanId);
+//                apiDynamicAgile.setUpdateTime(execTime);
+//                apiDynamicAgile.setId(apiDynamicAgilelist.getId());
+//                if (CollectionUtils.isNotEmpty(testPlanApiScenarios)){
+//                    apiDynamicAgile.setExecScenarioTestNum(apiDynamicAgilelist.getExecScenarioTestNum()+1);
+//                }
+////                apiDynamicAgile.setExecuPlanNum(apiDynamicAgilelist.getExecuPlanNum()+1);
+//                if (segmentData.size()!=0){
+//                    testPlanExecuteList=segmentData.get(0);
+//                    apiDynamicAgile.setExecApiNum(testPlanExecuteList.size());
+//                    List<String> distinctList = testPlanExecuteList.stream().distinct().collect(Collectors.toList());
+//                    apiDynamicAgile.setTestApiNum(distinctList.size());
+//                    apiDynamicAgile.setApiTestRate(distinctList.size()/(testPlanExecuteList.size()*1.0));
+//                    segmentData.clear();
+//                }
+//                apiDynamicAgileMapper.updateByPrimaryKey(apiDynamicAgile);
+//            }
+//        }else {
             ApiDynamicAgile apiDynamicAgile=new ApiDynamicAgile();
             apiDynamicAgile.setTestPlanId(testPlanId);
             apiDynamicAgile.setCreateTime(execTime);
@@ -178,7 +182,10 @@ public class TestPlanExecuteService {
             apiDynamicAgile.setProjectId(testPlan.getProjectId());
             apiDynamicAgile.setWorkSpaceId(testPlan.getWorkspaceId());
             apiDynamicAgile.setId(UUID.randomUUID().toString());
-            apiDynamicAgile.setExecScenarioTestNum(1);
+            if (CollectionUtils.isNotEmpty(testPlanApiScenarios)){
+                apiDynamicAgile.setExecScenarioTestNum(1);
+//                apiDynamicAgile.setExecuPlanNum(1);
+            }
             if (segmentData.size()!=0){
                 testPlanExecuteList=segmentData.get(0);
                 apiDynamicAgile.setExecApiNum(testPlanExecuteList.size());
@@ -188,7 +195,7 @@ public class TestPlanExecuteService {
                 segmentData.clear();
             }
             apiDynamicAgileMapper.insert(apiDynamicAgile);
-        }
+//        }
 
     }
 
