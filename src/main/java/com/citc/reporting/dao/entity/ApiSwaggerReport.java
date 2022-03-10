@@ -5,7 +5,7 @@ import java.io.Serializable;
 public class ApiSwaggerReport implements Serializable {
     private Long id;
 
-    private String countApi;
+    private Integer countApi;
 
     private String type;
 
@@ -39,11 +39,11 @@ public class ApiSwaggerReport implements Serializable {
         this.id = id;
     }
 
-    public String getCountApi() {
+    public Integer getCountApi() {
         return countApi;
     }
 
-    public void setCountApi(String countApi) {
+    public void setCountApi(Integer countApi) {
         this.countApi = countApi;
     }
 

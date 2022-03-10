@@ -20,6 +20,9 @@ public class SwaggerService {
     public int insert(SwaggerReport swaggerReport){
         ApiSwaggerReport apiSwaggerReport= new ApiSwaggerReport();
         BeanUtils.copyProperties(swaggerReport, apiSwaggerReport);
+        if ("".equals(swaggerReport.getCountApi())&&swaggerReport.getCountApi()!=null){
+            apiSwaggerReport.setCountApi(Integer.valueOf(swaggerReport.getCountApi()));
+        }
         apiSwaggerReportMapper.insert(apiSwaggerReport);
         return   swaggerReportMapper.insert(swaggerReport);
     }
