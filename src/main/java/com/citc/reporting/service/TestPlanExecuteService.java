@@ -26,7 +26,8 @@ public class TestPlanExecuteService {
 
     @Resource
     private WorkspaceMapper workspaceMapper;
-
+    @Resource
+    private  TestCaseAutomationRelevanceMapper testCaseAutomationRelevanceMapper;
     @Resource
     private OrganizationMapper organizationMapper;
 
@@ -151,37 +152,17 @@ public class TestPlanExecuteService {
         testPlanApiCaseExample.createCriteria().andTestPlanIdEqualTo(testPlanId);
         List<TestPlanApiCase> testPlanApiCases = testPlanApiCaseMapper.selectByExample(testPlanApiCaseExample);
         List<String> testPlanExecuteList;
-        //存在存储过测试计划只对其进行更新
-//        if (apiDynamicAgiles.size()!=0){
-//            for (ApiDynamicAgile apiDynamicAgilelist : apiDynamicAgiles){
-//                ApiDynamicAgile apiDynamicAgile=new ApiDynamicAgile();
-//                apiDynamicAgile.setProjectId(testPlan.getProjectId());
-//                apiDynamicAgile.setWorkSpaceId(testPlan.getWorkspaceId());
-//                apiDynamicAgile.setTestPlanId(testPlanId);
-//                apiDynamicAgile.setUpdateTime(execTime);
-//                apiDynamicAgile.setId(apiDynamicAgilelist.getId());
-//                if (CollectionUtils.isNotEmpty(testPlanApiScenarios)){
-//                    apiDynamicAgile.setExecScenarioTestNum(apiDynamicAgilelist.getExecScenarioTestNum()+1);
-//                }
-////                apiDynamicAgile.setExecuPlanNum(apiDynamicAgilelist.getExecuPlanNum()+1);
-//                if (segmentData.size()!=0){
-//                    testPlanExecuteList=segmentData.get(0);
-//                    apiDynamicAgile.setExecApiNum(testPlanExecuteList.size());
-//                    List<String> distinctList = testPlanExecuteList.stream().distinct().collect(Collectors.toList());
-//                    apiDynamicAgile.setTestApiNum(distinctList.size());
-//                    apiDynamicAgile.setApiTestRate(distinctList.size()/(testPlanExecuteList.size()*1.0));
-//                    segmentData.clear();
-//                }
-//                apiDynamicAgileMapper.updateByPrimaryKey(apiDynamicAgile);
-//            }
-//        }else {
+        List<TestCaseAutomationRelevance> TestCaseAutomationRelevancelist=new ArrayList<>();
+
+
+         String testpalnaopi= UUID.randomUUID().toString();
             ApiDynamicAgile apiDynamicAgile=new ApiDynamicAgile();
             apiDynamicAgile.setTestPlanId(testPlanId);
             apiDynamicAgile.setCreateTime(execTime);
             apiDynamicAgile.setUpdateTime(execTime);
             apiDynamicAgile.setProjectId(testPlan.getProjectId());
             apiDynamicAgile.setWorkSpaceId(testPlan.getWorkspaceId());
-            apiDynamicAgile.setId(UUID.randomUUID().toString());
+            apiDynamicAgile.setId(testpalnaopi);
             if (CollectionUtils.isNotEmpty(testPlanApiScenarios)){
                 apiDynamicAgile.setExecScenarioTestNum(1);
 //                apiDynamicAgile.setExecuPlanNum(1);
@@ -192,9 +173,17 @@ public class TestPlanExecuteService {
                 List<String> distinctList = testPlanExecuteList.stream().distinct().collect(Collectors.toList());
                 apiDynamicAgile.setTestApiNum(distinctList.size());
                 apiDynamicAgile.setApiTestRate(distinctList.size()/(testPlanExecuteList.size()*1.0));
-                segmentData.clear();
+                for (String apidefinid : distinctList ){
+                    TestCaseAutomationRelevance testCaseAutomationRelevance=new TestCaseAutomationRelevance();
+                    testCaseAutomationRelevance.setApiDefinitionId(apidefinid);
+                    testCaseAutomationRelevance.setPlanAutomationId(testpalnaopi);
+                    testCaseAutomationRelevance.setId(UUID.randomUUID().toString());
+                    TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
+                }
             }
+            testCaseAutomationRelevanceMapper.bathInsertStatisticsProjectInfo(TestCaseAutomationRelevancelist);
             apiDynamicAgileMapper.insert(apiDynamicAgile);
+           segmentData.clear();
 //        }
 
     }
