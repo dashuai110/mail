@@ -174,11 +174,14 @@ public class TestPlanExecuteService {
                 apiDynamicAgile.setTestApiNum(distinctList.size());
                 apiDynamicAgile.setApiTestRate(distinctList.size()/(testPlanExecuteList.size()*1.0));
                 for (String apidefinid : distinctList ){
-                    TestCaseAutomationRelevance testCaseAutomationRelevance=new TestCaseAutomationRelevance();
-                    testCaseAutomationRelevance.setApiDefinitionId(apidefinid);
-                    testCaseAutomationRelevance.setPlanAutomationId(testpalnaopi);
-                    testCaseAutomationRelevance.setId(UUID.randomUUID().toString());
-                    TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
+                    ApiDefinition apiDefinition= apiDefinitionMapper.selectByPrimaryKey(apidefinid);
+                    if (apiDefinition!=null){
+                        TestCaseAutomationRelevance testCaseAutomationRelevance=new TestCaseAutomationRelevance();
+                        testCaseAutomationRelevance.setApiDefinitionId(apidefinid);
+                        testCaseAutomationRelevance.setPlanAutomationId(testpalnaopi);
+                        testCaseAutomationRelevance.setId(UUID.randomUUID().toString());
+                        TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
+                    }
                 }
             }
             testCaseAutomationRelevanceMapper.bathInsertStatisticsProjectInfo(TestCaseAutomationRelevancelist);
