@@ -185,11 +185,14 @@ public class TestPlanExecuteService {
                         testCaseAutomationRelevancelist.createCriteria().andPlanAutomationIdEqualTo(testpalnaopi);
                         List<TestCaseAutomationRelevance> listDefinitionall= testCaseAutomationRelevanceMapper.selectByExample(testCaseAutomationRelevancelist);
                         List<String> apidefinlist=listDefinitionall.stream().map(TestCaseAutomationRelevance::getApiDefinitionId).collect(Collectors.toList());
-//                             if (apidefinlist!=null&&apidefinlist.size()!=0){
-                                    if (!apidefinlist.contains(apidefinid)){
-                                        TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
+                             if (apidefinlist!=null&&apidefinlist.size()!=0) {
+                                 if (!apidefinlist.contains(apidefinid)) {
+                                     TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
+                                 }
+                             }else {
+                                 TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
 
-                                    }
+                             }
                                     //                        }
 
                     }
