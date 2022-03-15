@@ -181,6 +181,7 @@ public class TestPlanExecuteService {
                         testCaseAutomationRelevance.setApiDefinitionId(apidefinid);
                         testCaseAutomationRelevance.setPlanAutomationId(testpalnaopi);
                         testCaseAutomationRelevance.setId(UUID.randomUUID().toString());
+                        testCaseAutomationRelevance.setApiTestplanId(testPlanId);
                         TestCaseAutomationRelevanceExample testCaseAutomationRelevancelist=new TestCaseAutomationRelevanceExample();
                         testCaseAutomationRelevancelist.createCriteria().andApiTestplanIdEqualTo(testPlanId);
                         List<TestCaseAutomationRelevance> listDefinitionall= testCaseAutomationRelevanceMapper.selectByExample(testCaseAutomationRelevancelist);
@@ -191,7 +192,6 @@ public class TestPlanExecuteService {
                                  }
                              }else {
                                  TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
-
                              }
                                     //                        }
 
