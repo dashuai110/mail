@@ -9,6 +9,8 @@ public class TestCaseAutomationRelevance implements Serializable {
 
     private String apiDefinitionId;
 
+    private String apiTestplanId;
+
     private static final long serialVersionUID = 1L;
 
     public String getId() {
@@ -35,6 +37,14 @@ public class TestCaseAutomationRelevance implements Serializable {
         this.apiDefinitionId = apiDefinitionId == null ? null : apiDefinitionId.trim();
     }
 
+    public String getApiTestplanId() {
+        return apiTestplanId;
+    }
+
+    public void setApiTestplanId(String apiTestplanId) {
+        this.apiTestplanId = apiTestplanId == null ? null : apiTestplanId.trim();
+    }
+
     @Override
     public boolean equals(Object that) {
         if (this == that) {
@@ -49,7 +59,8 @@ public class TestCaseAutomationRelevance implements Serializable {
         TestCaseAutomationRelevance other = (TestCaseAutomationRelevance) that;
         return (this.getId() == null ? other.getId() == null : this.getId().equals(other.getId()))
             && (this.getPlanAutomationId() == null ? other.getPlanAutomationId() == null : this.getPlanAutomationId().equals(other.getPlanAutomationId()))
-            && (this.getApiDefinitionId() == null ? other.getApiDefinitionId() == null : this.getApiDefinitionId().equals(other.getApiDefinitionId()));
+            && (this.getApiDefinitionId() == null ? other.getApiDefinitionId() == null : this.getApiDefinitionId().equals(other.getApiDefinitionId()))
+            && (this.getApiTestplanId() == null ? other.getApiTestplanId() == null : this.getApiTestplanId().equals(other.getApiTestplanId()));
     }
 
     @Override
@@ -59,6 +70,7 @@ public class TestCaseAutomationRelevance implements Serializable {
         result = prime * result + ((getId() == null) ? 0 : getId().hashCode());
         result = prime * result + ((getPlanAutomationId() == null) ? 0 : getPlanAutomationId().hashCode());
         result = prime * result + ((getApiDefinitionId() == null) ? 0 : getApiDefinitionId().hashCode());
+        result = prime * result + ((getApiTestplanId() == null) ? 0 : getApiTestplanId().hashCode());
         return result;
     }
 }

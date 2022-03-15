@@ -313,6 +313,76 @@ public class TestCaseAutomationRelevanceExample {
             addCriterion("api_definition_id not between", value1, value2, "apiDefinitionId");
             return (Criteria) this;
         }
+
+        public Criteria andApiTestplanIdIsNull() {
+            addCriterion("api_testplan_id is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiTestplanIdIsNotNull() {
+            addCriterion("api_testplan_id is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiTestplanIdEqualTo(String value) {
+            addCriterion("api_testplan_id =", value, "apiTestplanId");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiTestplanIdNotEqualTo(String value) {
+            addCriterion("api_testplan_id <>", value, "apiTestplanId");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiTestplanIdGreaterThan(String value) {
+            addCriterion("api_testplan_id >", value, "apiTestplanId");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiTestplanIdGreaterThanOrEqualTo(String value) {
+            addCriterion("api_testplan_id >=", value, "apiTestplanId");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiTestplanIdLessThan(String value) {
+            addCriterion("api_testplan_id <", value, "apiTestplanId");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiTestplanIdLessThanOrEqualTo(String value) {
+            addCriterion("api_testplan_id <=", value, "apiTestplanId");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiTestplanIdLike(String value) {
+            addCriterion("api_testplan_id like", value, "apiTestplanId");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiTestplanIdNotLike(String value) {
+            addCriterion("api_testplan_id not like", value, "apiTestplanId");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiTestplanIdIn(List<String> values) {
+            addCriterion("api_testplan_id in", values, "apiTestplanId");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiTestplanIdNotIn(List<String> values) {
+            addCriterion("api_testplan_id not in", values, "apiTestplanId");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiTestplanIdBetween(String value1, String value2) {
+            addCriterion("api_testplan_id between", value1, value2, "apiTestplanId");
+            return (Criteria) this;
+        }
+
+        public Criteria andApiTestplanIdNotBetween(String value1, String value2) {
+            addCriterion("api_testplan_id not between", value1, value2, "apiTestplanId");
+            return (Criteria) this;
+        }
     }
 
     public static class Criteria extends GeneratedCriteria {

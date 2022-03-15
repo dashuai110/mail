@@ -5,6 +5,7 @@
     <id column="id" jdbcType="VARCHAR" property="id" />
     <result column="plan_automation_id" jdbcType="VARCHAR" property="planAutomationId" />
     <result column="api_definition_id" jdbcType="VARCHAR" property="apiDefinitionId" />
+    <result column="api_testplan_id" jdbcType="VARCHAR" property="apiTestplanId" />
   </resultMap>
   <sql id="Example_Where_Clause">
     <where>
@@ -65,7 +66,7 @@
     </where>
   </sql>
   <sql id="Base_Column_List">
-    id, plan_automation_id, api_definition_id
+    id, plan_automation_id, api_definition_id, api_testplan_id
   </sql>
   <select id="selectByExample" parameterType="com.citc.reporting.dao.entity.TestCaseAutomationRelevanceExample" resultMap="BaseResultMap">
     select
@@ -98,21 +99,22 @@
     </if>
   </delete>
   <insert id="insert" parameterType="com.citc.reporting.dao.entity.TestCaseAutomationRelevance">
-    insert into test_case_automation_relevance (id, plan_automation_id, api_definition_id
-      )
-    values (#{id,jdbcType=VARCHAR}, #{planAutomationId,jdbcType=VARCHAR}, #{apiDefinitionId,jdbcType=VARCHAR}
-      )
+    insert into test_case_automation_relevance (id, plan_automation_id, api_definition_id, 
+      api_testplan_id)
+    values (#{id,jdbcType=VARCHAR}, #{planAutomationId,jdbcType=VARCHAR}, #{apiDefinitionId,jdbcType=VARCHAR}, 
+      #{apiTestplanId,jdbcType=VARCHAR})
   </insert>
 
 
   <insert id="bathInsertStatisticsProjectInfo" parameterType="com.citc.reporting.dao.entity.TestCaseAutomationRelevance">
-    insert into test_case_automation_relevance (id, plan_automation_id, api_definition_id
+    insert into test_case_automation_relevance (id, plan_automation_id, api_definition_id,api_testplan_id
     ) values
     <foreach collection="statisticsProjectInfoList" item="tfsTestAssociated" separator=",">
       <trim prefix="(" suffix=")" suffixOverrides=",">
         #{tfsTestAssociated.id,jdbcType=VARCHAR},
         #{tfsTestAssociated.planAutomationId,jdbcType=VARCHAR},
-        #{tfsTestAssociated.apiDefinitionId,jdbcType=VARCHAR}
+        #{tfsTestAssociated.apiDefinitionId,jdbcType=VARCHAR},
+        #{tfsTestAssociated.apiTestplanId,jdbcType=VARCHAR}
       </trim>
     </foreach>
   </insert>
@@ -131,6 +133,9 @@
       <if test="apiDefinitionId != null">
         api_definition_id,
       </if>
+      <if test="apiTestplanId != null">
+        api_testplan_id,
+      </if>
     </trim>
     <trim prefix="values (" suffix=")" suffixOverrides=",">
       <if test="id != null">
@@ -141,6 +146,9 @@
       </if>
       <if test="apiDefinitionId != null">
         #{apiDefinitionId,jdbcType=VARCHAR},
+      </if>
+      <if test="apiTestplanId != null">
+        #{apiTestplanId,jdbcType=VARCHAR},
       </if>
     </trim>
   </insert>
@@ -162,6 +170,9 @@
       <if test="record.apiDefinitionId != null">
         api_definition_id = #{record.apiDefinitionId,jdbcType=VARCHAR},
       </if>
+      <if test="record.apiTestplanId != null">
+        api_testplan_id = #{record.apiTestplanId,jdbcType=VARCHAR},
+      </if>
     </set>
     <if test="_parameter != null">
       <include refid="Update_By_Example_Where_Clause" />
@@ -171,7 +182,8 @@
     update test_case_automation_relevance
     set id = #{record.id,jdbcType=VARCHAR},
       plan_automation_id = #{record.planAutomationId,jdbcType=VARCHAR},
-      api_definition_id = #{record.apiDefinitionId,jdbcType=VARCHAR}
+      api_definition_id = #{record.apiDefinitionId,jdbcType=VARCHAR},
+      api_testplan_id = #{record.apiTestplanId,jdbcType=VARCHAR}
     <if test="_parameter != null">
       <include refid="Update_By_Example_Where_Clause" />
     </if>
@@ -185,13 +197,17 @@
       <if test="apiDefinitionId != null">
         api_definition_id = #{apiDefinitionId,jdbcType=VARCHAR},
       </if>
+      <if test="apiTestplanId != null">
+        api_testplan_id = #{apiTestplanId,jdbcType=VARCHAR},
+      </if>
     </set>
     where id = #{id,jdbcType=VARCHAR}
   </update>
   <update id="updateByPrimaryKey" parameterType="com.citc.reporting.dao.entity.TestCaseAutomationRelevance">
     update test_case_automation_relevance
     set plan_automation_id = #{planAutomationId,jdbcType=VARCHAR},
-      api_definition_id = #{apiDefinitionId,jdbcType=VARCHAR}
+      api_definition_id = #{apiDefinitionId,jdbcType=VARCHAR},
+      api_testplan_id = #{apiTestplanId,jdbcType=VARCHAR}
     where id = #{id,jdbcType=VARCHAR}
   </update>
 </mapper>

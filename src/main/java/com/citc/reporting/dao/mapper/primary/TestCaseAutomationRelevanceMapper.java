@@ -3,8 +3,6 @@ package com.citc.reporting.dao.mapper.primary;
 import com.citc.reporting.dao.entity.TestCaseAutomationRelevance;
 import com.citc.reporting.dao.entity.TestCaseAutomationRelevanceExample;
 import java.util.List;
-
-import com.citc.reporting.dao.entity.TfsTestAssociated;
 import org.apache.ibatis.annotations.Param;
 
 public interface TestCaseAutomationRelevanceMapper {
@@ -30,4 +28,5 @@ public interface TestCaseAutomationRelevanceMapper {
 
     int updateByPrimaryKey(TestCaseAutomationRelevance record);
     void bathInsertStatisticsProjectInfo(@Param("statisticsProjectInfoList") List<TestCaseAutomationRelevance> statisticsProjectInfoList);
+
 }
