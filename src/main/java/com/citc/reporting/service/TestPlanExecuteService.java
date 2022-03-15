@@ -184,7 +184,9 @@ public class TestPlanExecuteService {
                     }
                 }
             }
-            testCaseAutomationRelevanceMapper.bathInsertStatisticsProjectInfo(TestCaseAutomationRelevancelist);
+            if (TestCaseAutomationRelevancelist!=null&&TestCaseAutomationRelevancelist.size()!=0){
+                testCaseAutomationRelevanceMapper.bathInsertStatisticsProjectInfo(TestCaseAutomationRelevancelist);
+            }
             apiDynamicAgileMapper.insert(apiDynamicAgile);
            segmentData.clear();
 //        }
