@@ -38,7 +38,7 @@ public class TestPlanExecuteService {
     private ApiDynamicAgileMapper apiDynamicAgileMapper;
 
     private static List<List<String>> segmentData = new ArrayList<List<String>>();
-
+    private  List<String> distinctList=null;
     @Resource
     private TestPlanApiCaseMapper testPlanApiCaseMapper;
 
@@ -153,8 +153,9 @@ public class TestPlanExecuteService {
         List<TestPlanApiCase> testPlanApiCases = testPlanApiCaseMapper.selectByExample(testPlanApiCaseExample);
         List<String> testPlanExecuteList;
         List<TestCaseAutomationRelevance> TestCaseAutomationRelevancelist=new ArrayList<>();
-
-
+        ApiDynamicAgileExample example=new ApiDynamicAgileExample();
+        example.createCriteria().andTestPlanIdEqualTo(testPlanId);
+        List<ApiDynamicAgile> apiDynamicAgileList= apiDynamicAgileMapper.selectByExample(example);
          String testpalnaopi= UUID.randomUUID().toString();
             ApiDynamicAgile apiDynamicAgile=new ApiDynamicAgile();
             apiDynamicAgile.setTestPlanId(testPlanId);
@@ -170,7 +171,7 @@ public class TestPlanExecuteService {
             if (segmentData.size()!=0){
                 testPlanExecuteList=segmentData.get(0);
                 apiDynamicAgile.setExecApiNum(testPlanExecuteList.size());
-                List<String> distinctList = testPlanExecuteList.stream().distinct().collect(Collectors.toList());
+                 distinctList = testPlanExecuteList.stream().distinct().collect(Collectors.toList());
                 apiDynamicAgile.setTestApiNum(distinctList.size());
                 apiDynamicAgile.setApiTestRate(distinctList.size()/(testPlanExecuteList.size()*1.0));
                 for (String apidefinid : distinctList ){
@@ -180,12 +181,21 @@ public class TestPlanExecuteService {
                         testCaseAutomationRelevance.setApiDefinitionId(apidefinid);
                         testCaseAutomationRelevance.setPlanAutomationId(testpalnaopi);
                         testCaseAutomationRelevance.setId(UUID.randomUUID().toString());
-                        TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
+                        TestCaseAutomationRelevanceExample testCaseAutomationRelevancelist=new TestCaseAutomationRelevanceExample();
+                        testCaseAutomationRelevancelist.createCriteria().andPlanAutomationIdEqualTo(testpalnaopi);
+                        List<TestCaseAutomationRelevance> listDefinitionall= testCaseAutomationRelevanceMapper.selectByExample(testCaseAutomationRelevancelist);
+                        List<String> apidefinlist=listDefinitionall.stream().map(TestCaseAutomationRelevance::getApiDefinitionId).collect(Collectors.toList());
+                             if (apidefinlist!=null&&apidefinlist.size()!=0){
+                                    if (!apidefinlist.contains(apidefinid)){
+                                        TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
+                                    }
+                        }
+
                     }
                 }
             }
             if (TestCaseAutomationRelevancelist!=null&&TestCaseAutomationRelevancelist.size()!=0){
-                testCaseAutomationRelevanceMapper.bathInsertStatisticsProjectInfo(TestCaseAutomationRelevancelist);
+                    testCaseAutomationRelevanceMapper.bathInsertStatisticsProjectInfo(TestCaseAutomationRelevancelist);
             }
             apiDynamicAgileMapper.insert(apiDynamicAgile);
            segmentData.clear();
