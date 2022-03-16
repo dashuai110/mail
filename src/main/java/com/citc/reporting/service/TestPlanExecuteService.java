@@ -177,7 +177,7 @@ public class TestPlanExecuteService {
                 apiDynamicAgile.setApiTestRate(distinctList.size()/(testPlanExecuteList.size()*1.0));
                 for (String apidefinid : distinctList ){
                     ApiDefinition apiDefinition= apiDefinitionMapper.selectByPrimaryKey(apidefinid);
-                    log.info(apiDefinition.getId()+"对应的是否存在接口id"+apidefinid);
+                    log.info("对应的是否存在接口id"+apidefinid);
                     if (apiDefinition!=null){
                         TestCaseAutomationRelevance testCaseAutomationRelevance=new TestCaseAutomationRelevance();
                         testCaseAutomationRelevance.setApiDefinitionId(apidefinid);
