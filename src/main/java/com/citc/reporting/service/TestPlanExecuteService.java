@@ -9,6 +9,7 @@ import com.citc.reporting.dao.example.TestPlanApiCaseExample;
 import com.citc.reporting.dao.example.TestPlanApiScenarioExample;
 import com.citc.reporting.dao.mapper.primary.*;
 import com.citc.reporting.dao.mapper.secondary.StatisticsTestPlanExecuteMapper;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
@@ -17,7 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.Resource;
 import java.util.*;
 import java.util.stream.Collectors;
-
+@Slf4j
 @Service
 @Transactional(rollbackFor = Exception.class)
 public class TestPlanExecuteService {
@@ -176,6 +177,7 @@ public class TestPlanExecuteService {
                 apiDynamicAgile.setApiTestRate(distinctList.size()/(testPlanExecuteList.size()*1.0));
                 for (String apidefinid : distinctList ){
                     ApiDefinition apiDefinition= apiDefinitionMapper.selectByPrimaryKey(apidefinid);
+                    log.info(apiDefinition.getId()+"对应的是否存在接口id"+apidefinid);
                     if (apiDefinition!=null){
                         TestCaseAutomationRelevance testCaseAutomationRelevance=new TestCaseAutomationRelevance();
                         testCaseAutomationRelevance.setApiDefinitionId(apidefinid);
@@ -188,12 +190,13 @@ public class TestPlanExecuteService {
                         List<String> apidefinlist=listDefinitionall.stream().map(TestCaseAutomationRelevance::getApiDefinitionId).collect(Collectors.toList());
                              if (apidefinlist!=null&&apidefinlist.size()!=0) {
                                  if (!apidefinlist.contains(apidefinid)) {
+                                     log.info("存在关联表当中inininin"+apidefinid);
                                      TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
                                  }
                              }else {
+                                 log.info("没有存在关联表当中"+apidefinid);
                                  TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
                              }
-                                    //                        }
 
                     }
                 }
