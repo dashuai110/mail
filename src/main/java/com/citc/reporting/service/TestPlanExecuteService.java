@@ -190,7 +190,6 @@ public class TestPlanExecuteService {
                         List<TestCaseAutomationRelevance> listDefinitionall= testCaseAutomationRelevanceMapper.selectByExample(testCaseAutomationRelevancelist);
                         List<String> apidefinlist=listDefinitionall.stream().map(TestCaseAutomationRelevance::getApiDefinitionId).collect(Collectors.toList());
                         log.info("进来了存在值测试计划id"+testPlanId);
-                        log.info("存在关联表当中的接口值"+apidefinlist.get(0)+""+apidefinlist.size());
                              if (apidefinlist!=null&&apidefinlist.size()!=0) {
                                  if (!apidefinlist.contains(apidefinid)) {
                                      log.info("存在关联表当中inininin"+apidefinid);
