@@ -179,6 +179,7 @@ public class TestPlanExecuteService {
                     ApiDefinition apiDefinition= apiDefinitionMapper.selectByPrimaryKey(apidefinid);
                     log.info("对应的是否存在接口id"+apidefinid);
                     if (apiDefinition!=null){
+                        log.info("进来了存在值"+apidefinid);
                         TestCaseAutomationRelevance testCaseAutomationRelevance=new TestCaseAutomationRelevance();
                         testCaseAutomationRelevance.setApiDefinitionId(apidefinid);
                         testCaseAutomationRelevance.setPlanAutomationId(testpalnaopi);
