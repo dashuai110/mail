@@ -136,20 +136,21 @@ public class TestPlanExecuteService {
 
     //测试计划动态查询入库
     public void saveDynamicAgile(String testPlanId ){
-        //生成执行时间
-        long execTime = System.currentTimeMillis();
-        //获取该测试计划对应的组织、工作空间、项目信息 从backend端发送来的id肯定是complete
-        TestPlan testPlan = testPlanMapper.selectByPrimaryKey(testPlanId);
-        TestPlanApiScenarioExample testPlanApiScenarioExample = new TestPlanApiScenarioExample();
-        testPlanApiScenarioExample.createCriteria().andTestPlanIdEqualTo(testPlanId);
-        List<TestPlanApiScenario> testPlanApiScenarios = testPlanApiScenarioMapper.selectByExample(testPlanApiScenarioExample);
-        //统计测试计划关联接口
-        List<String> testPlanExecuteList;
-        List<TestCaseAutomationRelevance> TestCaseAutomationRelevancelist=new ArrayList<>();
-        ApiDynamicAgileExample example=new ApiDynamicAgileExample();
-        example.createCriteria().andTestPlanIdEqualTo(testPlanId);
-        List<ApiDynamicAgile> apiDynamicAgileList= apiDynamicAgileMapper.selectByExample(example);
-         String testpalnaopi= UUID.randomUUID().toString();
+        try {
+            //生成执行时间
+            long execTime = System.currentTimeMillis();
+            //获取该测试计划对应的组织、工作空间、项目信息 从backend端发送来的id肯定是complete
+            TestPlan testPlan = testPlanMapper.selectByPrimaryKey(testPlanId);
+            TestPlanApiScenarioExample testPlanApiScenarioExample = new TestPlanApiScenarioExample();
+            testPlanApiScenarioExample.createCriteria().andTestPlanIdEqualTo(testPlanId);
+            List<TestPlanApiScenario> testPlanApiScenarios = testPlanApiScenarioMapper.selectByExample(testPlanApiScenarioExample);
+            //统计测试计划关联接口
+            List<String> testPlanExecuteList;
+            List<TestCaseAutomationRelevance> TestCaseAutomationRelevancelist=new ArrayList<>();
+            ApiDynamicAgileExample example=new ApiDynamicAgileExample();
+            example.createCriteria().andTestPlanIdEqualTo(testPlanId);
+            List<ApiDynamicAgile> apiDynamicAgileList= apiDynamicAgileMapper.selectByExample(example);
+            String testpalnaopi= UUID.randomUUID().toString();
             ApiDynamicAgile apiDynamicAgile=new ApiDynamicAgile();
             apiDynamicAgile.setTestPlanId(testPlanId);
             apiDynamicAgile.setCreateTime(execTime);
@@ -167,8 +168,10 @@ public class TestPlanExecuteService {
                 testPlanExecuteList=segmentData.get(0);
                 List<String> exit_list_apidefinition=new ArrayList<>();
                 for (String  test_palna_list : testPlanExecuteList ){
-                    ApiDefinition apiDefinition= apiDefinitionMapper.selectByPrimaryKey(test_palna_list);
-                    if(apiDefinition!=null){
+                    ApiDefinitionExample example_defintion_list =new ApiDefinitionExample();
+                    example_defintion_list.createCriteria().andIdEqualTo(test_palna_list).andProjectIdEqualTo(apiDynamicAgile.getProjectId());
+                    List<ApiDefinition> apiDefinition= apiDefinitionMapper.selectByExample(example_defintion_list);
+                    if(apiDefinition!=null&&apiDefinition.size()!=0){
                         log.info("进来了存在接口表中"+test_palna_list);
                         exit_list_apidefinition.add(test_palna_list);
                     }
@@ -178,9 +181,11 @@ public class TestPlanExecuteService {
                 apiDynamicAgile.setTestApiNum(distinctList.size());
                 apiDynamicAgile.setApiTestRate(distinctList.size()/(testPlanExecuteList.size()*1.0));
                 for (String apidefinid : distinctList ){
-                    ApiDefinition apiDefinition= apiDefinitionMapper.selectByPrimaryKey(apidefinid);
+                    ApiDefinitionExample example_defintion_list =new ApiDefinitionExample();
+                    example_defintion_list.createCriteria().andIdEqualTo(apidefinid).andProjectIdEqualTo(apiDynamicAgile.getProjectId());
+                    List<ApiDefinition> apiDefinition= apiDefinitionMapper.selectByExample(example_defintion_list);
                     log.info("对应的是否存在接口id"+apidefinid);
-                    if (apiDefinition!=null){
+                    if (apiDefinition!=null&&apiDefinition.size()!=0){
                         log.info("进来了存在值"+apidefinid);
                         TestCaseAutomationRelevance testCaseAutomationRelevance=new TestCaseAutomationRelevance();
                         testCaseAutomationRelevance.setApiDefinitionId(apidefinid);
@@ -192,26 +197,28 @@ public class TestPlanExecuteService {
                         List<TestCaseAutomationRelevance> listDefinitionall= testCaseAutomationRelevanceMapper.selectByExample(testCaseAutomationRelevancelist);
                         List<String> apidefinlist=listDefinitionall.stream().map(TestCaseAutomationRelevance::getApiDefinitionId).collect(Collectors.toList());
                         log.info("进来了存在值测试计划id"+testPlanId);
-                             if (apidefinlist!=null&&apidefinlist.size()!=0) {
-                                 if (!apidefinlist.contains(apidefinid)) {
-                                     log.info("存在关联表当中inininin"+apidefinid);
-                                     TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
-                                 }
-                             }else {
-                                 log.info("没有存在关联表当中"+apidefinid);
-                                 TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
-                             }
+                        if (apidefinlist!=null&&apidefinlist.size()!=0) {
+                            if (!apidefinlist.contains(apidefinid)) {
+                                log.info("存在关联表当中inininin"+apidefinid);
+                                TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
+                            }
+                        }else {
+                            log.info("没有存在关联表当中"+apidefinid);
+                            TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
+                        }
 
                     }
                 }
             }
             if (TestCaseAutomationRelevancelist!=null&&TestCaseAutomationRelevancelist.size()!=0){
-                    testCaseAutomationRelevanceMapper.bathInsertStatisticsProjectInfo(TestCaseAutomationRelevancelist);
+                testCaseAutomationRelevanceMapper.bathInsertStatisticsProjectInfo(TestCaseAutomationRelevancelist);
             }
             apiDynamicAgileMapper.insert(apiDynamicAgile);
-           segmentData.clear();
-//        }
-
+        }catch (Exception e){
+            log.info("没有存在关联表当中"+e);
+        }finally {
+            segmentData.clear();
+        }
     }
 
     private void getDefinitionApiInfo(JSONObject jsonObject, List<StatisticsTestPlanExecute> testPlanExecuteList,
