@@ -166,7 +166,10 @@ public class TestPlanExecuteService {
             apiDynamicAgile.setWorkSpaceId(testPlan.getWorkspaceId());
             apiDynamicAgile.setId(testpalnaopi);
             if (CollectionUtils.isNotEmpty(testPlanApiScenarios)){
-                apiDynamicAgile.setExecScenarioTestNum(1);
+                TestPlanApiScenarioExample testPlanApiScenarioExamplScenior = new TestPlanApiScenarioExample();
+                testPlanApiScenarioExamplScenior.createCriteria().andTestPlanIdEqualTo(testPlanId);
+                List<TestPlanApiScenario> testPlanApiScenariosList = testPlanApiScenarioMapper.selectByExample(testPlanApiScenarioExamplScenior);
+                apiDynamicAgile.setExecScenarioTestNum(testPlanApiScenariosList.size());
 //                apiDynamicAgile.setExecuPlanNum(1);
             }
             if (segmentData.size()!=0){
