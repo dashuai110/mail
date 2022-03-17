@@ -140,18 +140,10 @@ public class TestPlanExecuteService {
         long execTime = System.currentTimeMillis();
         //获取该测试计划对应的组织、工作空间、项目信息 从backend端发送来的id肯定是complete
         TestPlan testPlan = testPlanMapper.selectByPrimaryKey(testPlanId);
-
-        ApiDynamicAgileExample apiDynamicAgileExample = new ApiDynamicAgileExample();
-        apiDynamicAgileExample.createCriteria().andTestPlanIdEqualTo(testPlanId);
-        List<ApiDynamicAgile> apiDynamicAgiles= apiDynamicAgileMapper.selectByExample(apiDynamicAgileExample);
-
         TestPlanApiScenarioExample testPlanApiScenarioExample = new TestPlanApiScenarioExample();
         testPlanApiScenarioExample.createCriteria().andTestPlanIdEqualTo(testPlanId);
         List<TestPlanApiScenario> testPlanApiScenarios = testPlanApiScenarioMapper.selectByExample(testPlanApiScenarioExample);
         //统计测试计划关联接口
-        TestPlanApiCaseExample testPlanApiCaseExample = new TestPlanApiCaseExample();
-        testPlanApiCaseExample.createCriteria().andTestPlanIdEqualTo(testPlanId);
-        List<TestPlanApiCase> testPlanApiCases = testPlanApiCaseMapper.selectByExample(testPlanApiCaseExample);
         List<String> testPlanExecuteList;
         List<TestCaseAutomationRelevance> TestCaseAutomationRelevancelist=new ArrayList<>();
         ApiDynamicAgileExample example=new ApiDynamicAgileExample();
@@ -170,11 +162,18 @@ public class TestPlanExecuteService {
                 testPlanApiScenarioExamplScenior.createCriteria().andTestPlanIdEqualTo(testPlanId);
                 List<TestPlanApiScenario> testPlanApiScenariosList = testPlanApiScenarioMapper.selectByExample(testPlanApiScenarioExamplScenior);
                 apiDynamicAgile.setExecScenarioTestNum(testPlanApiScenariosList.size());
-//                apiDynamicAgile.setExecuPlanNum(1);
             }
             if (segmentData.size()!=0){
                 testPlanExecuteList=segmentData.get(0);
-                apiDynamicAgile.setExecApiNum(testPlanExecuteList.size());
+                List<String> exit_list_apidefinition=new ArrayList<>();
+                for (String  test_palna_list : testPlanExecuteList ){
+                    ApiDefinition apiDefinition= apiDefinitionMapper.selectByPrimaryKey(test_palna_list);
+                    if(apiDefinition!=null){
+                        log.info("进来了存在接口表中"+test_palna_list);
+                        exit_list_apidefinition.add(test_palna_list);
+                    }
+                }
+                apiDynamicAgile.setExecApiNum(exit_list_apidefinition.size());
                 List<String>    distinctList = testPlanExecuteList.stream().distinct().collect(Collectors.toList());
                 apiDynamicAgile.setTestApiNum(distinctList.size());
                 apiDynamicAgile.setApiTestRate(distinctList.size()/(testPlanExecuteList.size()*1.0));
@@ -221,7 +220,7 @@ public class TestPlanExecuteService {
         if (StringUtils.isNotEmpty(jsonObject.getString("type"))
                 && StringUtils.isNotEmpty(jsonObject.getString("id"))
                 && "HTTPSamplerProxy".equals(jsonObject.getString("type"))
-                && "API".equals(jsonObject.getString("refType"))){
+                && "API".equals(jsonObject.getString("refType"))&&true==jsonObject.getBoolean("enable")){
             //添加到统计结果集 如果场景里面把这个接口删除了还是在统计里面
             apidefinitionsize.add(jsonObject.getString("id"));
             addTestPlanExecute(jsonObject.getString("id"),testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
