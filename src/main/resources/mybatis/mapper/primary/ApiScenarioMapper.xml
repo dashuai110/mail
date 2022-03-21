@@ -131,6 +131,13 @@
     from api_scenario
     where id = #{id,jdbcType=VARCHAR}
   </select>
+
+  <select id="apiTestScenarioCount" resultType="java.lang.Integer">
+    select count(api_scenario.id) from api_scenario
+    left join project on api_scenario.project_id = project.id
+    where project_id = #{projectId} and api_scenario.test_case_step_relate_automation is not true
+  </select>
+
   <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
     delete from api_scenario
     where id = #{id,jdbcType=VARCHAR}

@@ -98,7 +98,9 @@ public class StatisticsApiInfoService {
             }
 
             // 批量删除
-            statisticsTestPlanExecuteMapper.batchDeleteStatistics(delStatisticsTestPlanExecuteList);
+            if (CollectionUtils.isNotEmpty(delStatisticsTestPlanExecuteList)){
+                statisticsTestPlanExecuteMapper.batchDeleteStatistics(delStatisticsTestPlanExecuteList);
+            }
         }
     }
 }

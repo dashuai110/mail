@@ -207,11 +207,11 @@ public class StatisticsProjectInfoService {
             int apiTestCaseNum = apiTestCaseMapper.apiTestcaseCount(projectDTO.getId());
             statisticsProjectInfo.setApiCaseNum(apiTestCaseNum);
             //存场景数量
-            ApiScenarioExample apiScenarioExample = new ApiScenarioExample();
-            apiScenarioExample.createCriteria().andProjectIdEqualTo(projectDTO.getId()).andTestCaseStepRelateAutomationNotEqualTo(true);
-            //.andStatusNotEqualTo("Trash")
-            long apiScenarioNum = apiScenarioMapper.countByExample(apiScenarioExample);
-            statisticsProjectInfo.setScenarioNum((int) apiScenarioNum);
+//            ApiScenarioExample apiScenarioExample = new ApiScenarioExample();
+//            apiScenarioExample.createCriteria().andProjectIdEqualTo(projectDTO.getId()).andStatusNotEqualTo("Trash");
+//            long apiScenarioNum = apiScenarioMapper.countByExample(apiScenarioExample);
+            int apiScenarioNum = apiScenarioMapper.apiTestScenarioCount(projectDTO.getId());
+            statisticsProjectInfo.setScenarioNum(apiScenarioNum);
             //存接口数量
             ApiDefinitionExample apiDefinitionExample = new ApiDefinitionExample();
             apiDefinitionExample.createCriteria().andProjectIdEqualTo(projectDTO.getId());

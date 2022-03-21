@@ -33,4 +33,6 @@ public interface ApiScenarioMapper {
     int updateByPrimaryKeyWithBLOBs(ApiScenario record);
 
     int updateByPrimaryKey(ApiScenario record);
+
+    Integer apiTestScenarioCount(@Param("projectId")String  projectId);
 }
