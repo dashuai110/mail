@@ -1393,6 +1393,66 @@ public class ApiScenarioExample {
             addCriterion("num not between", value1, value2, "num");
             return (Criteria) this;
         }
+
+        public Criteria andTestCaseStepRelateAutomationIsNull() {
+            addCriterion("test_case_step_relate_automation is null");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestCaseStepRelateAutomationIsNotNull() {
+            addCriterion("test_case_step_relate_automation is not null");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestCaseStepRelateAutomationEqualTo(Boolean value) {
+            addCriterion("test_case_step_relate_automation =", value, "testCaseStepRelateAutomation");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestCaseStepRelateAutomationNotEqualTo(Boolean value) {
+            addCriterion("test_case_step_relate_automation <>", value, "testCaseStepRelateAutomation");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestCaseStepRelateAutomationGreaterThan(Boolean value) {
+            addCriterion("test_case_step_relate_automation >", value, "testCaseStepRelateAutomation");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestCaseStepRelateAutomationGreaterThanOrEqualTo(Boolean value) {
+            addCriterion("test_case_step_relate_automation >=", value, "testCaseStepRelateAutomation");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestCaseStepRelateAutomationLessThan(Boolean value) {
+            addCriterion("test_case_step_relate_automation <", value, "testCaseStepRelateAutomation");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestCaseStepRelateAutomationLessThanOrEqualTo(Boolean value) {
+            addCriterion("test_case_step_relate_automation <=", value, "testCaseStepRelateAutomation");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestCaseStepRelateAutomationIn(List<Boolean> values) {
+            addCriterion("test_case_step_relate_automation in", values, "testCaseStepRelateAutomation");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestCaseStepRelateAutomationNotIn(List<Boolean> values) {
+            addCriterion("test_case_step_relate_automation not in", values, "testCaseStepRelateAutomation");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestCaseStepRelateAutomationBetween(Boolean value1, Boolean value2) {
+            addCriterion("test_case_step_relate_automation between", value1, value2, "testCaseStepRelateAutomation");
+            return (Criteria) this;
+        }
+
+        public Criteria andTestCaseStepRelateAutomationNotBetween(Boolean value1, Boolean value2) {
+            addCriterion("test_case_step_relate_automation not between", value1, value2, "testCaseStepRelateAutomation");
+            return (Criteria) this;
+        }
     }
 
     public static class Criteria extends GeneratedCriteria {

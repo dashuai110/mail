@@ -33,4 +33,6 @@ public interface ApiTestCaseMapper {
     int updateByPrimaryKeyWithBLOBs(ApiTestCase record);
 
     int updateByPrimaryKey(ApiTestCase record);
+
+    Integer apiTestcaseCount(@Param("projectId")String projectId);
 }

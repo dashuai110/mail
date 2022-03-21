@@ -241,6 +241,13 @@
       <include refid="Example_Where_Clause" />
     </if>
   </select>
+
+  <select id="apiTestcaseCount" resultType="java.lang.Integer">
+    select count(t1.id) from api_test_case t1
+    inner join api_definition a on t1.api_definition_id = a.id
+    where t1.project_id = #{projectId}
+  </select>
+
   <update id="updateByExampleSelective" parameterType="map">
     update api_test_case
     <set>

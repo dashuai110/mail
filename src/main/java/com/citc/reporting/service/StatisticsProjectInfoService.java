@@ -204,18 +204,18 @@ public class StatisticsProjectInfoService {
             long testCaseNum = testCaseMapper.countByExample(testCaseExample);
             statisticsProjectInfo.setTestCaseNum((int) testCaseNum);
             //存接口用例数量
-            ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
-            apiTestCaseExample.createCriteria().andProjectIdEqualTo(projectDTO.getId());
-            long apiTestCaseNum = apiTestCaseMapper.countByExample(apiTestCaseExample);
-            statisticsProjectInfo.setApiCaseNum((int) apiTestCaseNum);
+            int apiTestCaseNum = apiTestCaseMapper.apiTestcaseCount(projectDTO.getId());
+            statisticsProjectInfo.setApiCaseNum(apiTestCaseNum);
             //存场景数量
             ApiScenarioExample apiScenarioExample = new ApiScenarioExample();
-            apiScenarioExample.createCriteria().andProjectIdEqualTo(projectDTO.getId()).andStatusNotEqualTo("Trash");
+            apiScenarioExample.createCriteria().andProjectIdEqualTo(projectDTO.getId()).andTestCaseStepRelateAutomationNotEqualTo(true);
+            //.andStatusNotEqualTo("Trash")
             long apiScenarioNum = apiScenarioMapper.countByExample(apiScenarioExample);
             statisticsProjectInfo.setScenarioNum((int) apiScenarioNum);
             //存接口数量
             ApiDefinitionExample apiDefinitionExample = new ApiDefinitionExample();
-            apiDefinitionExample.createCriteria().andProjectIdEqualTo(projectDTO.getId()).andStatusNotEqualTo("Trash");
+            apiDefinitionExample.createCriteria().andProjectIdEqualTo(projectDTO.getId());
+            //.andStatusNotEqualTo("Trash")
             long apiDefinitionNum = apiDefinitionMapper.countByExample(apiDefinitionExample);
             statisticsProjectInfo.setApiDefinitionNum((int) apiDefinitionNum);
             //添加这条数据到集合中
