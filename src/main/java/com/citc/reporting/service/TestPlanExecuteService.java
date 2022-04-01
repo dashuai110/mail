@@ -138,6 +138,7 @@ public class TestPlanExecuteService {
     public void saveDynamicAgile(String testPlanId ){
         try {
             //生成执行时间
+            log.info("对应的是否存在接口id"+testPlanId+"执行的时间戳"+System.currentTimeMillis());
             long execTime = System.currentTimeMillis();
             //获取该测试计划对应的组织、工作空间、项目信息 从backend端发送来的id肯定是complete
             TestPlan testPlan = testPlanMapper.selectByPrimaryKey(testPlanId);
@@ -200,6 +201,8 @@ public class TestPlanExecuteService {
                         if (apidefinlist!=null&&apidefinlist.size()!=0) {
                             if (!apidefinlist.contains(apidefinid)) {
                                 log.info("存在关联表当中inininin"+apidefinid);
+                                TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
+                            }else {
                                 TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
                             }
                         }else {
