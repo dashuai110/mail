@@ -40,6 +40,9 @@ public class TestPlanExecuteService {
 
     private static List<List<String>> segmentData = new ArrayList<List<String>>();
 
+    private static List<List<String>> apiCaseData = new ArrayList<List<String>>();
+
+
     @Resource
     private TestPlanApiCaseMapper testPlanApiCaseMapper;
 
@@ -81,6 +84,7 @@ public class TestPlanExecuteService {
 
         List<StatisticsTestPlanExecute> testPlanExecuteList = new ArrayList<>();
         List<String> apidefinitionsize = new ArrayList<>();
+        List<String> apiCaseDataList = new ArrayList<>();
         //统计测试计划关联接口
         TestPlanApiCaseExample testPlanApiCaseExample = new TestPlanApiCaseExample();
         testPlanApiCaseExample.createCriteria().andTestPlanIdEqualTo(testPlanId);
@@ -91,6 +95,9 @@ public class TestPlanExecuteService {
                 apiTestCaseExample.createCriteria().andIdEqualTo(testPlanApiCase.getApiCaseId());
                 List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(apiTestCaseExample);
                 if (CollectionUtils.isNotEmpty(apiTestCases)){
+                    for (ApiTestCase apiTestCase : apiTestCases) {
+                        apiCaseDataList.add(apiTestCase.getId());
+                    }
                     ApiDefinition apiDefinition= apiDefinitionMapper.selectByPrimaryKey(apiTestCases.get(0).getApiDefinitionId());
                     if (apiDefinition!=null){
                         apidefinitionsize.add(apiDefinition.getId());
@@ -120,7 +127,7 @@ public class TestPlanExecuteService {
                     }
                     //获取到场景关联的每个步骤
                     for (Object jsonObject : elements) {
-                        getDefinitionApiInfo((JSONObject) jsonObject,testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime,apidefinitionsize);
+                        getDefinitionApiInfo((JSONObject) jsonObject,testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime,apidefinitionsize,apiCaseDataList);
                     }
 
                 }
@@ -129,6 +136,7 @@ public class TestPlanExecuteService {
 
         if (CollectionUtils.isNotEmpty(testPlanExecuteList)){
             segmentData.add(apidefinitionsize);
+            apiCaseData.add(apiCaseDataList);
             statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
         }
 
@@ -213,6 +221,21 @@ public class TestPlanExecuteService {
                     }
                 }
             }
+            if (CollectionUtils.isNotEmpty(apiCaseData)){
+                List<String> testCaseList = apiCaseData.get(0);
+                Set<String> testCaseExecList = new HashSet<>();
+                //去除掉已经删除的且去重
+                for (String testCaseId : testCaseList) {
+                    ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
+                    apiTestCaseExample.createCriteria().andIdEqualTo(testCaseId).andProjectIdEqualTo(apiDynamicAgile.getProjectId());
+                    List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(apiTestCaseExample);
+                    if(CollectionUtils.isNotEmpty(apiTestCases)){
+                        log.info("------------存在testCaseId为--------" + testCaseId);
+                        testCaseExecList.add(testCaseId);
+                    }
+                }
+                apiDynamicAgile.setExecCaseNum(testCaseExecList.size());
+            }
             if (TestCaseAutomationRelevancelist!=null&&TestCaseAutomationRelevancelist.size()!=0){
                 testCaseAutomationRelevanceMapper.bathInsertStatisticsProjectInfo(TestCaseAutomationRelevancelist);
             }
@@ -221,12 +244,13 @@ public class TestPlanExecuteService {
             log.info("没有存在关联表当中"+e);
         }finally {
             segmentData.clear();
+            apiCaseData.clear();
         }
     }
 
     private void getDefinitionApiInfo(JSONObject jsonObject, List<StatisticsTestPlanExecute> testPlanExecuteList,
                                       Organization organization, Workspace workspace, Project project,
-                                      TestPlan testPlan, String testPlanId, long execTime, List<String> apidefinitionsize) {
+                                      TestPlan testPlan, String testPlanId, long execTime, List<String> apidefinitionsize, List<String> apiCaseDataList) {
         if (StringUtils.isNotEmpty(jsonObject.getString("type"))
                 && StringUtils.isNotEmpty(jsonObject.getString("id"))
                 && "HTTPSamplerProxy".equals(jsonObject.getString("type"))
@@ -242,6 +266,9 @@ public class TestPlanExecuteService {
             apiTestCaseExample.createCriteria().andIdEqualTo(jsonObject.getString("id"));
             List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(apiTestCaseExample);
             if (CollectionUtils.isNotEmpty(apiTestCases)){
+                for (ApiTestCase apiTestCase : apiTestCases) {
+                    apiCaseDataList.add(apiTestCase.getId());
+                }
                 ApiDefinition apiDefinition= apiDefinitionMapper.selectByPrimaryKey(apiTestCases.get(0).getApiDefinitionId());
                 if (apiDefinition!=null){
                     apidefinitionsize.add(apiDefinition.getId());
@@ -255,7 +282,7 @@ public class TestPlanExecuteService {
             JSONArray scenarioArray = jsonObject.getJSONArray("hashTree");
             if (CollectionUtils.isNotEmpty(scenarioArray)){
                 for (Object step : scenarioArray) {
-                    getDefinitionApiInfo((JSONObject) step,testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime,apidefinitionsize);
+                    getDefinitionApiInfo((JSONObject) step,testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime,apidefinitionsize,apiCaseDataList);
                 }
             }
         }

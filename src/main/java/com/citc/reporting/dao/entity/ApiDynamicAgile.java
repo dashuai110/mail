@@ -23,6 +23,8 @@ public class ApiDynamicAgile implements Serializable {
 
     private Long updateTime;
 
+    private Integer execCaseNum;
+
     private static final long serialVersionUID = 1L;
 
     public String getId() {
@@ -105,6 +107,14 @@ public class ApiDynamicAgile implements Serializable {
         this.updateTime = updateTime;
     }
 
+    public Integer getExecCaseNum() {
+        return execCaseNum;
+    }
+
+    public void setExecCaseNum(Integer execCaseNum) {
+        this.execCaseNum = execCaseNum;
+    }
+
     @Override
     public boolean equals(Object that) {
         if (this == that) {
@@ -126,7 +136,8 @@ public class ApiDynamicAgile implements Serializable {
             && (this.getWorkSpaceId() == null ? other.getWorkSpaceId() == null : this.getWorkSpaceId().equals(other.getWorkSpaceId()))
             && (this.getProjectId() == null ? other.getProjectId() == null : this.getProjectId().equals(other.getProjectId()))
             && (this.getCreateTime() == null ? other.getCreateTime() == null : this.getCreateTime().equals(other.getCreateTime()))
-            && (this.getUpdateTime() == null ? other.getUpdateTime() == null : this.getUpdateTime().equals(other.getUpdateTime()));
+            && (this.getUpdateTime() == null ? other.getUpdateTime() == null : this.getUpdateTime().equals(other.getUpdateTime()))
+            && (this.getExecCaseNum() == null ? other.getExecCaseNum() == null : this.getExecCaseNum().equals(other.getExecCaseNum()));
     }
 
     @Override
@@ -143,6 +154,7 @@ public class ApiDynamicAgile implements Serializable {
         result = prime * result + ((getProjectId() == null) ? 0 : getProjectId().hashCode());
         result = prime * result + ((getCreateTime() == null) ? 0 : getCreateTime().hashCode());
         result = prime * result + ((getUpdateTime() == null) ? 0 : getUpdateTime().hashCode());
+        result = prime * result + ((getExecCaseNum() == null) ? 0 : getExecCaseNum().hashCode());
         return result;
     }
 }

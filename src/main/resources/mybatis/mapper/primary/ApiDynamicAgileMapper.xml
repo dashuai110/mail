@@ -12,6 +12,7 @@
     <result column="project_id" jdbcType="VARCHAR" property="projectId" />
     <result column="create_time" jdbcType="BIGINT" property="createTime" />
     <result column="update_time" jdbcType="BIGINT" property="updateTime" />
+    <result column="exec_case_num" jdbcType="INTEGER" property="execCaseNum" />
   </resultMap>
   <sql id="Example_Where_Clause">
     <where>
@@ -73,7 +74,7 @@
   </sql>
   <sql id="Base_Column_List">
     id, test_plan_id, exec_scenario_test_num, exec_api_num, test_api_num, api_test_rate, 
-    work_space_id, project_id, create_time, update_time
+    work_space_id, project_id, create_time, update_time, exec_case_num
   </sql>
   <select id="selectByExample" parameterType="com.citc.reporting.dao.entity.ApiDynamicAgileExample" resultMap="BaseResultMap">
     select
@@ -109,11 +110,11 @@
     insert into api_dynamic_agile (id, test_plan_id, exec_scenario_test_num, 
       exec_api_num, test_api_num, api_test_rate, 
       work_space_id, project_id, create_time, 
-      update_time)
+      update_time, exec_case_num)
     values (#{id,jdbcType=VARCHAR}, #{testPlanId,jdbcType=VARCHAR}, #{execScenarioTestNum,jdbcType=INTEGER}, 
       #{execApiNum,jdbcType=INTEGER}, #{testApiNum,jdbcType=INTEGER}, #{apiTestRate,jdbcType=DOUBLE}, 
       #{workSpaceId,jdbcType=VARCHAR}, #{projectId,jdbcType=VARCHAR}, #{createTime,jdbcType=BIGINT}, 
-      #{updateTime,jdbcType=BIGINT})
+      #{updateTime,jdbcType=BIGINT}, #{execCaseNum,jdbcType=INTEGER})
   </insert>
   <insert id="insertSelective" parameterType="com.citc.reporting.dao.entity.ApiDynamicAgile">
     insert into api_dynamic_agile
