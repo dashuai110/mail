@@ -5,6 +5,7 @@ import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.citc.reporting.dao.entity.*;
 import com.citc.reporting.dao.example.ApiTestCaseExample;
+import com.citc.reporting.dao.example.TestCaseExample;
 import com.citc.reporting.dao.example.TestPlanApiCaseExample;
 import com.citc.reporting.dao.example.TestPlanApiScenarioExample;
 import com.citc.reporting.dao.mapper.primary.*;
@@ -56,6 +57,10 @@ public class TestPlanExecuteService {
     private ApiScenarioMapper apiScenarioMapper;
     @Resource
     private ApiDefinitionMapper apiDefinitionMapper;
+
+    @Resource
+    private TestCaseRelevanceMapper testCaseRelevanceMapper;
+
     @Resource
     private StatisticsTestPlanExecuteMapper statisticsTestPlanExecuteMapper;
 
@@ -156,6 +161,7 @@ public class TestPlanExecuteService {
             //统计测试计划关联接口
             List<String> testPlanExecuteList;
             List<TestCaseAutomationRelevance> TestCaseAutomationRelevancelist=new ArrayList<>();
+            List<TestCaseRelevance> testCaseRelevanceList = new ArrayList<>();
             ApiDynamicAgileExample example=new ApiDynamicAgileExample();
             example.createCriteria().andTestPlanIdEqualTo(testPlanId);
             List<ApiDynamicAgile> apiDynamicAgileList= apiDynamicAgileMapper.selectByExample(example);
@@ -222,22 +228,40 @@ public class TestPlanExecuteService {
                 }
             }
             if (CollectionUtils.isNotEmpty(apiCaseData)){
-                List<String> testCaseList = apiCaseData.get(0);
+                List<String> apiTestCaseList = apiCaseData.get(0);
                 Set<String> testCaseExecList = new HashSet<>();
                 //去除掉已经删除的且去重
-                for (String testCaseId : testCaseList) {
+                for (String apiTestCaseId : apiTestCaseList) {
                     ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
-                    apiTestCaseExample.createCriteria().andIdEqualTo(testCaseId).andProjectIdEqualTo(apiDynamicAgile.getProjectId());
+                    apiTestCaseExample.createCriteria().andIdEqualTo(apiTestCaseId).andProjectIdEqualTo(apiDynamicAgile.getProjectId());
                     List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(apiTestCaseExample);
                     if(CollectionUtils.isNotEmpty(apiTestCases)){
-                        log.info("------------存在testCaseId为--------" + testCaseId);
-                        testCaseExecList.add(testCaseId);
+                        log.info("------------存在apiTestCaseId为--------" + apiTestCaseId);
+                        testCaseExecList.add(apiTestCaseId);
                     }
                 }
                 apiDynamicAgile.setExecCaseNum(testCaseExecList.size());
+                List<String> apiTestCaseIds = apiTestCaseList.stream().distinct().collect(Collectors.toList());
+                for (String apiTestCaseId : apiTestCaseIds) {
+                    ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
+                    apiTestCaseExample.createCriteria().andIdEqualTo(apiTestCaseId).andProjectIdEqualTo(apiDynamicAgile.getProjectId());
+                    List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(apiTestCaseExample);
+                    if (CollectionUtils.isNotEmpty(apiTestCases)){
+                        TestCaseRelevance testCaseRelevance = new TestCaseRelevance();
+                        testCaseRelevance.setId(UUID.randomUUID().toString());
+                        testCaseRelevance.setApiDynamicAgileId(testpalnaopi);
+                        testCaseRelevance.setExecCaseId(apiTestCaseId);
+                        testCaseRelevance.setApiTestplanId(testPlanId);
+
+                        testCaseRelevanceList.add(testCaseRelevance);
+                    }
+                }
             }
             if (TestCaseAutomationRelevancelist!=null&&TestCaseAutomationRelevancelist.size()!=0){
                 testCaseAutomationRelevanceMapper.bathInsertStatisticsProjectInfo(TestCaseAutomationRelevancelist);
+            }
+            if (CollectionUtils.isNotEmpty(testCaseRelevanceList)){
+                testCaseRelevanceMapper.bathInsertStatisticsProjectInfo(testCaseRelevanceList);
             }
             apiDynamicAgileMapper.insert(apiDynamicAgile);
         }catch (Exception e){
