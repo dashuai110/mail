@@ -16,14 +16,14 @@ public class KafkaConsumeTestPlan {
     @Resource
     TestPlanExecuteService testPlanExecuteService;
 
-    @KafkaListener(topics = "ms-backend-testPlan")
-    public void listen(ConsumerRecord<?, String> record ) {
-        Optional<?> kafkaMessage = Optional.ofNullable(record.value());
-        if (kafkaMessage.isPresent()) {
-            String value = record.value();
-            testPlanExecuteService.saveResult(value);
-            testPlanExecuteService.saveDynamicAgile(value);
-        }
-    }
+//    @KafkaListener(topics = "ms-backend-testPlan")
+//    public void listen(ConsumerRecord<?, String> record ) {
+//        Optional<?> kafkaMessage = Optional.ofNullable(record.value());
+//        if (kafkaMessage.isPresent()) {
+//            String value = record.value();
+//            testPlanExecuteService.saveResult(value);
+//            testPlanExecuteService.saveDynamicAgile(value);
+//        }
+//    }
 
 }
