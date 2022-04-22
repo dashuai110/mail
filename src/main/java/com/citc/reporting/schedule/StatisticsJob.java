@@ -86,15 +86,15 @@ public class StatisticsJob {
      * 每10分钟一次运行
      */
 
-    @Scheduled(cron = "20 0/10 * * * ?")
+//    @Scheduled(cron = "30 0/30 * * * ?")
     public void statisticsApidefinitionInfo() {
-        log.info("-----------每日统计-接口信息开始--------------");
+        log.info("-----------每日统计-接口swagger导入信息开始--------------");
         try {
             swaggerimportinfoService.execute();
         } catch (Exception e) {
             log.error("Exception: StatisticsJob.statisticsProjectInfo()", e);
         }
-        log.info("-----------每日统计-接口信息结束--------------");
+        log.info("-----------每日统计-接口swagger导入信息结束--------------");
     }
 
 
