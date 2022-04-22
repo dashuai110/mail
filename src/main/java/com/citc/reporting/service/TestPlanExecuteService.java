@@ -9,6 +9,7 @@ import com.citc.reporting.dao.example.TestCaseExample;
 import com.citc.reporting.dao.example.TestPlanApiCaseExample;
 import com.citc.reporting.dao.example.TestPlanApiScenarioExample;
 import com.citc.reporting.dao.mapper.primary.*;
+import com.citc.reporting.dao.mapper.secondary.StatisticsTestPlanApiCaseExecuteMapper;
 import com.citc.reporting.dao.mapper.secondary.StatisticsTestPlanExecuteMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
@@ -64,12 +65,15 @@ public class TestPlanExecuteService {
     @Resource
     private StatisticsTestPlanExecuteMapper statisticsTestPlanExecuteMapper;
 
+    @Resource
+    private StatisticsTestPlanApiCaseExecuteMapper statisticsTestPlanApiCaseExecuteMapper;
+
     /**
      * 记录测试计划关联接口执行信息(包含关联场景中的接口)
      * @param testPlanId
      */
 
-    public void   saveResult(String testPlanId) {
+    public void saveResult(String testPlanId) {
         //生成执行时间
         long execTime = System.currentTimeMillis();
         //获取该测试计划对应的组织、工作空间、项目信息
@@ -88,6 +92,7 @@ public class TestPlanExecuteService {
         }
 
         List<StatisticsTestPlanExecute> testPlanExecuteList = new ArrayList<>();
+        List<StatisticsTestPlanApiCaseExecute> testPlanApiCaseExecuteList = new ArrayList<>();
         List<String> apidefinitionsize = new ArrayList<>();
         List<String> apiCaseDataList = new ArrayList<>();
         //统计测试计划关联接口
@@ -108,6 +113,7 @@ public class TestPlanExecuteService {
                         apidefinitionsize.add(apiDefinition.getId());
                     }
                     addTestPlanExecute(apiTestCases.get(0).getApiDefinitionId(),testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
+                    addTestPlanApiCaseExecute(apiTestCases.get(0).getId(),testPlanApiCaseExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
                 }
             }
         }
@@ -132,17 +138,18 @@ public class TestPlanExecuteService {
                     }
                     //获取到场景关联的每个步骤
                     for (Object jsonObject : elements) {
-                        getDefinitionApiInfo((JSONObject) jsonObject,testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime,apidefinitionsize,apiCaseDataList);
+                        getDefinitionApiInfo((JSONObject) jsonObject,testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime,apidefinitionsize,apiCaseDataList,testPlanApiCaseExecuteList);
                     }
 
                 }
             }
         }
 
-        if (CollectionUtils.isNotEmpty(testPlanExecuteList)){
+        if (CollectionUtils.isNotEmpty(testPlanExecuteList) && CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)){
             segmentData.add(apidefinitionsize);
             apiCaseData.add(apiCaseDataList);
             statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+            statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
         }
 
     }
@@ -274,7 +281,9 @@ public class TestPlanExecuteService {
 
     private void getDefinitionApiInfo(JSONObject jsonObject, List<StatisticsTestPlanExecute> testPlanExecuteList,
                                       Organization organization, Workspace workspace, Project project,
-                                      TestPlan testPlan, String testPlanId, long execTime, List<String> apidefinitionsize, List<String> apiCaseDataList) {
+                                      TestPlan testPlan, String testPlanId, long execTime,
+                                      List<String> apidefinitionsize, List<String> apiCaseDataList,
+                                      List<StatisticsTestPlanApiCaseExecute> testPlanApiCaseExecuteList) {
         if (StringUtils.isNotEmpty(jsonObject.getString("type"))
                 && StringUtils.isNotEmpty(jsonObject.getString("id"))
                 && "HTTPSamplerProxy".equals(jsonObject.getString("type"))
@@ -297,6 +306,7 @@ public class TestPlanExecuteService {
                 if (apiDefinition!=null){
                     apidefinitionsize.add(apiDefinition.getId());
                 }
+                addTestPlanApiCaseExecute(apiTestCases.get(0).getId(),testPlanApiCaseExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
                 addTestPlanExecute(apiTestCases.get(0).getApiDefinitionId(),testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
             }
         } else if (StringUtils.isNotEmpty(jsonObject.getString("type"))
@@ -306,7 +316,7 @@ public class TestPlanExecuteService {
             JSONArray scenarioArray = jsonObject.getJSONArray("hashTree");
             if (CollectionUtils.isNotEmpty(scenarioArray)){
                 for (Object step : scenarioArray) {
-                    getDefinitionApiInfo((JSONObject) step,testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime,apidefinitionsize,apiCaseDataList);
+                    getDefinitionApiInfo((JSONObject) step,testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime,apidefinitionsize,apiCaseDataList,testPlanApiCaseExecuteList);
                 }
             }
         }
@@ -336,4 +346,28 @@ public class TestPlanExecuteService {
         testPlanExecuteList.add(testPlanExecute);
     }
 
+
+    private void addTestPlanApiCaseExecute(String apiCaseId, List<StatisticsTestPlanApiCaseExecute> testPlanApiCaseExecutes,
+                                           Organization organization, Workspace workspace, Project project,
+                                           TestPlan testPlan, String testPlanId, long execTime) {
+        StatisticsTestPlanApiCaseExecute testPlanApiCaseExecute = new StatisticsTestPlanApiCaseExecute();
+        if (organization!=null){
+            testPlanApiCaseExecute.setOrganizationId(organization.getId());
+            testPlanApiCaseExecute.setOrganizationName(organization.getName());
+        }
+        if (workspace!=null){
+            testPlanApiCaseExecute.setWorkspaceId(workspace.getId());
+            testPlanApiCaseExecute.setWorkspaceName(workspace.getName());
+        }
+        if (project!=null){
+            testPlanApiCaseExecute.setProjectName(project.getName());
+        }
+
+        testPlanApiCaseExecute.setProjectId(testPlan.getProjectId());
+        testPlanApiCaseExecute.setTestPlanId(testPlanId);
+        testPlanApiCaseExecute.setApiCaseId(apiCaseId);
+        testPlanApiCaseExecute.setId(UUID.randomUUID().toString());
+        testPlanApiCaseExecute.setExecTime(execTime);
+        testPlanApiCaseExecutes.add(testPlanApiCaseExecute);
+    }
 }

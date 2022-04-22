@@ -182,7 +182,28 @@
       </if>
     </trim>
   </insert>
-  <select id="countByExample" parameterType="com.citc.reporting.dao.entity.ApiCaseCountIdExample" resultType="java.lang.Long">
+    <insert id="bathInsertStatisticsProjectInfo" parameterType="com.citc.reporting.dto.ApiCaseDto">
+      insert into api_case_count_id
+      (id, organization_id, organization_name,
+      workspace_id, workspace_name, project_id,
+      project_name, api_case_id, create_time,
+      update_time) values
+      <foreach collection="dtoList" item="dto" separator=",">
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+          #{dto.id,jdbcType=VARCHAR},
+          #{dto.organizationId,jdbcType=VARCHAR},
+          #{dto.organizationName,jdbcType=VARCHAR},
+          #{dto.workspaceId,jdbcType=VARCHAR},
+          #{dto.workspaceName,jdbcType=VARCHAR},
+          #{dto.projectId,jdbcType=VARCHAR},
+          #{dto.projectName,jdbcType=VARCHAR},
+          #{dto.apiCaseId,jdbcType=VARCHAR},
+          #{dto.createTime,jdbcType=BIGINT},
+          #{dto.updateTime,jdbcType=BIGINT}
+        </trim>
+      </foreach>
+    </insert>
+    <select id="countByExample" parameterType="com.citc.reporting.dao.entity.ApiCaseCountIdExample" resultType="java.lang.Long">
     select count(*) from api_case_count_id
     <if test="_parameter != null">
       <include refid="Example_Where_Clause" />

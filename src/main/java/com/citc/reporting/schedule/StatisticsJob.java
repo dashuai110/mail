@@ -1,10 +1,7 @@
 package com.citc.reporting.schedule;
 
 
-import com.citc.reporting.service.StatisticsApiInfoService;
-import com.citc.reporting.service.StatisticsProjectInfoService;
-import com.citc.reporting.service.StatisticsTestPlanService;
-import com.citc.reporting.service.SwaggerimportinfoService;
+import com.citc.reporting.service.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -24,10 +21,15 @@ public class StatisticsJob {
 
     @Resource
     private StatisticsTestPlanService statisticsTestPlanService;
+
     @Resource
     private StatisticsApiInfoService statisticsApiInfoService;
+
     @Resource
     private SwaggerimportinfoService swaggerimportinfoService;
+
+    @Resource
+    private StatisticsApiCaseInfoService statisticsApiCaseInfoService;
     /**
      * 每日统计-项目信息
      * 每日 01:00:00 运行
@@ -58,6 +60,22 @@ public class StatisticsJob {
             log.error("Exception: StatisticsJob.statisticsProjectInfo()", e);
         }
         log.info("-----------每日统计-接口信息结束--------------");
+    }
+
+    /**
+     * 每日统计-接口用例总数信息
+     * 每3分钟一次运行
+     */
+
+    @Scheduled(cron = "0 0/3 * * * ?")
+    public void statisticsApiCaseInfo() {
+        log.info("-----------每日统计-接口用例信息开始--------------");
+        try {
+            statisticsApiCaseInfoService.execute();
+        } catch (Exception e) {
+            log.error("Exception: StatisticsJob.statisticsProjectInfo()", e);
+        }
+        log.info("-----------每日统计-接口用例信息结束--------------");
     }
 
     /**

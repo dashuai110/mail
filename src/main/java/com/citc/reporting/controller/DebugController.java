@@ -1,5 +1,6 @@
 package com.citc.reporting.controller;
 
+import com.citc.reporting.service.StatisticsApiCaseInfoService;
 import com.citc.reporting.service.StatisticsProjectInfoService;
 import com.citc.reporting.service.TestPlanExecuteService;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,8 +16,13 @@ public class DebugController {
 
     @Resource
     private StatisticsProjectInfoService statisticsProjectInfoService;
+
     @Resource
     private TestPlanExecuteService testPlanExecuteService;
+
+    @Resource
+    private StatisticsApiCaseInfoService statisticsApiCaseInfoService;
+
 
     @RequestMapping("/test")
     public void statisticsProjectInfo() {
@@ -27,5 +33,10 @@ public class DebugController {
     public void test(@PathVariable String testPlanId) {
         testPlanExecuteService.saveResult(testPlanId);
         testPlanExecuteService.saveDynamicAgile(testPlanId);
+    }
+
+    @GetMapping(value = "/test/testExecute")
+    public void testExecute() {
+        statisticsApiCaseInfoService.execute();
     }
 }

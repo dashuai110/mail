@@ -3,6 +3,8 @@ package com.citc.reporting.dao.mapper.secondary;
 import com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute;
 import com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecuteExample;
 import java.util.List;
+
+import com.citc.reporting.dao.entity.StatisticsTestPlanExecute;
 import org.apache.ibatis.annotations.Param;
 
 public interface StatisticsTestPlanApiCaseExecuteMapper {
@@ -27,4 +29,8 @@ public interface StatisticsTestPlanApiCaseExecuteMapper {
     int updateByPrimaryKeySelective(StatisticsTestPlanApiCaseExecute record);
 
     int updateByPrimaryKey(StatisticsTestPlanApiCaseExecute record);
+
+    void batchInsertApiCaseExecute(@Param("testPlanApiCaseExecuteList")List<StatisticsTestPlanApiCaseExecute> testPlanApiCaseExecuteList);
+
+    int batchDeleteStatistics(@Param("delList") List<StatisticsTestPlanApiCaseExecute> delList);
 }
