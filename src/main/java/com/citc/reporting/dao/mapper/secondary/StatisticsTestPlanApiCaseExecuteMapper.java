@@ -27,4 +27,7 @@ public interface StatisticsTestPlanApiCaseExecuteMapper {
     int updateByPrimaryKeySelective(StatisticsTestPlanApiCaseExecute record);
 
     int updateByPrimaryKey(StatisticsTestPlanApiCaseExecute record);
+
+    void bathInsertStatisticsTestPlanApiCaseExecute(@Param("saveList") List<StatisticsTestPlanApiCaseExecute> saveList);
+
 }

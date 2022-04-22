@@ -5,6 +5,7 @@ import com.citc.reporting.service.StatisticsApiInfoService;
 import com.citc.reporting.service.StatisticsProjectInfoService;
 import com.citc.reporting.service.StatisticsTestPlanService;
 import com.citc.reporting.service.SwaggerimportinfoService;
+import com.citc.reporting.service.TestPlanApiCaseExecuteService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -28,6 +29,8 @@ public class StatisticsJob {
     private StatisticsApiInfoService statisticsApiInfoService;
     @Resource
     private SwaggerimportinfoService swaggerimportinfoService;
+    @Resource
+    private TestPlanApiCaseExecuteService testPlanApiCaseExecuteService;
     /**
      * 每日统计-项目信息
      * 每日 01:00:00 运行
@@ -97,7 +100,7 @@ public class StatisticsJob {
      * 每日统计-测试计划执行信息
      * 每日 01:20:00 运行
      */
-    @Scheduled(cron = "0 0 20 27 8 ?")
+//    @Scheduled(cron = "0 0 20 27 8 ?")
     public void statisticsTestPlanResetting() {
         log.info("-----------每日统计-测试计划执行信息开始--------------");
         try {
@@ -106,5 +109,19 @@ public class StatisticsJob {
             log.error("Exception: StatisticsJob.statisticsTestPlan():", e);
         }
         log.info("-----------每日统计-测试计划执行信息结束--------------");
+    }
+
+    /**
+     * 统计-测试计划执行接口用例信息
+     */
+    @Scheduled(cron = "0 0 10 22 4 ?")
+    public void statisticsTestPlanHistoryApiCase() {
+        log.info("-----------统计-测试计划执行接口用例信息开始--------------");
+        try {
+            testPlanApiCaseExecuteService.testPlanApiCase();
+        } catch (Exception e) {
+            log.error("Exception: StatisticsJob.testPlanApiCase():", e);
+        }
+        log.info("-----------统计-测试计划执行接口用例信息结束--------------");
     }
 }
