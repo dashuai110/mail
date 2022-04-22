@@ -33,4 +33,7 @@ public interface StatisticsTestPlanApiCaseExecuteMapper {
     void batchInsertApiCaseExecute(@Param("testPlanApiCaseExecuteList")List<StatisticsTestPlanApiCaseExecute> testPlanApiCaseExecuteList);
 
     int batchDeleteStatistics(@Param("delList") List<StatisticsTestPlanApiCaseExecute> delList);
+
+    void bathInsertStatisticsTestPlanApiCaseExecute(@Param("saveList") List<StatisticsTestPlanApiCaseExecute> saveList);
+
 }

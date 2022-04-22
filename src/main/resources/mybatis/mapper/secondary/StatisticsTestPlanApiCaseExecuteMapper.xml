@@ -315,4 +315,26 @@
       exec_time = #{execTime,jdbcType=BIGINT}
     where id = #{id,jdbcType=VARCHAR}
   </update>
+
+  <insert id="bathInsertStatisticsTestPlanApiCaseExecute" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute">
+    insert into statistics_test_plan_api_case_execute
+    (id, organization_id, organization_name,
+    workspace_id, workspace_name, project_id,
+    project_name, test_plan_id, api_case_id,
+    exec_time)  values
+    <foreach collection="saveList" item="StatisticsTestPlanApiCaseExecute" separator=",">
+      <trim prefix="(" suffix=")" suffixOverrides=",">
+        #{StatisticsTestPlanApiCaseExecute.id,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.organizationId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.organizationName,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.workspaceId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.workspaceName,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.projectId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.projectName,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.testPlanId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.apiCaseId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.execTime,jdbcType=BIGINT},
+      </trim>
+    </foreach>
+  </insert>
 </mapper>

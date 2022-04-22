@@ -30,6 +30,9 @@ public class StatisticsJob {
 
     @Resource
     private StatisticsApiCaseInfoService statisticsApiCaseInfoService;
+
+    @Resource
+    private TestPlanApiCaseExecuteService testPlanApiCaseExecuteService;
     /**
      * 每日统计-项目信息
      * 每日 01:00:00 运行
@@ -115,7 +118,7 @@ public class StatisticsJob {
      * 每日统计-测试计划执行信息
      * 每日 01:20:00 运行
      */
-    @Scheduled(cron = "0 0 20 27 8 ?")
+//    @Scheduled(cron = "0 0 20 27 8 ?")
     public void statisticsTestPlanResetting() {
         log.info("-----------每日统计-测试计划执行信息开始--------------");
         try {
@@ -124,5 +127,19 @@ public class StatisticsJob {
             log.error("Exception: StatisticsJob.statisticsTestPlan():", e);
         }
         log.info("-----------每日统计-测试计划执行信息结束--------------");
+    }
+
+    /**
+     * 统计-测试计划执行接口用例信息
+     */
+    @Scheduled(cron = "0 0 10 22 4 ?")
+    public void statisticsTestPlanHistoryApiCase() {
+        log.info("-----------统计-测试计划执行接口用例信息开始--------------");
+        try {
+            testPlanApiCaseExecuteService.testPlanApiCase();
+        } catch (Exception e) {
+            log.error("Exception: StatisticsJob.testPlanApiCase():", e);
+        }
+        log.info("-----------统计-测试计划执行接口用例信息结束--------------");
     }
 }
