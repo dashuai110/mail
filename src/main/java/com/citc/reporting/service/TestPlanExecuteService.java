@@ -295,6 +295,9 @@ public class TestPlanExecuteService {
                 && StringUtils.isNotEmpty(jsonObject.getString("id"))
                 && "HTTPSamplerProxy".equals(jsonObject.getString("type"))
                 && "CASE".equals(jsonObject.getString("refType"))){
+            //case不反查是否存在, 场景里有就入库
+            addTestPlanApiCaseExecute(jsonObject.getString("id"),testPlanApiCaseExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
+            //根据case查询api信息
             ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
             apiTestCaseExample.createCriteria().andIdEqualTo(jsonObject.getString("id"));
             List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(apiTestCaseExample);
@@ -306,7 +309,6 @@ public class TestPlanExecuteService {
                 if (apiDefinition!=null){
                     apidefinitionsize.add(apiDefinition.getId());
                 }
-                addTestPlanApiCaseExecute(apiTestCases.get(0).getId(),testPlanApiCaseExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
                 addTestPlanExecute(apiTestCases.get(0).getApiDefinitionId(),testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
             }
         } else if (StringUtils.isNotEmpty(jsonObject.getString("type"))
