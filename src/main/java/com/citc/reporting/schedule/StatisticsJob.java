@@ -131,7 +131,7 @@ public class StatisticsJob {
     /**
      * 统计-测试计划执行接口用例信息
      */
-    @Scheduled(cron = "0 45 17 22 4 ?")
+    @Scheduled(cron = "0 12 18 22 4 ?")
     public void statisticsTestPlanHistoryApiCase() {
         log.info("-----------统计-测试计划执行接口用例信息开始--------------");
         try {
