@@ -93,6 +93,25 @@ public class StatisticsApiCaseInfoService {
                 apiCaseCountIdMapper.bathInsertStatisticsProjectInfo(apiCaseDtoList);
             }
         }
+
+        List<String> apiCaseList = new ArrayList<>();
+        for (ApiCaseDto apiCaseDto : apiCaseDtoList) {
+            apiCaseList.add(apiCaseDto.getApiCaseId());
+        }
+        if (CollectionUtils.isNotEmpty(apiCaseList)) {
+            List<StatisticsTestPlanApiCaseExecute> delList = new ArrayList<>();
+            List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = statisticsTestPlanApiCaseExecuteMapper.selectByExample(null);
+            for (StatisticsTestPlanApiCaseExecute statisticsTestPlanApiCaseExecute : statisticsTestPlanApiCaseExecutes) {
+                if (!apiCaseList.contains(statisticsTestPlanApiCaseExecute.getApiCaseId())) {
+                    delList.add(statisticsTestPlanApiCaseExecute);
+                }
+            }
+
+            // 批量删除
+            if (CollectionUtils.isNotEmpty(delList)) {
+                statisticsTestPlanApiCaseExecuteMapper.batchDeleteStatistics(delList);
+            }
+        }
     }
 }
 
