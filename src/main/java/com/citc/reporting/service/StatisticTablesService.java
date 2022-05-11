@@ -1,10 +1,7 @@
 package com.citc.reporting.service;
 
 import com.citc.reporting.dao.entity.*;
-import com.citc.reporting.dao.mapper.secondary.ApiCaseCountIdMapper;
-import com.citc.reporting.dao.mapper.secondary.ApiCountIdMapper;
-import com.citc.reporting.dao.mapper.secondary.StatisticsTestPlanApiCaseExecuteMapper;
-import com.citc.reporting.dao.mapper.secondary.StatisticsTestPlanExecuteMapper;
+import com.citc.reporting.dao.mapper.secondary.*;
 import com.citc.reporting.dto.ApiOldDynamicAgilePlanDto;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
@@ -31,13 +28,14 @@ public class StatisticTablesService {
     StatisticsTestPlanExecuteMapper statisticsTestPlanExecuteMapper;
     @Resource
     ApiCountIdMapper apiCountIdMapper;
-
+    @Resource
+    StatisticsProjectInfoMapper statisticsProjectInfoMapper;
     public  ApiOldDynamicAgilePlanDto selcetTables( String startTime,  String endTime,  List<String> projectIds){
-        List<ApiOldDynamicAgilePlanDto> list=new ArrayList<>();
         ApiOldDynamicAgilePlanDto apiOldDynamicAgilePlanDto=new ApiOldDynamicAgilePlanDto();
         List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = statisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
         List<ApiCaseCountId> apiCaseCountIds=  apiCaseCountIdMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
         List<StatisticsTestPlanExecute>  statisticsTestPlanExecuteList= statisticsTestPlanExecuteMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
+        List<StatisticsProjectInfo>  statisticsProjectInfos=  statisticsProjectInfoMapper.listByProjectds(projectIds);
         List<ApiCountId> apiCountIds= apiCountIdMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
         if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutes)){
             List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesDisinct=statisticsTestPlanApiCaseExecutes
@@ -66,6 +64,10 @@ public class StatisticTablesService {
                     .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
                             new TreeSet<>(Comparator.comparing(ApiCountId::getApiId))), ArrayList::new));
             apiOldDynamicAgilePlanDto.setApiAllNum(String.valueOf(apiCountIdListDisinct.size()));
+        }
+        if (CollectionUtils.isNotEmpty(statisticsProjectInfos)){
+            apiOldDynamicAgilePlanDto.setScenarioNum(String.valueOf(statisticsProjectInfos.stream().mapToLong(StatisticsProjectInfo::getScenarioNum).sum()));
+            apiOldDynamicAgilePlanDto.setTestPlanNum(String.valueOf(statisticsProjectInfos.stream().mapToLong(StatisticsProjectInfo::getTestPlanNum).sum()));
         }
         return apiOldDynamicAgilePlanDto;
     }

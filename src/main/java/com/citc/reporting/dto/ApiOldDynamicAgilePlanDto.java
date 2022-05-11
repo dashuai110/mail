@@ -15,11 +15,11 @@ public class ApiOldDynamicAgilePlanDto {
     private  String apiNum;
     /**统计再某个时间段项目下面包含多少个去重的接口个数(在某个项目下所有的去重的接口个数)*/
     private  String apiAllNum;
-    //组织名字
+    /** 组织名字*/
     private  String organizationName;
-   //试计划数量
+   /**试计划数量*/
     private  String testPlanNum;
-    //执行场景数量
+    /**场景数量*/
     private  String scenarioNum;
 
 }

@@ -97,6 +97,15 @@
       order by ${orderByClause}
     </if>
   </select>
+
+  <select id="listByProjectds" resultMap="BaseResultMap">
+    select * from  tfs_test_associated f1 left join statistics_project_info t1 on f1.project_id=t1.project_id
+    <foreach collection="projectIds" item="projectId" separator="," open="(" close=")">
+      #{projectId}
+    </foreach>
+    and exec_time BETWEEN #{startTime,jdbcType=BIGINT} and #{endTime,jdbcType=BIGINT}
+  </select>
+
   <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
     select 
     <include refid="Base_Column_List" />
