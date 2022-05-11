@@ -95,6 +95,14 @@
     from statistics_test_plan_execute
     where id = #{id,jdbcType=VARCHAR}
   </select>
+
+  <select id="selectByTime" resultType="com.citc.reporting.dao.entity.StatisticsTestPlanExecute">
+    select * from statistics_test_plan_execute where project_id in
+    <foreach collection="projectIds" item="projectId" separator="," open="(" close=")">
+      #{projectId}
+    </foreach>
+    and exec_time BETWEEN #{startTime,jdbcType=BIGINT} and #{endTime,jdbcType=BIGINT}
+  </select>
   <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
     delete from statistics_test_plan_execute
     where id = #{id,jdbcType=VARCHAR}

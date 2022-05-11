@@ -1,0 +1,73 @@
+package com.citc.reporting.service;
+
+import com.citc.reporting.dao.entity.*;
+import com.citc.reporting.dao.mapper.secondary.ApiCaseCountIdMapper;
+import com.citc.reporting.dao.mapper.secondary.ApiCountIdMapper;
+import com.citc.reporting.dao.mapper.secondary.StatisticsTestPlanApiCaseExecuteMapper;
+import com.citc.reporting.dao.mapper.secondary.StatisticsTestPlanExecuteMapper;
+import com.citc.reporting.dto.ApiOldDynamicAgilePlanDto;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections4.CollectionUtils;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import javax.annotation.Resource;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.TreeSet;
+import java.util.stream.Collectors;
+
+@Slf4j
+@Service
+@Transactional(rollbackFor = Exception.class)
+public class StatisticTablesService {
+    @Resource
+    StatisticsTestPlanApiCaseExecuteMapper statisticsTestPlanApiCaseExecuteMapper;
+    @Resource
+    ApiCaseCountIdMapper apiCaseCountIdMapper;
+    @Resource
+    StatisticsTestPlanExecuteMapper statisticsTestPlanExecuteMapper;
+    @Resource
+    ApiCountIdMapper apiCountIdMapper;
+
+    public  ApiOldDynamicAgilePlanDto selcetTables( String startTime,  String endTime,  List<String> projectIds){
+        List<ApiOldDynamicAgilePlanDto> list=new ArrayList<>();
+        ApiOldDynamicAgilePlanDto apiOldDynamicAgilePlanDto=new ApiOldDynamicAgilePlanDto();
+        List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = statisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
+        List<ApiCaseCountId> apiCaseCountIds=  apiCaseCountIdMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
+        List<StatisticsTestPlanExecute>  statisticsTestPlanExecuteList= statisticsTestPlanExecuteMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
+        List<ApiCountId> apiCountIds= apiCountIdMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
+        if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutes)){
+            List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesDisinct=statisticsTestPlanApiCaseExecutes
+                    .stream()
+                    .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
+                     new TreeSet<>(Comparator.comparing(StatisticsTestPlanApiCaseExecute::getApiCaseId))), ArrayList::new));
+                apiOldDynamicAgilePlanDto.setApiCaseNum(String.valueOf(statisticsTestPlanApiCaseExecutesDisinct.size()));
+        }
+        if (CollectionUtils.isNotEmpty(apiCaseCountIds)){
+            List<ApiCaseCountId> apiCaseCountIdsDisinct = apiCaseCountIds
+                    .stream()
+                    .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
+                            new TreeSet<>(Comparator.comparing(ApiCaseCountId::getApiCaseId))), ArrayList::new));
+            apiOldDynamicAgilePlanDto.setApiAllCaseNum(String.valueOf(apiCaseCountIdsDisinct.size()));
+        }
+        if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteList)){
+            List<StatisticsTestPlanExecute>  statisticsTestPlanExecuteListDisinct =statisticsTestPlanExecuteList
+                    .stream()
+                    .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
+                            new TreeSet<>(Comparator.comparing(StatisticsTestPlanExecute::getApiId))), ArrayList::new));
+            apiOldDynamicAgilePlanDto.setApiNum(String.valueOf(statisticsTestPlanExecuteListDisinct.size()));
+        }
+        if (CollectionUtils.isNotEmpty(apiCountIds)){
+            List<ApiCountId>  apiCountIdListDisinct =apiCountIds
+                    .stream()
+                    .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
+                            new TreeSet<>(Comparator.comparing(ApiCountId::getApiId))), ArrayList::new));
+            apiOldDynamicAgilePlanDto.setApiAllNum(String.valueOf(apiCountIdListDisinct.size()));
+        }
+        return apiOldDynamicAgilePlanDto;
+    }
+
+}

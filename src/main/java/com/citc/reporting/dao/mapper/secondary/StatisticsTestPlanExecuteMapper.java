@@ -1,11 +1,9 @@
 package com.citc.reporting.dao.mapper.secondary;
 
-import com.citc.reporting.dao.entity.StatisticsProjectInfo;
-import com.citc.reporting.dao.entity.StatisticsTestPlanExecute;
-import com.citc.reporting.dao.entity.StatisticsTestPlanExecuteExample;
+import com.citc.reporting.dao.entity.*;
+
 import java.util.List;
 
-import com.citc.reporting.dao.entity.TestPlanApiScenario;
 import org.apache.ibatis.annotations.Param;
 
 public interface StatisticsTestPlanExecuteMapper {
@@ -34,4 +32,6 @@ public interface StatisticsTestPlanExecuteMapper {
     void bathInsertStatisticsTestPlanExecute(@Param("StatisticsTestPlanExecuteList") List<StatisticsTestPlanExecute> statisticsTestPlanExecuteList);
 
     int batchDeleteStatistics(@Param("StatisticsTestPlanExecuteList") List<StatisticsTestPlanExecute> StatisticsTestPlanExecuteList);
+    List<StatisticsTestPlanExecute> selectByTime(@Param("projectIds")List<String> projectIds, @Param("startTime")Long startTime, @Param("endTime")Long endTime);
+
 }

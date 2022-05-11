@@ -4,6 +4,7 @@ import com.citc.reporting.dao.entity.ApiCaseCountId;
 import com.citc.reporting.dao.entity.ApiCaseCountIdExample;
 import java.util.List;
 
+import com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute;
 import com.citc.reporting.dto.ApiCaseDto;
 import com.citc.reporting.dto.ApiDefinitionDto;
 import org.apache.ibatis.annotations.Param;
@@ -32,4 +33,7 @@ public interface ApiCaseCountIdMapper {
     int updateByPrimaryKey(ApiCaseCountId record);
 
     void bathInsertStatisticsProjectInfo(@Param("dtoList") List<ApiCaseDto> dtoList);
+
+    List<ApiCaseCountId> selectByTime(@Param("projectIds")List<String> projectIds, @Param("startTime")Long startTime, @Param("endTime")Long endTime);
+
 }

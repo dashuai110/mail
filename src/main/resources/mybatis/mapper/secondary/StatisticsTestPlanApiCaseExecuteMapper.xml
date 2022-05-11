@@ -215,6 +215,13 @@
       <include refid="Example_Where_Clause" />
     </if>
   </select>
+  <select id="selectByTime" resultType="com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute">
+  SELECT * from statistics_test_plan_api_case_execute  where project_id in
+    <foreach collection="projectIds" item="projectId" separator="," open="(" close=")">
+      #{projectId}
+    </foreach>
+    and exec_time BETWEEN #{startTime,jdbcType=BIGINT} and #{endTime,jdbcType=BIGINT}
+  </select>
   <update id="updateByExampleSelective" parameterType="map">
     update statistics_test_plan_api_case_execute
     <set>
