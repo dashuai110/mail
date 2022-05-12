@@ -215,8 +215,8 @@
       <include refid="Example_Where_Clause" />
     </if>
   </select>
-  <select id="selectByTime" resultType="com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute">
-  SELECT * from statistics_test_plan_api_case_execute  where project_id in
+  <select id="selectByTime" resultMap="BaseResultMap">
+  SELECT  api_case_id ,project_id from statistics_test_plan_api_case_execute  where project_id in
     <foreach collection="projectIds" item="projectId" separator="," open="(" close=")">
       #{projectId}
     </foreach>

@@ -3,6 +3,7 @@ package com.citc.reporting.service;
 import com.citc.reporting.dao.entity.*;
 import com.citc.reporting.dao.mapper.secondary.*;
 import com.citc.reporting.dto.ApiOldDynamicAgilePlanDto;
+import com.mysql.cj.util.LogUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.stereotype.Service;
@@ -30,12 +31,14 @@ public class StatisticTablesService {
     ApiCountIdMapper apiCountIdMapper;
     @Resource
     StatisticsProjectInfoMapper statisticsProjectInfoMapper;
+    //todo 按照给的Sql查询数据大的话很慢，是否用异步线程池查询或者优化表
     public  ApiOldDynamicAgilePlanDto selcetTables( String startTime,  String endTime,  List<String> projectIds){
         ApiOldDynamicAgilePlanDto apiOldDynamicAgilePlanDto=new ApiOldDynamicAgilePlanDto();
         List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = statisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
         List<ApiCaseCountId> apiCaseCountIds=  apiCaseCountIdMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
         List<StatisticsTestPlanExecute>  statisticsTestPlanExecuteList= statisticsTestPlanExecuteMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
         List<StatisticsProjectInfo>  statisticsProjectInfos=  statisticsProjectInfoMapper.listByProjectds(projectIds);
+        log.info("查询的值"+statisticsProjectInfos.toString());
         List<ApiCountId> apiCountIds= apiCountIdMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
         if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutes)){
             List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesDisinct=statisticsTestPlanApiCaseExecutes
