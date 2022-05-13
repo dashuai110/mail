@@ -31,46 +31,49 @@ public class StatisticTablesService {
     ApiCountIdMapper apiCountIdMapper;
     @Resource
     StatisticsProjectInfoMapper statisticsProjectInfoMapper;
+
     //todo 按照给的Sql查询数据大的话很慢，是否用异步线程池查询或者优化表
-    public  ApiOldDynamicAgilePlanDto selcetTables( String startTime,  String endTime,  List<String> projectIds){
-        ApiOldDynamicAgilePlanDto apiOldDynamicAgilePlanDto=new ApiOldDynamicAgilePlanDto();
-        List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = statisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
-        List<ApiCaseCountId> apiCaseCountIds=  apiCaseCountIdMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
-        List<StatisticsTestPlanExecute>  statisticsTestPlanExecuteList= statisticsTestPlanExecuteMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
-        List<StatisticsProjectInfo>  statisticsProjectInfos=  statisticsProjectInfoMapper.listByProjectds(projectIds);
-        log.info("查询的值"+statisticsProjectInfos.toString());
-        List<ApiCountId> apiCountIds= apiCountIdMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
-        if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutes)){
-            List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesDisinct=statisticsTestPlanApiCaseExecutes
+    public ApiOldDynamicAgilePlanDto selcetTables(String startTime, String endTime, List<String> projectIds) {
+        ApiOldDynamicAgilePlanDto apiOldDynamicAgilePlanDto = new ApiOldDynamicAgilePlanDto();
+        List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = statisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
+        List<ApiCaseCountId> apiCaseCountIds = apiCaseCountIdMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
+        List<StatisticsTestPlanExecute> statisticsTestPlanExecuteList = statisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
+        List<StatisticsProjectInfo> statisticsProjectInfos = statisticsProjectInfoMapper.listByProjectds(projectIds);
+        log.info("查询的值" + statisticsProjectInfos.toString());
+        List<ApiCountId> apiCountIds = apiCountIdMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
+        if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutes)) {
+            List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesDisinct = statisticsTestPlanApiCaseExecutes
                     .stream()
                     .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
-                     new TreeSet<>(Comparator.comparing(StatisticsTestPlanApiCaseExecute::getApiCaseId))), ArrayList::new));
-                apiOldDynamicAgilePlanDto.setApiCaseNum(String.valueOf(statisticsTestPlanApiCaseExecutesDisinct.size()));
+                            new TreeSet<>(Comparator.comparing(StatisticsTestPlanApiCaseExecute::getApiCaseId))), ArrayList::new));
+            apiOldDynamicAgilePlanDto.setApiCaseNum(String.valueOf(statisticsTestPlanApiCaseExecutesDisinct.size()));
         }
-        if (CollectionUtils.isNotEmpty(apiCaseCountIds)){
+        if (CollectionUtils.isNotEmpty(apiCaseCountIds)) {
             List<ApiCaseCountId> apiCaseCountIdsDisinct = apiCaseCountIds
                     .stream()
                     .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
                             new TreeSet<>(Comparator.comparing(ApiCaseCountId::getApiCaseId))), ArrayList::new));
             apiOldDynamicAgilePlanDto.setApiAllCaseNum(String.valueOf(apiCaseCountIdsDisinct.size()));
         }
-        if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteList)){
-            List<StatisticsTestPlanExecute>  statisticsTestPlanExecuteListDisinct =statisticsTestPlanExecuteList
+        if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteList)) {
+            List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListDisinct = statisticsTestPlanExecuteList
                     .stream()
                     .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
                             new TreeSet<>(Comparator.comparing(StatisticsTestPlanExecute::getApiId))), ArrayList::new));
             apiOldDynamicAgilePlanDto.setApiNum(String.valueOf(statisticsTestPlanExecuteListDisinct.size()));
         }
-        if (CollectionUtils.isNotEmpty(apiCountIds)){
-            List<ApiCountId>  apiCountIdListDisinct =apiCountIds
+        if (CollectionUtils.isNotEmpty(apiCountIds)) {
+            List<ApiCountId> apiCountIdListDisinct = apiCountIds
                     .stream()
                     .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
                             new TreeSet<>(Comparator.comparing(ApiCountId::getApiId))), ArrayList::new));
             apiOldDynamicAgilePlanDto.setApiAllNum(String.valueOf(apiCountIdListDisinct.size()));
         }
-        if (CollectionUtils.isNotEmpty(statisticsProjectInfos)){
+        if (CollectionUtils.isNotEmpty(statisticsProjectInfos)) {
+            // 肯定不为空           apiOldDynamicAgilePlanDto.setScenarioNum(String.valueOf(statisticsProjectInfos.stream().filter(item ->item.getScenarioNum() != null).mapToLong(StatisticsProjectInfo::getScenarioNum).sum()));
             apiOldDynamicAgilePlanDto.setScenarioNum(String.valueOf(statisticsProjectInfos.stream().mapToLong(StatisticsProjectInfo::getScenarioNum).sum()));
             apiOldDynamicAgilePlanDto.setTestPlanNum(String.valueOf(statisticsProjectInfos.stream().mapToLong(StatisticsProjectInfo::getTestPlanNum).sum()));
+//            apiOldDynamicAgilePlanDto.setCoverageCount(String.valueOf(statisticsProjectInfos.stream().mapToLong(StatisticsProjectInfo::getCoverageCount).sum()));
         }
         return apiOldDynamicAgilePlanDto;
     }

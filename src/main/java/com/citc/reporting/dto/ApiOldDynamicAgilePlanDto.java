@@ -21,5 +21,9 @@ public class ApiOldDynamicAgilePlanDto {
     private  String testPlanNum;
     /**场景数量*/
     private  String scenarioNum;
+    /**接口覆盖率*/
+    private  String coverageCount;
 
+    /**接口未覆盖率*/
+    private  String uncoverageCount;
 }
