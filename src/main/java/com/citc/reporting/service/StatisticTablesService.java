@@ -42,38 +42,42 @@ public class StatisticTablesService {
         log.info("查询的值" + statisticsProjectInfos.toString());
         List<ApiCountId> apiCountIds = apiCountIdMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
         if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutes)) {
-            List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesDisinct = statisticsTestPlanApiCaseExecutes
+            List<StatisticsTestPlanApiCaseExecute> removeNullApiCaseId= statisticsTestPlanApiCaseExecutes.stream().filter(item ->item.getApiCaseId() != null).collect(Collectors.toList());
+            List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesDisinct = removeNullApiCaseId
                     .stream()
                     .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
                             new TreeSet<>(Comparator.comparing(StatisticsTestPlanApiCaseExecute::getApiCaseId))), ArrayList::new));
             apiOldDynamicAgilePlanDto.setApiCaseNum(String.valueOf(statisticsTestPlanApiCaseExecutesDisinct.size()));
         }
         if (CollectionUtils.isNotEmpty(apiCaseCountIds)) {
-            List<ApiCaseCountId> apiCaseCountIdsDisinct = apiCaseCountIds
+            List<ApiCaseCountId> removeNullApiCaseId= apiCaseCountIds.stream().filter(item ->item.getApiCaseId() != null).collect(Collectors.toList());
+            List<ApiCaseCountId> apiCaseCountIdsDisinct = removeNullApiCaseId
                     .stream()
                     .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
                             new TreeSet<>(Comparator.comparing(ApiCaseCountId::getApiCaseId))), ArrayList::new));
             apiOldDynamicAgilePlanDto.setApiAllCaseNum(String.valueOf(apiCaseCountIdsDisinct.size()));
         }
         if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteList)) {
-            List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListDisinct = statisticsTestPlanExecuteList
+            List<StatisticsTestPlanExecute> removeNullApiId= statisticsTestPlanExecuteList.stream().filter(item ->item.getApiId() != null).collect(Collectors.toList());
+            List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListDisinct = removeNullApiId
                     .stream()
                     .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
                             new TreeSet<>(Comparator.comparing(StatisticsTestPlanExecute::getApiId))), ArrayList::new));
             apiOldDynamicAgilePlanDto.setApiNum(String.valueOf(statisticsTestPlanExecuteListDisinct.size()));
         }
         if (CollectionUtils.isNotEmpty(apiCountIds)) {
-            List<ApiCountId> apiCountIdListDisinct = apiCountIds
+            List<ApiCountId> removeNullApiId= apiCountIds.stream().filter(item ->item.getApiId() != null).collect(Collectors.toList());
+            List<ApiCountId> apiCountIdListDisinct = removeNullApiId
                     .stream()
                     .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
                             new TreeSet<>(Comparator.comparing(ApiCountId::getApiId))), ArrayList::new));
             apiOldDynamicAgilePlanDto.setApiAllNum(String.valueOf(apiCountIdListDisinct.size()));
         }
         if (CollectionUtils.isNotEmpty(statisticsProjectInfos)) {
-            // 肯定不为空           apiOldDynamicAgilePlanDto.setScenarioNum(String.valueOf(statisticsProjectInfos.stream().filter(item ->item.getScenarioNum() != null).mapToLong(StatisticsProjectInfo::getScenarioNum).sum()));
-            apiOldDynamicAgilePlanDto.setScenarioNum(String.valueOf(statisticsProjectInfos.stream().mapToLong(StatisticsProjectInfo::getScenarioNum).sum()));
-            apiOldDynamicAgilePlanDto.setTestPlanNum(String.valueOf(statisticsProjectInfos.stream().mapToLong(StatisticsProjectInfo::getTestPlanNum).sum()));
-//            apiOldDynamicAgilePlanDto.setCoverageCount(String.valueOf(statisticsProjectInfos.stream().mapToLong(StatisticsProjectInfo::getCoverageCount).sum()));
+            List<StatisticsProjectInfo> removeNullScenario= statisticsProjectInfos.stream().filter(item ->item.getScenarioNum() != null).collect(Collectors.toList());
+            List<StatisticsProjectInfo> removeNullTestPlan= removeNullScenario.stream().filter(item ->item.getTestPlanNum() != null).collect(Collectors.toList());
+            apiOldDynamicAgilePlanDto.setScenarioNum(String.valueOf(removeNullTestPlan.stream().mapToLong(StatisticsProjectInfo::getScenarioNum).sum()));
+            apiOldDynamicAgilePlanDto.setTestPlanNum(String.valueOf(removeNullTestPlan.stream().mapToLong(StatisticsProjectInfo::getTestPlanNum).sum()));
         }
         return apiOldDynamicAgilePlanDto;
     }
