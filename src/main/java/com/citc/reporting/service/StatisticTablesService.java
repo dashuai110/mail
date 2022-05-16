@@ -42,12 +42,7 @@ public class StatisticTablesService {
         log.info("查询的值" + statisticsProjectInfos.toString());
         List<ApiCountId> apiCountIds = apiCountIdMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
         if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutes)) {
-            List<StatisticsTestPlanApiCaseExecute> removeNullApiCaseId= statisticsTestPlanApiCaseExecutes.stream().filter(item ->item.getApiCaseId() != null).collect(Collectors.toList());
-            List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesDisinct = removeNullApiCaseId
-                    .stream()
-                    .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
-                            new TreeSet<>(Comparator.comparing(StatisticsTestPlanApiCaseExecute::getApiCaseId))), ArrayList::new));
-            apiOldDynamicAgilePlanDto.setApiCaseNum(String.valueOf(statisticsTestPlanApiCaseExecutesDisinct.size()));
+            apiOldDynamicAgilePlanDto.setApiCaseNum(String.valueOf(statisticsTestPlanApiCaseExecutes.size()));
         }
         if (CollectionUtils.isNotEmpty(apiCaseCountIds)) {
             List<ApiCaseCountId> removeNullApiCaseId= apiCaseCountIds.stream().filter(item ->item.getApiCaseId() != null).collect(Collectors.toList());
@@ -58,12 +53,7 @@ public class StatisticTablesService {
             apiOldDynamicAgilePlanDto.setApiAllCaseNum(String.valueOf(apiCaseCountIdsDisinct.size()));
         }
         if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteList)) {
-            List<StatisticsTestPlanExecute> removeNullApiId= statisticsTestPlanExecuteList.stream().filter(item ->item.getApiId() != null).collect(Collectors.toList());
-            List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListDisinct = removeNullApiId
-                    .stream()
-                    .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
-                            new TreeSet<>(Comparator.comparing(StatisticsTestPlanExecute::getApiId))), ArrayList::new));
-            apiOldDynamicAgilePlanDto.setApiNum(String.valueOf(statisticsTestPlanExecuteListDisinct.size()));
+            apiOldDynamicAgilePlanDto.setApiNum(String.valueOf(statisticsTestPlanExecuteList.size()));
         }
         if (CollectionUtils.isNotEmpty(apiCountIds)) {
             List<ApiCountId> removeNullApiId= apiCountIds.stream().filter(item ->item.getApiId() != null).collect(Collectors.toList());

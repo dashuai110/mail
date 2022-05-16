@@ -216,7 +216,7 @@
     </if>
   </select>
   <select id="selectByTime" resultMap="BaseResultMap">
-  SELECT  api_case_id ,project_id from statistics_test_plan_api_case_execute  where project_id in
+  SELECT  DISTINCT api_case_id  from statistics_test_plan_api_case_execute  where project_id in
     <foreach collection="projectIds" item="projectId" separator="," open="(" close=")">
       #{projectId}
     </foreach>
