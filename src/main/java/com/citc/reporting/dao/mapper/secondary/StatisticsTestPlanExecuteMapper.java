@@ -33,5 +33,5 @@ public interface StatisticsTestPlanExecuteMapper {
 
     int batchDeleteStatistics(@Param("StatisticsTestPlanExecuteList") List<StatisticsTestPlanExecute> StatisticsTestPlanExecuteList);
     List<StatisticsTestPlanExecute> selectByTime(@Param("projectIds")List<String> projectIds, @Param("startTime")Long startTime, @Param("endTime")Long endTime);
-
+    List<StatisticsTestPlanExecute> listApids(@Param("apiIds")List<String> apiIds);
 }

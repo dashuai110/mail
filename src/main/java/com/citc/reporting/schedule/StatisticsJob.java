@@ -53,7 +53,7 @@ public class StatisticsJob {
      * 每10分钟一次运行
      */
 
-    @Scheduled(cron = "30 0/10 * * * ?")
+    @Scheduled(cron = "0 0 0/2 * * ?")
     public void statisticsApiInfo() {
         log.info("-----------每日统计-接口信息开始--------------");
         try {

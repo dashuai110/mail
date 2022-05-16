@@ -89,17 +89,10 @@ public class StatisticsApiInfoService {
             idList.add(apiDefinitionDto.getApiId());
         }
         if (!CollectionUtils.isEmpty(idList)) {
-            List<StatisticsTestPlanExecute> delStatisticsTestPlanExecuteList = new ArrayList<>();
-            List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = statisticsTestPlanExecuteMapper.selectByExample(null);
-            for (StatisticsTestPlanExecute statisticsTestPlanExecute : statisticsTestPlanExecutes) {
-                if (!idList.contains(statisticsTestPlanExecute.getApiId())) {
-                    delStatisticsTestPlanExecuteList.add(statisticsTestPlanExecute);
-                }
-            }
-
+            List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = statisticsTestPlanExecuteMapper.listApids(idList);
             // 批量删除
-            if (CollectionUtils.isNotEmpty(delStatisticsTestPlanExecuteList)){
-                statisticsTestPlanExecuteMapper.batchDeleteStatistics(delStatisticsTestPlanExecuteList);
+            if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
+                statisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
             }
         }
     }
