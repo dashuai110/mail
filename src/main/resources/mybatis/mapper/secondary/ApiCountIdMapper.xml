@@ -96,7 +96,7 @@
     where id = #{id,jdbcType=VARCHAR}
   </select>
 
-  <select id="selectByTime" resultType="com.citc.reporting.dao.entity.ApiCountId">
+  <select id="selectByTime" resultMap="BaseResultMap">
     select * from api_count_id where project_id in
     <foreach collection="projectIds" item="projectId" separator="," open="(" close=")">
       #{projectId}
