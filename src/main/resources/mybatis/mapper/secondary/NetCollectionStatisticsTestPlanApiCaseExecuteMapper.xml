@@ -288,4 +288,103 @@
       exec_time = #{execTime,jdbcType=BIGINT}
     where id = #{id,jdbcType=VARCHAR}
   </update>
+
+  <insert id="batchInsertApiCaseExecute" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute">
+    insert into net_collection_statistics_test_plan_api_case_execute
+    (id, organization_id, organization_name,
+    workspace_id, workspace_name, project_id,
+    project_name, test_plan_id, api_case_id,
+    exec_time)  values
+    <foreach collection="testPlanApiCaseExecuteList" item="StatisticsTestPlanApiCaseExecute" separator=",">
+      <trim prefix="(" suffix=")" suffixOverrides=",">
+        #{StatisticsTestPlanApiCaseExecute.id,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.organizationId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.organizationName,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.workspaceId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.workspaceName,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.projectId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.projectName,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.testPlanId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.apiCaseId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.execTime,jdbcType=BIGINT},
+      </trim>
+    </foreach>
+  </insert>
+
+  <insert id="batchInsertApiCaseExecute" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute">
+    insert into net_collection_statistics_test_plan_api_case_execute
+    (id, organization_id, organization_name,
+    workspace_id, workspace_name, project_id,
+    project_name, test_plan_id, api_case_id,
+    exec_time)  values
+    <foreach collection="testPlanApiCaseExecuteList" item="StatisticsTestPlanApiCaseExecute" separator=",">
+      <trim prefix="(" suffix=")" suffixOverrides=",">
+        #{StatisticsTestPlanApiCaseExecute.id,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.organizationId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.organizationName,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.workspaceId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.workspaceName,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.projectId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.projectName,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.testPlanId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.apiCaseId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.execTime,jdbcType=BIGINT},
+      </trim>
+    </foreach>
+  </insert>
+
+  <delete id="batchDeleteStatistics" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute">
+    delete from net_collection_statistics_test_plan_api_case_execute where id in
+    <foreach collection="delList" item="StatisticsTestPlanApiCaseExecute" open="(" separator="," close=")">
+      #{StatisticsTestPlanApiCaseExecute.id,jdbcType=VARCHAR}
+    </foreach>
+  </delete>
+
+
+
+
+
+  <delete id="batchDeleteStatistics" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute">
+    delete from net_collection_statistics_test_plan_api_case_execute where id in
+    <foreach collection="delList" item="StatisticsTestPlanApiCaseExecute" open="(" separator="," close=")">
+      #{StatisticsTestPlanApiCaseExecute.id,jdbcType=VARCHAR}
+    </foreach>
+  </delete>
+
+
+
+
+
+
+  <insert id="bathInsertStatisticsTestPlanApiCaseExecute" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute">
+    insert into net_collection_statistics_test_plan_api_case_execute
+    (id, organization_id, organization_name,
+    workspace_id, workspace_name, project_id,
+    project_name, test_plan_id, api_case_id,
+    exec_time)  values
+    <foreach collection="saveList" item="StatisticsTestPlanApiCaseExecute" separator=",">
+      <trim prefix="(" suffix=")" suffixOverrides=",">
+        #{StatisticsTestPlanApiCaseExecute.id,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.organizationId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.organizationName,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.workspaceId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.workspaceName,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.projectId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.projectName,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.testPlanId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.apiCaseId,jdbcType=VARCHAR},
+        #{StatisticsTestPlanApiCaseExecute.execTime,jdbcType=BIGINT},
+      </trim>
+    </foreach>
+  </insert>
+
+
+
+  <select id="selectByTime" resultMap="BaseResultMap">
+    SELECT  DISTINCT api_case_id  from net_collection_statistics_test_plan_api_case_execute  where project_id in
+    <foreach collection="projectIds" item="projectId" separator="," open="(" close=")">
+      #{projectId}
+    </foreach>
+    and exec_time BETWEEN #{startTime,jdbcType=BIGINT} and #{endTime,jdbcType=BIGINT}
+  </select>
 </mapper>

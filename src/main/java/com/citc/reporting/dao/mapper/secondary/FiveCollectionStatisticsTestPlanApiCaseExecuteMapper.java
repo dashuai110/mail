@@ -3,6 +3,9 @@ package com.citc.reporting.dao.mapper.secondary;
 import com.citc.reporting.dao.entity.FiveCollectionStatisticsTestPlanApiCaseExecute;
 import com.citc.reporting.dao.entity.FiveCollectionStatisticsTestPlanApiCaseExecuteExample;
 import java.util.List;
+
+import com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute;
+import com.citc.reporting.dao.entity.StatisticsTestPlanExecute;
 import org.apache.ibatis.annotations.Param;
 
 public interface FiveCollectionStatisticsTestPlanApiCaseExecuteMapper {
@@ -27,4 +30,14 @@ public interface FiveCollectionStatisticsTestPlanApiCaseExecuteMapper {
     int updateByPrimaryKeySelective(FiveCollectionStatisticsTestPlanApiCaseExecute record);
 
     int updateByPrimaryKey(FiveCollectionStatisticsTestPlanApiCaseExecute record);
+
+    void batchInsertApiCaseExecute(@Param("testPlanApiCaseExecuteList")List<StatisticsTestPlanApiCaseExecute> testPlanApiCaseExecuteList);
+
+    int batchDeleteStatistics(@Param("delList") List<StatisticsTestPlanApiCaseExecute> delList);
+
+    void bathInsertStatisticsTestPlanApiCaseExecute(@Param("saveList") List<StatisticsTestPlanApiCaseExecute> saveList);
+    List<StatisticsTestPlanApiCaseExecute> selectByTime(@Param("projectIds")List<String> projectIds, @Param("startTime")Long startTime, @Param("endTime")Long endTime);
+
+
+
 }
