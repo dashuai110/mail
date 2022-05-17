@@ -4,16 +4,15 @@ import com.citc.reporting.dao.entity.ApiSwaggerReport;
 import com.citc.reporting.dao.entity.SwaggerReport;
 import com.citc.reporting.dao.mapper.primary.ApiSwaggerReportMapper;
 import com.citc.reporting.dao.mapper.secondary.SwaggerReportMapper;
-import org.apache.kafka.common.Metric;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class SwaggerServiceTest {
 
     @InjectMocks

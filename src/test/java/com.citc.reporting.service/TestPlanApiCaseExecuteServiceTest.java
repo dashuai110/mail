@@ -3,16 +3,16 @@ package com.citc.reporting.service;
 import com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute;
 import com.citc.reporting.dao.entity.TestPlanReport;
 import com.citc.reporting.dto.ProjectDTO;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class TestPlanApiCaseExecuteServiceTest {
 
     @InjectMocks
