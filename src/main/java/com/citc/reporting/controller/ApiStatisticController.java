@@ -17,7 +17,7 @@ public class ApiStatisticController {
     private StatisticTablesService statisticTablesService;
     /**根据sql统计*/
     @GetMapping(value = "/selectDataBase/statisticTables")
-    public ApiOldDynamicAgilePlanDto selcetTables(@RequestParam String startTime, @RequestParam String endTime, @RequestParam List<String> projectIds) {
-       return statisticTablesService.selcetTables( startTime, endTime, projectIds);
+    public ApiOldDynamicAgilePlanDto selcetTables(@RequestParam String startTime, @RequestParam String endTime, @RequestParam List<String> projectIds,@RequestParam String organizationId) {
+       return statisticTablesService.selcetTables( startTime, endTime, projectIds,organizationId);
     }
 }

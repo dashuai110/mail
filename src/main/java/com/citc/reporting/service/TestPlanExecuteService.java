@@ -149,7 +149,7 @@ public class TestPlanExecuteService {
 
     @Resource
     private   FiveCollectionStatisticsTestPlanApiCaseExecuteMapper  fiveCollectionStatisticsTestPlanApiCaseExecuteMapper;
-    
+
     @Resource
     private  FiveCollectionStatisticsTestPlanExecuteMapper  fiveCollectionStatisticsTestPlanExecuteMapper;
 
