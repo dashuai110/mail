@@ -9,8 +9,8 @@ import com.citc.reporting.dao.example.TestCaseExample;
 import com.citc.reporting.dao.example.TestPlanApiCaseExample;
 import com.citc.reporting.dao.example.TestPlanApiScenarioExample;
 import com.citc.reporting.dao.mapper.primary.*;
-import com.citc.reporting.dao.mapper.secondary.*;
-import com.citc.reporting.reportingenum.ReportingEnum;
+import com.citc.reporting.dao.mapper.secondary.StatisticsTestPlanApiCaseExecuteMapper;
+import com.citc.reporting.dao.mapper.secondary.StatisticsTestPlanExecuteMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -65,27 +65,8 @@ public class TestPlanExecuteService {
     @Resource
     private StatisticsTestPlanExecuteMapper statisticsTestPlanExecuteMapper;
 
-
-    @Resource
-    private NetAfterStatisticsTestPlanApiCaseExecuteMapper netAfterStatisticsTestPlanApiCaseExecuteMapper;
-
-
-    @Resource
-    private NetCollectionStatisticsTestPlanApiCaseExecuteMapper netCollectionStatisticsTestPlanApiCaseExecuteMapper;
-
-    @Resource
-    private NetAfterStatisticsTestPlanExecuteMapper netAfterStatisticsTestPlanExecuteMapper;
-
-    @Resource
-    private NetCollectionStatisticsTestPlanExecuteMapper netCollectionStatisticsTestPlanExecuteMapper;
-
-    @Resource
-    private NetpdAfterStatisticsTestPlanApiCaseExecuteMapper netpdAfterStatisticsTestPlanApiCaseExecuteMapper;
-
     @Resource
     private StatisticsTestPlanApiCaseExecuteMapper statisticsTestPlanApiCaseExecuteMapper;
-
-    private final Long halfNextStatistics=1656604800000L;
 
     /**
      * 记录测试计划关联接口执行信息(包含关联场景中的接口)
@@ -163,49 +144,12 @@ public class TestPlanExecuteService {
                 }
             }
         }
+
         if (CollectionUtils.isNotEmpty(testPlanExecuteList) && CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)){
             segmentData.add(apidefinitionsize);
             apiCaseData.add(apiCaseDataList);
-            //还要保留一段时间，等那边sql写好了数据再取消掉
             statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
             statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-            switch (Objects.requireNonNull(ReportingEnum.getById(String.valueOf(organization.getTfsId())))) {
-                case NET_COLLECTION:
-                   if (execTime>halfNextStatistics){
-                       netAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                       netAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                   }else {
-                       netCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                       netCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                   }
-                    break;
-                case FIVE_COLLECTION:
-                    statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    break;
-                case NETPD_COLLECTION:
-                    statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    break;
-                case NETRD_WCOLLECTION:
-                    statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    break;
-                case SHRDC_COLLECTION:
-                    statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    break;
-                case WLCP_COLLECTION_TOB:
-                    statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    break;
-                case WLCP_COLLECTION_TOC:
-                    statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    break;
-                default:
-                    break;
-            }
         }
 
     }
@@ -382,8 +326,8 @@ public class TestPlanExecuteService {
 
 
     private void addTestPlanExecute(String apiId,List<StatisticsTestPlanExecute> testPlanExecuteList,
-                                   Organization organization,Workspace workspace, Project project,
-                                   TestPlan testPlan,String testPlanId,long execTime){
+                                    Organization organization,Workspace workspace, Project project,
+                                    TestPlan testPlan,String testPlanId,long execTime){
         StatisticsTestPlanExecute testPlanExecute = new StatisticsTestPlanExecute();
         if (organization!=null){
             testPlanExecute.setOrganizationId(organization.getId());
