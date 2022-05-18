@@ -14,8 +14,10 @@ import javax.annotation.Resource;
 public class SwaggerService {
     @Resource
     SwaggerReportMapper swaggerReportMapper;
+
     @Resource
     ApiSwaggerReportMapper apiSwaggerReportMapper;
+
     @Transactional(rollbackFor = Exception.class)
     public int insert(SwaggerReport swaggerReport){
         ApiSwaggerReport apiSwaggerReport= new ApiSwaggerReport();
