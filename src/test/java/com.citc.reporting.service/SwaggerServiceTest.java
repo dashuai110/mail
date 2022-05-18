@@ -30,7 +30,9 @@ public class SwaggerServiceTest {
         swaggerReport.setCountApi("10");
         Mockito.when(apiSwaggerReportMapper.insert(Mockito.any(ApiSwaggerReport.class))).thenReturn(1);
         Mockito.when(swaggerReportMapper.insert(swaggerReport)).thenReturn(1);
-        ReflectionTestUtils.invokeMethod(swaggerService,"insert",swaggerReport);
+//        ReflectionTestUtils.invokeMethod(swaggerService,"insert",swaggerReport);
+        swaggerService.insert(swaggerReport);
+
     }
 
 
