@@ -79,13 +79,84 @@ public class TestPlanExecuteService {
     @Resource
     private NetCollectionStatisticsTestPlanExecuteMapper netCollectionStatisticsTestPlanExecuteMapper;
 
+
+    @Resource
+    private WlcptocAfterStatisticsTestPlanApiCaseExecuteMapper wlcptocAfterStatisticsTestPlanApiCaseExecuteMapper;
+
+    @Resource
+    private WlcptocAfterStatisticsTestPlanExecuteMapper  wlcptocAfterStatisticsTestPlanExecuteMapper;
+
+    @Resource
+    private  WlcptocStatisticsTestPlanApiCaseExecuteMapper  wlcptocStatisticsTestPlanApiCaseExecuteMapper;
+
+    @Resource
+    private WlcptocStatisticsTestPlanExecuteMapper wlcptocStatisticsTestPlanExecuteMapper;
+
+
+    @Resource
+    private ShrdcAfterStatisticsTestPlanApiCaseExecuteMapper shrdcAfterStatisticsTestPlanApiCaseExecuteMapper;
+
+    @Resource
+    private ShrdcAfterStatisticsTestPlanExecuteMapper shrdcAfterStatisticsTestPlanExecuteMapper;
+
+    @Resource
+    private ShrdcCollectionStatisticsTestPlanApiCaseExecuteMapper shrdcCollectionStatisticsTestPlanApiCaseExecuteMapper;
+
+    @Resource
+    private ShrdcCollectionStatisticsTestPlanExecuteMapper shrdcCollectionStatisticsTestPlanExecuteMapper;
+
+    @Resource
+    private  NetpdwAfterStatisticsTestPlanApiCaseExecuteMapper   netpdwAfterStatisticsTestPlanApiCaseExecuteMapper;
+
+    @Resource
+    private  NetpdWcollectionStatisticsTestPlanApiCaseExecuteMapper   netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
+
+    @Resource
+    private NetrdWcollectionAfterStatisticsTestPlanExecuteMapper netrdWcollectionAfterStatisticsTestPlanExecuteMapper;
+
+    @Resource
+    private  NetrdWcollectionStatisticsTestPlanExecuteMapper   netrdWcollectionStatisticsTestPlanExecuteMapper;
+
+    @Resource
+    private  WlcptobAfterStatisticsTestPlanApiCaseExecuteMapper   wlcptobAfterStatisticsTestPlanApiCaseExecuteMapper;
+
+    @Resource
+    private  WlcptobAfterStatisticsTestPlanExecuteMapper   wlcptobAfterStatisticsTestPlanExecuteMapper;
+
+    @Resource
+    private  WlcptobStatisticsTestPlanApiCaseExecuteMapper   wlcptobStatisticsTestPlanApiCaseExecuteMapper;
+
+    @Resource
+    private  WlcptobStatisticsTestPlanExecuteMapper   wlcptobStatisticsTestPlanExecuteMapper;
+
     @Resource
     private NetpdAfterStatisticsTestPlanApiCaseExecuteMapper netpdAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
+    private  NetpdAfterStatisticsTestPlanExecuteMapper netpdAfterStatisticsTestPlanExecuteMapper;
+
+    @Resource
+    private  NetpdCollectionStatisticsTestPlanApiCaseExecuteMapper netpdCollectionStatisticsTestPlanApiCaseExecuteMapper;
+
+    @Resource
+    private  NetpdCollectionStatisticsTestPlanExecuteMapper  netpdCollectionStatisticsTestPlanExecuteMapper;
+
+    @Resource
+    private  FiveAfterStatisticsTestPlanApiCaseExecuteMapper  fiveAfterStatisticsTestPlanApiCaseExecuteMapper;
+
+    @Resource
+    private FiveAfterStatisticsTestPlanExecuteMapper  fiveAfterStatisticsTestPlanExecuteMapper;
+
+    @Resource
+    private   FiveCollectionStatisticsTestPlanApiCaseExecuteMapper  fiveCollectionStatisticsTestPlanApiCaseExecuteMapper;
+    
+    @Resource
+    private  FiveCollectionStatisticsTestPlanExecuteMapper  fiveCollectionStatisticsTestPlanExecuteMapper;
+
+    @Resource
     private StatisticsTestPlanApiCaseExecuteMapper statisticsTestPlanApiCaseExecuteMapper;
 
-    private final Long halfNextStatistics=1656604800000L;
+    private final Long HALF_NEXT_STATISTIC=1656604800000L;
 
     /**
      * 记录测试计划关联接口执行信息(包含关联场景中的接口)
@@ -169,42 +240,8 @@ public class TestPlanExecuteService {
             //还要保留一段时间，等那边sql写好了数据再取消掉
             statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
             statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-            switch (Objects.requireNonNull(ReportingEnum.getById(String.valueOf(organization.getTfsId())))) {
-                case NET_COLLECTION:
-                   if (execTime>halfNextStatistics){
-                       netAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                       netAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                   }else {
-                       netCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                       netCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                   }
-                    break;
-                case FIVE_COLLECTION:
-                    statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    break;
-                case NETPD_COLLECTION:
-                    statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    break;
-                case NETRD_WCOLLECTION:
-                    statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    break;
-                case SHRDC_COLLECTION:
-                    statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    break;
-                case WLCP_COLLECTION_TOB:
-                    statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    break;
-                case WLCP_COLLECTION_TOC:
-                    statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    break;
-                default:
-                    break;
+            if (StringUtils.isNotEmpty(organization.getTfsId()+"")){
+                switchCollectionName(String.valueOf(organization.getTfsId()),execTime,testPlanExecuteList,testPlanApiCaseExecuteList);
             }
         }
 
@@ -382,8 +419,8 @@ public class TestPlanExecuteService {
 
 
     private void addTestPlanExecute(String apiId,List<StatisticsTestPlanExecute> testPlanExecuteList,
-                                   Organization organization,Workspace workspace, Project project,
-                                   TestPlan testPlan,String testPlanId,long execTime){
+                                    Organization organization,Workspace workspace, Project project,
+                                    TestPlan testPlan,String testPlanId,long execTime){
         StatisticsTestPlanExecute testPlanExecute = new StatisticsTestPlanExecute();
         if (organization!=null){
             testPlanExecute.setOrganizationId(organization.getId());
@@ -427,5 +464,75 @@ public class TestPlanExecuteService {
         testPlanApiCaseExecute.setId(UUID.randomUUID().toString());
         testPlanApiCaseExecute.setExecTime(execTime);
         testPlanApiCaseExecutes.add(testPlanApiCaseExecute);
+    }
+
+    private void switchCollectionName(String tfsId,Long execTime, List<StatisticsTestPlanExecute> testPlanExecuteList,List<StatisticsTestPlanApiCaseExecute> testPlanApiCaseExecuteList){
+        switch (Objects.requireNonNull(ReportingEnum.getById(String.valueOf(tfsId)))) {
+            case NET_COLLECTION:
+                if (execTime>HALF_NEXT_STATISTIC){
+                    netAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    netAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                }else {
+                    netCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    netCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                }
+                break;
+            case FIVE_COLLECTION:
+                if (execTime>HALF_NEXT_STATISTIC){
+                    fiveAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    fiveAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                }else {
+                    fiveCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    fiveCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                }
+                break;
+            case NETPD_COLLECTION:
+                if (execTime>HALF_NEXT_STATISTIC){
+                    netpdAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    netpdAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                }else {
+                    netpdCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    netpdCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                }
+                break;
+            case NETRD_WCOLLECTION:
+                if (execTime>HALF_NEXT_STATISTIC){
+                    netrdWcollectionAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    netpdwAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                }else {
+                    netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    netrdWcollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                }
+                break;
+            case SHRDC_COLLECTION:
+                if (execTime>HALF_NEXT_STATISTIC){
+                    shrdcAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    shrdcAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                }else {
+                    shrdcCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    shrdcCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                }
+                break;
+            case WLCP_COLLECTION_TOB:
+                if (execTime>HALF_NEXT_STATISTIC){
+                    wlcptobAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    wlcptobAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                }else {
+                    wlcptobStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    wlcptobStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                }
+                break;
+            case WLCP_COLLECTION_TOC:
+                if (execTime>HALF_NEXT_STATISTIC){
+                    wlcptocAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    wlcptocAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                }else {
+                    wlcptocStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    wlcptocStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                }
+                break;
+            default:
+                break;
+        }
     }
 }
