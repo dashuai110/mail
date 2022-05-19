@@ -32,7 +32,7 @@ public class StatisticTablesService {
     @Resource
     StatisticsProjectInfoMapper statisticsProjectInfoMapper;
 
-    //todo 按照给的Sql查询数据大的话很慢，是否用异步线程池查询或者优化表
+
     public ApiOldDynamicAgilePlanDto selcetTables(String startTime, String endTime, List<String> projectIds) {
         ApiOldDynamicAgilePlanDto apiOldDynamicAgilePlanDto = new ApiOldDynamicAgilePlanDto();
         List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = statisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
@@ -41,31 +41,36 @@ public class StatisticTablesService {
         List<StatisticsProjectInfo> statisticsProjectInfos = statisticsProjectInfoMapper.listByProjectds(projectIds);
         log.info("查询的值" + statisticsProjectInfos.toString());
         List<ApiCountId> apiCountIds = apiCountIdMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
+        //组装执行用例数
         if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutes)) {
             apiOldDynamicAgilePlanDto.setApiCaseNum(String.valueOf(statisticsTestPlanApiCaseExecutes.size()));
         }
+        //组长测试用例数
         if (CollectionUtils.isNotEmpty(apiCaseCountIds)) {
-            List<ApiCaseCountId> removeNullApiCaseId= apiCaseCountIds.stream().filter(item ->item.getApiCaseId() != null).collect(Collectors.toList());
+            List<ApiCaseCountId> removeNullApiCaseId = apiCaseCountIds.stream().filter(item -> item.getApiCaseId() != null).collect(Collectors.toList());
             List<ApiCaseCountId> apiCaseCountIdsDisinct = removeNullApiCaseId
                     .stream()
                     .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
                             new TreeSet<>(Comparator.comparing(ApiCaseCountId::getApiCaseId))), ArrayList::new));
             apiOldDynamicAgilePlanDto.setApiAllCaseNum(String.valueOf(apiCaseCountIdsDisinct.size()));
         }
+        //组装执行接口数
         if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteList)) {
             apiOldDynamicAgilePlanDto.setApiNum(String.valueOf(statisticsTestPlanExecuteList.size()));
         }
+        //组装接口数
         if (CollectionUtils.isNotEmpty(apiCountIds)) {
-            List<ApiCountId> removeNullApiId= apiCountIds.stream().filter(item ->item.getApiId() != null).collect(Collectors.toList());
+            List<ApiCountId> removeNullApiId = apiCountIds.stream().filter(item -> item.getApiId() != null).collect(Collectors.toList());
             List<ApiCountId> apiCountIdListDisinct = removeNullApiId
                     .stream()
                     .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
                             new TreeSet<>(Comparator.comparing(ApiCountId::getApiId))), ArrayList::new));
             apiOldDynamicAgilePlanDto.setApiAllNum(String.valueOf(apiCountIdListDisinct.size()));
         }
+        //组装场景，测试计划数
         if (CollectionUtils.isNotEmpty(statisticsProjectInfos)) {
-            List<StatisticsProjectInfo> removeNullScenario= statisticsProjectInfos.stream().filter(item ->item.getScenarioNum() != null).collect(Collectors.toList());
-            List<StatisticsProjectInfo> removeNullTestPlan= removeNullScenario.stream().filter(item ->item.getTestPlanNum() != null).collect(Collectors.toList());
+            List<StatisticsProjectInfo> removeNullScenario = statisticsProjectInfos.stream().filter(item -> item.getScenarioNum() != null).collect(Collectors.toList());
+            List<StatisticsProjectInfo> removeNullTestPlan = removeNullScenario.stream().filter(item -> item.getTestPlanNum() != null).collect(Collectors.toList());
             apiOldDynamicAgilePlanDto.setScenarioNum(String.valueOf(removeNullTestPlan.stream().mapToLong(StatisticsProjectInfo::getScenarioNum).sum()));
             apiOldDynamicAgilePlanDto.setTestPlanNum(String.valueOf(removeNullTestPlan.stream().mapToLong(StatisticsProjectInfo::getTestPlanNum).sum()));
         }
