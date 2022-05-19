@@ -36,8 +36,11 @@ public class StatisticTablesService {
     public ApiOldDynamicAgilePlanDto selcetTables(String startTime, String endTime, List<String> projectIds) {
         ApiOldDynamicAgilePlanDto apiOldDynamicAgilePlanDto = new ApiOldDynamicAgilePlanDto();
         List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = statisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
+        log.info("查询的值 接口用例执行查询" );
         List<ApiCaseCountId> apiCaseCountIds = apiCaseCountIdMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
+        log.info("查询的值 接口值" );
         List<StatisticsTestPlanExecute> statisticsTestPlanExecuteList = statisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
+        log.info("查询的值 接口执行" );
         List<StatisticsProjectInfo> statisticsProjectInfos = statisticsProjectInfoMapper.listByProjectds(projectIds);
         log.info("查询的值" + statisticsProjectInfos.toString());
         List<ApiCountId> apiCountIds = apiCountIdMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
