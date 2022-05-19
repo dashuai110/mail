@@ -29,5 +29,5 @@ public interface StatisticsProjectInfoMapper {
     int updateByPrimaryKey(StatisticsProjectInfo record);
 
     void bathInsertStatisticsProjectInfo(@Param("statisticsProjectInfoList") List<StatisticsProjectInfo> statisticsProjectInfoList);
-
+    List<StatisticsProjectInfo>  listByProjectds(@Param("projectIds")List<String> projectIds);
 }

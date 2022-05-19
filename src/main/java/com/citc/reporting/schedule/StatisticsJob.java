@@ -53,7 +53,8 @@ public class StatisticsJob {
      * 每10分钟一次运行
      */
 
-    @Scheduled(cron = "30 0/10 * * * ?")
+//    @Scheduled(cron = "0 0 0/2 * * ?")
+    @Scheduled(cron = "0 0/3 * * * ?")
     public void statisticsApiInfo() {
         log.info("-----------每日统计-接口信息开始--------------");
         try {
@@ -69,7 +70,8 @@ public class StatisticsJob {
      * 每3分钟一次运行
      */
 
-    @Scheduled(cron = "0 0/15 * * * ?")
+//    @Scheduled(cron = "0 0/15 * * * ?")
+    @Scheduled(cron = "0 0/3 * * * ?")
     public void statisticsApiCaseInfo() {
         log.info("-----------每日统计-接口用例信息开始--------------");
         try {
@@ -85,7 +87,7 @@ public class StatisticsJob {
      * 每10分钟一次运行
      */
 
-//    @Scheduled(cron = "30 0/30 * * * ?")
+    @Scheduled(cron = "30 0/30 * * * ?")
     public void statisticsApidefinitionInfo() {
         log.info("-----------每日统计-接口swagger导入信息开始--------------");
         try {
@@ -117,7 +119,7 @@ public class StatisticsJob {
      * 每日统计-测试计划执行信息
      * 每日 01:20:00 运行
      */
-//    @Scheduled(cron = "0 0 20 27 8 ?")
+    @Scheduled(cron = "0 0 20 27 8 ?")
     public void statisticsTestPlanResetting() {
         log.info("-----------每日统计-测试计划执行信息开始--------------");
         try {
@@ -131,7 +133,7 @@ public class StatisticsJob {
     /**
      * 统计-测试计划执行接口用例信息
      */
-//    @Scheduled(cron = "0 12 18 22 4 ?")
+    @Scheduled(cron = "0 12 18 22 4 ?")
     public void statisticsTestPlanHistoryApiCase() {
         log.info("-----------统计-测试计划执行接口用例信息开始--------------");
         try {

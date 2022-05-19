@@ -326,8 +326,8 @@ public class TestPlanExecuteService {
 
 
     private void addTestPlanExecute(String apiId,List<StatisticsTestPlanExecute> testPlanExecuteList,
-                                   Organization organization,Workspace workspace, Project project,
-                                   TestPlan testPlan,String testPlanId,long execTime){
+                                    Organization organization,Workspace workspace, Project project,
+                                    TestPlan testPlan,String testPlanId,long execTime){
         StatisticsTestPlanExecute testPlanExecute = new StatisticsTestPlanExecute();
         if (organization!=null){
             testPlanExecute.setOrganizationId(organization.getId());

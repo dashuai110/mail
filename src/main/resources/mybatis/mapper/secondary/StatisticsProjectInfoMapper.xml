@@ -97,6 +97,15 @@
       order by ${orderByClause}
     </if>
   </select>
+
+  <select id="listByProjectds" resultMap="BaseResultMap">
+    select  t1.id, t1.organization_name, t1.project_name, t1.organization_id, t1.project_id, t1.test_case_num, t1.api_case_num, t1.scenario_num, t1.test_plan_num, t1.load_test_num, t1.api_definition_num, t1.coverage_rage, t1.tfs_project_name, t1.tfs_collection_name, t1.tfs_project_id, t1.uncoverage_count, t1.coverage_count
+      from  tfs_test_associated f1 left join statistics_project_info t1 on f1.project_id=t1.project_id where t1.project_id in
+    <foreach collection="projectIds" item="projectId" separator="," open="(" close=")">
+      #{projectId}
+    </foreach>
+  </select>
+
   <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
     select 
     <include refid="Base_Column_List" />

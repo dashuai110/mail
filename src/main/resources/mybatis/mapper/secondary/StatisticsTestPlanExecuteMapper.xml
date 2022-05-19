@@ -95,6 +95,22 @@
     from statistics_test_plan_execute
     where id = #{id,jdbcType=VARCHAR}
   </select>
+
+  <select id="selectByTime" resultMap="BaseResultMap">
+    select DISTINCT api_id from statistics_test_plan_execute where project_id in
+    <foreach collection="projectIds" item="projectId" separator="," open="(" close=")">
+      #{projectId}
+    </foreach>
+    and exec_time BETWEEN #{startTime,jdbcType=BIGINT} and #{endTime,jdbcType=BIGINT}
+  </select>
+
+  <select id="listApids" resultMap="BaseResultMap">
+    select id from statistics_test_plan_execute where api_id not in
+    <foreach collection="apiIds" item="apiId" separator="," open="(" close=")">
+      #{apiId}
+    </foreach>
+  </select>
+
   <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
     delete from statistics_test_plan_execute
     where id = #{id,jdbcType=VARCHAR}
