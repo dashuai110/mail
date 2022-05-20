@@ -88,6 +88,10 @@ public class StatisticTablesService {
     private NetrdWcollectionStatisticsTestPlanExecuteMapper netrdWcollectionStatisticsTestPlanExecuteMapper;
 
     @Resource
+    private NetrdwAfterStatisticsTestPlanApiCaseExecuteMapper  netrdwAfterStatisticsTestPlanApiCaseExecuteMapper;
+    @Resource
+    private   NetrdWcollectionStatisticsTestPlanApiCaseExecuteMapper netrdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
+    @Resource
     private WlcptobAfterStatisticsTestPlanApiCaseExecuteMapper wlcptobAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
@@ -260,7 +264,7 @@ public class StatisticTablesService {
                 break;
             case NETRD_WCOLLECTION:
                 if (Long.valueOf(startTime) > HALF_NEXT_STATISTIC) {
-                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = netpdwAfterStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
+                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = netrdwAfterStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecuteList = netrdWcollectionAfterStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
                     log.info("查询的值" + statisticsProjectInfos.toString());
                     apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutes, apiCaseCountIds, statisticsTestPlanExecuteList, statisticsProjectInfos, apiCountIds);
@@ -268,7 +272,7 @@ public class StatisticTablesService {
                 } else if (Long.valueOf(endTime) > HALF_NEXT_STATISTIC && Long.valueOf(startTime) < HALF_NEXT_STATISTIC) {
                     List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = netpdwAfterStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, HALF_NEXT_STATISTIC, Long.valueOf(endTime)).parallelStream().collect(toList());
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecuteList = netrdWcollectionAfterStatisticsTestPlanExecuteMapper.selectByTime(projectIds, HALF_NEXT_STATISTIC, Long.valueOf(endTime)).parallelStream().collect(toList());
-                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesBefore = netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
+                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesBefore = netrdWcollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBefore = netrdWcollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                     statisticsTestPlanApiCaseExecutes.addAll(statisticsTestPlanApiCaseExecutesBefore);
                     statisticsTestPlanExecuteList.addAll(statisticsTestPlanExecuteListBefore);
