@@ -181,18 +181,7 @@ public class StatisticTablesService {
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBefore = netCollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                     statisticsTestPlanApiCaseExecutes.addAll(statisticsTestPlanApiCaseExecutesBefore);
                     statisticsTestPlanExecuteList.addAll(statisticsTestPlanExecuteListBefore);
-                    List<StatisticsTestPlanExecute> removeListApi = statisticsTestPlanExecuteList.stream().filter(item -> item.getApiId() != null).collect(toList());
-                    List<StatisticsTestPlanApiCaseExecute> removeList = statisticsTestPlanApiCaseExecutes.stream().filter(item -> item.getApiCaseId() != null).collect(toList());
-                    List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListDistinct = removeListApi
-                            .stream()
-                            .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
-                                    new TreeSet<>(Comparator.comparing(StatisticsTestPlanExecute::getApiId))), ArrayList::new));
-                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesDistinct = removeList
-                            .stream()
-                            .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
-                                    new TreeSet<>(Comparator.comparing(StatisticsTestPlanApiCaseExecute::getApiCaseId))), ArrayList::new));
-
-                    apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutesDistinct, apiCaseCountIds, statisticsTestPlanExecuteListDistinct, statisticsProjectInfos, apiCountIds);
+                    apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutes, apiCaseCountIds, statisticsTestPlanExecuteList, statisticsProjectInfos, apiCountIds);
                 } else {
                     List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = netCollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecuteList = netCollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
@@ -212,18 +201,7 @@ public class StatisticTablesService {
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBefore = fiveCollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                     statisticsTestPlanApiCaseExecutes.addAll(statisticsTestPlanApiCaseExecutesBefore);
                     statisticsTestPlanExecuteList.addAll(statisticsTestPlanExecuteListBefore);
-                    List<StatisticsTestPlanExecute> removeListApi = statisticsTestPlanExecuteList.stream().filter(item -> item.getApiId() != null).collect(toList());
-                    List<StatisticsTestPlanApiCaseExecute> removeList = statisticsTestPlanApiCaseExecutes.stream().filter(item -> item.getApiCaseId() != null).collect(toList());
-                    List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListDistinct = removeListApi
-                            .stream()
-                            .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
-                                    new TreeSet<>(Comparator.comparing(StatisticsTestPlanExecute::getApiId))), ArrayList::new));
-                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesDistinct = removeList
-                            .stream()
-                            .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
-                                    new TreeSet<>(Comparator.comparing(StatisticsTestPlanApiCaseExecute::getApiCaseId))), ArrayList::new));
-
-                    apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutesDistinct, apiCaseCountIds, statisticsTestPlanExecuteListDistinct, statisticsProjectInfos, apiCountIds);
+                    apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutes, apiCaseCountIds, statisticsTestPlanExecuteList, statisticsProjectInfos, apiCountIds);
                 } else {
                     List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = fiveCollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecuteList = fiveCollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
@@ -243,18 +221,7 @@ public class StatisticTablesService {
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBefore = netpdCollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                     statisticsTestPlanApiCaseExecutes.addAll(statisticsTestPlanApiCaseExecutesBefore);
                     statisticsTestPlanExecuteList.addAll(statisticsTestPlanExecuteListBefore);
-                    List<StatisticsTestPlanExecute> removeListApi = statisticsTestPlanExecuteList.stream().filter(item -> item.getApiId() != null).collect(toList());
-                    List<StatisticsTestPlanApiCaseExecute> removeList = statisticsTestPlanApiCaseExecutes.stream().filter(item -> item.getApiCaseId() != null).collect(toList());
-                    List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListDistinct = removeListApi
-                            .stream()
-                            .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
-                                    new TreeSet<>(Comparator.comparing(StatisticsTestPlanExecute::getApiId))), ArrayList::new));
-                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesDistinct = removeList
-                            .stream()
-                            .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
-                                    new TreeSet<>(Comparator.comparing(StatisticsTestPlanApiCaseExecute::getApiCaseId))), ArrayList::new));
-
-                    apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutesDistinct, apiCaseCountIds, statisticsTestPlanExecuteListDistinct, statisticsProjectInfos, apiCountIds);
+                    apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutes, apiCaseCountIds, statisticsTestPlanExecuteList, statisticsProjectInfos, apiCountIds);
 
                 } else {
                     List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = netpdCollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
@@ -276,18 +243,7 @@ public class StatisticTablesService {
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBefore = netrdWcollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                     statisticsTestPlanApiCaseExecutes.addAll(statisticsTestPlanApiCaseExecutesBefore);
                     statisticsTestPlanExecuteList.addAll(statisticsTestPlanExecuteListBefore);
-                    List<StatisticsTestPlanExecute> removeListApi = statisticsTestPlanExecuteList.stream().filter(item -> item.getApiId() != null).collect(toList());
-                    List<StatisticsTestPlanApiCaseExecute> removeList = statisticsTestPlanApiCaseExecutes.stream().filter(item -> item.getApiCaseId() != null).collect(toList());
-                    List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListDistinct = removeListApi
-                            .stream()
-                            .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
-                                    new TreeSet<>(Comparator.comparing(StatisticsTestPlanExecute::getApiId))), ArrayList::new));
-                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesDistinct = removeList
-                            .stream()
-                            .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
-                                    new TreeSet<>(Comparator.comparing(StatisticsTestPlanApiCaseExecute::getApiCaseId))), ArrayList::new));
-
-                    apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutesDistinct, apiCaseCountIds, statisticsTestPlanExecuteListDistinct, statisticsProjectInfos, apiCountIds);
+                    apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutes, apiCaseCountIds, statisticsTestPlanExecuteList, statisticsProjectInfos, apiCountIds);
 
                 } else {
                     List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
@@ -400,9 +356,26 @@ public class StatisticTablesService {
     }
 
 
-//    public ApiOldDynamicAgilePlanDto buidMapper(String beforeMapper,String afterMapper,String startTime, String endTime,List<String> projectIds){
-//
-//    }
+
+  public void buildFactoryApiDynamic(List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes,List<StatisticsTestPlanExecute> statisticsTestPlanExecuteList,  List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesBefore ,  List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBefore  ){
+      List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListDataBefore = statisticsTestPlanExecuteListBefore.stream().filter(item -> item.getApiId() != null).collect(toList());
+      List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesDataBefore = statisticsTestPlanApiCaseExecutesBefore.stream().filter(item -> item.getApiCaseId() != null).collect(toList());
+      List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListData = statisticsTestPlanExecuteList.stream().filter(item -> item.getApiId() != null).collect(toList());
+      List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesData = statisticsTestPlanApiCaseExecutes.stream().filter(item -> item.getApiCaseId() != null).collect(toList());
+      statisticsTestPlanApiCaseExecutesData.addAll(statisticsTestPlanApiCaseExecutesDataBefore);
+      statisticsTestPlanExecuteListData.addAll(statisticsTestPlanExecuteListDataBefore);
+      List<StatisticsTestPlanExecute> removeListApi = statisticsTestPlanExecuteListData.stream().filter(item -> item.getApiId() != null).collect(toList());
+      List<StatisticsTestPlanApiCaseExecute> removeList = statisticsTestPlanApiCaseExecutes.stream().filter(item -> item.getApiCaseId() != null).collect(toList());
+      List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListDistinct = removeListApi
+              .stream()
+              .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
+                      new TreeSet<>(Comparator.comparing(StatisticsTestPlanExecute::getApiId))), ArrayList::new));
+      List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesDistinct = removeList
+              .stream()
+              .collect(Collectors.collectingAndThen(Collectors.toCollection(() ->
+                      new TreeSet<>(Comparator.comparing(StatisticsTestPlanApiCaseExecute::getApiCaseId))), ArrayList::new));
+
+  }
 
 
     private ApiOldDynamicAgilePlanDto buildData(List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes, List<ApiCaseCountId> apiCaseCountIds, List<StatisticsTestPlanExecute> statisticsTestPlanExecuteList, List<StatisticsProjectInfo> statisticsProjectInfos, List<ApiCountId> apiCountIds) {
