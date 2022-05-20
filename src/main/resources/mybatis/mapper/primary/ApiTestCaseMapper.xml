@@ -248,6 +248,14 @@
     where t1.project_id = #{projectId}
   </select>
 
+
+  <select id="countProtocolByAll" resultMap="BaseResultMap">
+        SELECT * FROM api_test_case testCase
+        INNER JOIN  api_definition apiDef ON testCase.api_definition_id = apiDef.id
+        WHERE apiDef.status != "Trash"
+    </select>
+
+
   <update id="updateByExampleSelective" parameterType="map">
     update api_test_case
     <set>
