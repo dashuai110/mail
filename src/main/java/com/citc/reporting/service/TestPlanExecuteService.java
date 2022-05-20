@@ -20,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.Resource;
 import java.util.*;
 import java.util.stream.Collectors;
+
 @Slf4j
 @Service
 @Transactional(rollbackFor = Exception.class)
@@ -30,7 +31,7 @@ public class TestPlanExecuteService {
     @Resource
     private WorkspaceMapper workspaceMapper;
     @Resource
-    private  TestCaseAutomationRelevanceMapper testCaseAutomationRelevanceMapper;
+    private TestCaseAutomationRelevanceMapper testCaseAutomationRelevanceMapper;
     @Resource
     private OrganizationMapper organizationMapper;
 
@@ -84,10 +85,10 @@ public class TestPlanExecuteService {
     private WlcptocAfterStatisticsTestPlanApiCaseExecuteMapper wlcptocAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private WlcptocAfterStatisticsTestPlanExecuteMapper  wlcptocAfterStatisticsTestPlanExecuteMapper;
+    private WlcptocAfterStatisticsTestPlanExecuteMapper wlcptocAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private  WlcptocStatisticsTestPlanApiCaseExecuteMapper  wlcptocStatisticsTestPlanApiCaseExecuteMapper;
+    private WlcptocStatisticsTestPlanApiCaseExecuteMapper wlcptocStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
     private WlcptocStatisticsTestPlanExecuteMapper wlcptocStatisticsTestPlanExecuteMapper;
@@ -106,60 +107,61 @@ public class TestPlanExecuteService {
     private ShrdcCollectionStatisticsTestPlanExecuteMapper shrdcCollectionStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private  NetpdwAfterStatisticsTestPlanApiCaseExecuteMapper   netpdwAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private NetpdwAfterStatisticsTestPlanApiCaseExecuteMapper netpdwAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private  NetpdWcollectionStatisticsTestPlanApiCaseExecuteMapper   netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private NetpdWcollectionStatisticsTestPlanApiCaseExecuteMapper netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
     private NetrdWcollectionAfterStatisticsTestPlanExecuteMapper netrdWcollectionAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private  NetrdWcollectionStatisticsTestPlanExecuteMapper   netrdWcollectionStatisticsTestPlanExecuteMapper;
+    private NetrdWcollectionStatisticsTestPlanExecuteMapper netrdWcollectionStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private  WlcptobAfterStatisticsTestPlanApiCaseExecuteMapper   wlcptobAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private WlcptobAfterStatisticsTestPlanApiCaseExecuteMapper wlcptobAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private  WlcptobAfterStatisticsTestPlanExecuteMapper   wlcptobAfterStatisticsTestPlanExecuteMapper;
+    private WlcptobAfterStatisticsTestPlanExecuteMapper wlcptobAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private  WlcptobStatisticsTestPlanApiCaseExecuteMapper   wlcptobStatisticsTestPlanApiCaseExecuteMapper;
+    private WlcptobStatisticsTestPlanApiCaseExecuteMapper wlcptobStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private  WlcptobStatisticsTestPlanExecuteMapper   wlcptobStatisticsTestPlanExecuteMapper;
+    private WlcptobStatisticsTestPlanExecuteMapper wlcptobStatisticsTestPlanExecuteMapper;
 
     @Resource
     private NetpdAfterStatisticsTestPlanApiCaseExecuteMapper netpdAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private  NetpdAfterStatisticsTestPlanExecuteMapper netpdAfterStatisticsTestPlanExecuteMapper;
+    private NetpdAfterStatisticsTestPlanExecuteMapper netpdAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private  NetpdCollectionStatisticsTestPlanApiCaseExecuteMapper netpdCollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private NetpdCollectionStatisticsTestPlanApiCaseExecuteMapper netpdCollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private  NetpdCollectionStatisticsTestPlanExecuteMapper  netpdCollectionStatisticsTestPlanExecuteMapper;
+    private NetpdCollectionStatisticsTestPlanExecuteMapper netpdCollectionStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private  FiveAfterStatisticsTestPlanApiCaseExecuteMapper  fiveAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private FiveAfterStatisticsTestPlanApiCaseExecuteMapper fiveAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private FiveAfterStatisticsTestPlanExecuteMapper  fiveAfterStatisticsTestPlanExecuteMapper;
+    private FiveAfterStatisticsTestPlanExecuteMapper fiveAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private   FiveCollectionStatisticsTestPlanApiCaseExecuteMapper  fiveCollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private FiveCollectionStatisticsTestPlanApiCaseExecuteMapper fiveCollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private  FiveCollectionStatisticsTestPlanExecuteMapper  fiveCollectionStatisticsTestPlanExecuteMapper;
+    private FiveCollectionStatisticsTestPlanExecuteMapper fiveCollectionStatisticsTestPlanExecuteMapper;
 
     @Resource
     private StatisticsTestPlanApiCaseExecuteMapper statisticsTestPlanApiCaseExecuteMapper;
 
-    private final Long HALF_NEXT_STATISTIC=1656604800000L;
+    private final Long HALF_NEXT_STATISTIC = 1656604800000L;
 
     /**
      * 记录测试计划关联接口执行信息(包含关联场景中的接口)
+     *
      * @param testPlanId
      */
 
@@ -169,15 +171,15 @@ public class TestPlanExecuteService {
         //获取该测试计划对应的组织、工作空间、项目信息
         TestPlan testPlan = testPlanMapper.selectByPrimaryKey(testPlanId);
         Workspace workspace = null;
-        if (StringUtils.isNotEmpty(testPlan.getWorkspaceId())){
+        if (StringUtils.isNotEmpty(testPlan.getWorkspaceId())) {
             workspace = workspaceMapper.selectByPrimaryKey(testPlan.getWorkspaceId());
         }
         Organization organization = null;
-        if (workspace!=null){
+        if (workspace != null) {
             organization = organizationMapper.selectByPrimaryKey(workspace.getOrganizationId());
         }
         Project project = null;
-        if (StringUtils.isNotEmpty(testPlan.getProjectId())){
+        if (StringUtils.isNotEmpty(testPlan.getProjectId())) {
             project = projectMapper.selectByPrimaryKey(testPlan.getProjectId());
         }
 
@@ -189,21 +191,21 @@ public class TestPlanExecuteService {
         TestPlanApiCaseExample testPlanApiCaseExample = new TestPlanApiCaseExample();
         testPlanApiCaseExample.createCriteria().andTestPlanIdEqualTo(testPlanId);
         List<TestPlanApiCase> testPlanApiCases = testPlanApiCaseMapper.selectByExample(testPlanApiCaseExample);
-        if (CollectionUtils.isNotEmpty(testPlanApiCases)){
+        if (CollectionUtils.isNotEmpty(testPlanApiCases)) {
             for (TestPlanApiCase testPlanApiCase : testPlanApiCases) {
                 ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
                 apiTestCaseExample.createCriteria().andIdEqualTo(testPlanApiCase.getApiCaseId());
                 List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(apiTestCaseExample);
-                if (CollectionUtils.isNotEmpty(apiTestCases)){
+                if (CollectionUtils.isNotEmpty(apiTestCases)) {
                     for (ApiTestCase apiTestCase : apiTestCases) {
                         apiCaseDataList.add(apiTestCase.getId());
                     }
-                    ApiDefinition apiDefinition= apiDefinitionMapper.selectByPrimaryKey(apiTestCases.get(0).getApiDefinitionId());
-                    if (apiDefinition!=null){
+                    ApiDefinition apiDefinition = apiDefinitionMapper.selectByPrimaryKey(apiTestCases.get(0).getApiDefinitionId());
+                    if (apiDefinition != null) {
                         apidefinitionsize.add(apiDefinition.getId());
                     }
-                    addTestPlanExecute(apiTestCases.get(0).getApiDefinitionId(),testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
-                    addTestPlanApiCaseExecute(apiTestCases.get(0).getId(),testPlanApiCaseExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
+                    addTestPlanExecute(apiTestCases.get(0).getApiDefinitionId(), testPlanExecuteList, organization, workspace, project, testPlan, testPlanId, execTime);
+                    addTestPlanApiCaseExecute(apiTestCases.get(0).getId(), testPlanApiCaseExecuteList, organization, workspace, project, testPlan, testPlanId, execTime);
                 }
             }
         }
@@ -212,10 +214,10 @@ public class TestPlanExecuteService {
         TestPlanApiScenarioExample testPlanApiScenarioExample = new TestPlanApiScenarioExample();
         testPlanApiScenarioExample.createCriteria().andTestPlanIdEqualTo(testPlanId);
         List<TestPlanApiScenario> testPlanApiScenarios = testPlanApiScenarioMapper.selectByExample(testPlanApiScenarioExample);
-        if (CollectionUtils.isNotEmpty(testPlanApiScenarios)){
+        if (CollectionUtils.isNotEmpty(testPlanApiScenarios)) {
             for (TestPlanApiScenario testPlanApiScenario : testPlanApiScenarios) {
                 ApiScenario apiScenario = apiScenarioMapper.selectByPrimaryKey(testPlanApiScenario.getApiScenarioId());
-                if (apiScenario == null){
+                if (apiScenario == null) {
                     continue;
                 }
                 //获取场景中关联的api或case或scenario
@@ -228,30 +230,30 @@ public class TestPlanExecuteService {
                     }
                     //获取到场景关联的每个步骤
                     for (Object jsonObject : elements) {
-                        getDefinitionApiInfo((JSONObject) jsonObject,testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime,apidefinitionsize,apiCaseDataList,testPlanApiCaseExecuteList);
+                        getDefinitionApiInfo((JSONObject) jsonObject, testPlanExecuteList, organization, workspace, project, testPlan, testPlanId, execTime, apidefinitionsize, apiCaseDataList, testPlanApiCaseExecuteList);
                     }
 
                 }
             }
         }
-        if (CollectionUtils.isNotEmpty(testPlanExecuteList) && CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)){
+        if (CollectionUtils.isNotEmpty(testPlanExecuteList) && CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
             segmentData.add(apidefinitionsize);
             apiCaseData.add(apiCaseDataList);
             //还要保留一段时间，等那边sql写好了数据再取消掉
             statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
             statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-            if (StringUtils.isNotEmpty(organization.getTfsId()+"")){
-                switchCollectionName(String.valueOf(organization.getTfsId()),execTime,testPlanExecuteList,testPlanApiCaseExecuteList);
+            if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
+                switchCollectionName(String.valueOf(organization.getTfsId()), execTime, testPlanExecuteList, testPlanApiCaseExecuteList);
             }
         }
 
     }
 
     //测试计划动态查询入库
-    public void saveDynamicAgile(String testPlanId ){
+    public void saveDynamicAgile(String testPlanId) {
         try {
             //生成执行时间
-            log.info("对应的是否存在接口id"+testPlanId+"执行的时间戳"+System.currentTimeMillis());
+            log.info("对应的是否存在接口id" + testPlanId + "执行的时间戳" + System.currentTimeMillis());
             long execTime = System.currentTimeMillis();
             //获取该测试计划对应的组织、工作空间、项目信息 从backend端发送来的id肯定是complete
             TestPlan testPlan = testPlanMapper.selectByPrimaryKey(testPlanId);
@@ -260,74 +262,74 @@ public class TestPlanExecuteService {
             List<TestPlanApiScenario> testPlanApiScenarios = testPlanApiScenarioMapper.selectByExample(testPlanApiScenarioExample);
             //统计测试计划关联接口
             List<String> testPlanExecuteList;
-            List<TestCaseAutomationRelevance> TestCaseAutomationRelevancelist=new ArrayList<>();
+            List<TestCaseAutomationRelevance> TestCaseAutomationRelevancelist = new ArrayList<>();
             List<TestCaseRelevance> testCaseRelevanceList = new ArrayList<>();
-            ApiDynamicAgileExample example=new ApiDynamicAgileExample();
+            ApiDynamicAgileExample example = new ApiDynamicAgileExample();
             example.createCriteria().andTestPlanIdEqualTo(testPlanId);
-            List<ApiDynamicAgile> apiDynamicAgileList= apiDynamicAgileMapper.selectByExample(example);
-            String testpalnaopi= UUID.randomUUID().toString();
-            ApiDynamicAgile apiDynamicAgile=new ApiDynamicAgile();
+            List<ApiDynamicAgile> apiDynamicAgileList = apiDynamicAgileMapper.selectByExample(example);
+            String testpalnaopi = UUID.randomUUID().toString();
+            ApiDynamicAgile apiDynamicAgile = new ApiDynamicAgile();
             apiDynamicAgile.setTestPlanId(testPlanId);
             apiDynamicAgile.setCreateTime(execTime);
             apiDynamicAgile.setUpdateTime(execTime);
             apiDynamicAgile.setProjectId(testPlan.getProjectId());
             apiDynamicAgile.setWorkSpaceId(testPlan.getWorkspaceId());
             apiDynamicAgile.setId(testpalnaopi);
-            if (CollectionUtils.isNotEmpty(testPlanApiScenarios)){
+            if (CollectionUtils.isNotEmpty(testPlanApiScenarios)) {
                 TestPlanApiScenarioExample testPlanApiScenarioExamplScenior = new TestPlanApiScenarioExample();
                 testPlanApiScenarioExamplScenior.createCriteria().andTestPlanIdEqualTo(testPlanId);
                 List<TestPlanApiScenario> testPlanApiScenariosList = testPlanApiScenarioMapper.selectByExample(testPlanApiScenarioExamplScenior);
                 apiDynamicAgile.setExecScenarioTestNum(testPlanApiScenariosList.size());
             }
-            if (segmentData.size()!=0){
-                testPlanExecuteList=segmentData.get(0);
-                List<String> exit_list_apidefinition=new ArrayList<>();
-                for (String  test_palna_list : testPlanExecuteList ){
-                    ApiDefinitionExample example_defintion_list =new ApiDefinitionExample();
+            if (segmentData.size() != 0) {
+                testPlanExecuteList = segmentData.get(0);
+                List<String> exit_list_apidefinition = new ArrayList<>();
+                for (String test_palna_list : testPlanExecuteList) {
+                    ApiDefinitionExample example_defintion_list = new ApiDefinitionExample();
                     example_defintion_list.createCriteria().andIdEqualTo(test_palna_list).andProjectIdEqualTo(apiDynamicAgile.getProjectId());
-                    List<ApiDefinition> apiDefinition= apiDefinitionMapper.selectByExample(example_defintion_list);
-                    if(apiDefinition!=null&&apiDefinition.size()!=0){
-                        log.info("进来了存在接口表中"+test_palna_list);
+                    List<ApiDefinition> apiDefinition = apiDefinitionMapper.selectByExample(example_defintion_list);
+                    if (apiDefinition != null && apiDefinition.size() != 0) {
+                        log.info("进来了存在接口表中" + test_palna_list);
                         exit_list_apidefinition.add(test_palna_list);
                     }
                 }
                 apiDynamicAgile.setExecApiNum(exit_list_apidefinition.size());
-                List<String>    distinctList = testPlanExecuteList.stream().distinct().collect(Collectors.toList());
+                List<String> distinctList = testPlanExecuteList.stream().distinct().collect(Collectors.toList());
                 apiDynamicAgile.setTestApiNum(distinctList.size());
-                apiDynamicAgile.setApiTestRate(distinctList.size()/(testPlanExecuteList.size()*1.0));
-                for (String apidefinid : distinctList ){
-                    ApiDefinitionExample example_defintion_list =new ApiDefinitionExample();
+                apiDynamicAgile.setApiTestRate(distinctList.size() / (testPlanExecuteList.size() * 1.0));
+                for (String apidefinid : distinctList) {
+                    ApiDefinitionExample example_defintion_list = new ApiDefinitionExample();
                     example_defintion_list.createCriteria().andIdEqualTo(apidefinid).andProjectIdEqualTo(apiDynamicAgile.getProjectId());
-                    List<ApiDefinition> apiDefinition= apiDefinitionMapper.selectByExample(example_defintion_list);
-                    log.info("对应的是否存在接口id"+apidefinid);
-                    if (apiDefinition!=null&&apiDefinition.size()!=0){
-                        log.info("进来了存在值"+apidefinid);
-                        TestCaseAutomationRelevance testCaseAutomationRelevance=new TestCaseAutomationRelevance();
+                    List<ApiDefinition> apiDefinition = apiDefinitionMapper.selectByExample(example_defintion_list);
+                    log.info("对应的是否存在接口id" + apidefinid);
+                    if (apiDefinition != null && apiDefinition.size() != 0) {
+                        log.info("进来了存在值" + apidefinid);
+                        TestCaseAutomationRelevance testCaseAutomationRelevance = new TestCaseAutomationRelevance();
                         testCaseAutomationRelevance.setApiDefinitionId(apidefinid);
                         testCaseAutomationRelevance.setPlanAutomationId(testpalnaopi);
                         testCaseAutomationRelevance.setId(UUID.randomUUID().toString());
                         testCaseAutomationRelevance.setApiTestplanId(testPlanId);
-                        TestCaseAutomationRelevanceExample testCaseAutomationRelevancelist=new TestCaseAutomationRelevanceExample();
+                        TestCaseAutomationRelevanceExample testCaseAutomationRelevancelist = new TestCaseAutomationRelevanceExample();
                         testCaseAutomationRelevancelist.createCriteria().andApiTestplanIdEqualTo(testPlanId);
-                        List<TestCaseAutomationRelevance> listDefinitionall= testCaseAutomationRelevanceMapper.selectByExample(testCaseAutomationRelevancelist);
-                        List<String> apidefinlist=listDefinitionall.stream().map(TestCaseAutomationRelevance::getApiDefinitionId).collect(Collectors.toList());
-                        log.info("进来了存在值测试计划id"+testPlanId);
-                        if (apidefinlist!=null&&apidefinlist.size()!=0) {
+                        List<TestCaseAutomationRelevance> listDefinitionall = testCaseAutomationRelevanceMapper.selectByExample(testCaseAutomationRelevancelist);
+                        List<String> apidefinlist = listDefinitionall.stream().map(TestCaseAutomationRelevance::getApiDefinitionId).collect(Collectors.toList());
+                        log.info("进来了存在值测试计划id" + testPlanId);
+                        if (apidefinlist != null && apidefinlist.size() != 0) {
                             if (!apidefinlist.contains(apidefinid)) {
-                                log.info("存在关联表当中inininin"+apidefinid);
+                                log.info("存在关联表当中inininin" + apidefinid);
                                 TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
-                            }else {
+                            } else {
                                 TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
                             }
-                        }else {
-                            log.info("没有存在关联表当中"+apidefinid);
+                        } else {
+                            log.info("没有存在关联表当中" + apidefinid);
                             TestCaseAutomationRelevancelist.add(testCaseAutomationRelevance);
                         }
 
                     }
                 }
             }
-            if (CollectionUtils.isNotEmpty(apiCaseData)){
+            if (CollectionUtils.isNotEmpty(apiCaseData)) {
                 List<String> apiTestCaseList = apiCaseData.get(0);
                 Set<String> testCaseExecList = new HashSet<>();
                 //去除掉已经删除的且去重
@@ -335,7 +337,7 @@ public class TestPlanExecuteService {
                     ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
                     apiTestCaseExample.createCriteria().andIdEqualTo(apiTestCaseId).andProjectIdEqualTo(apiDynamicAgile.getProjectId());
                     List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(apiTestCaseExample);
-                    if(CollectionUtils.isNotEmpty(apiTestCases)){
+                    if (CollectionUtils.isNotEmpty(apiTestCases)) {
                         log.info("------------存在apiTestCaseId为--------" + apiTestCaseId);
                         testCaseExecList.add(apiTestCaseId);
                     }
@@ -346,7 +348,7 @@ public class TestPlanExecuteService {
                     ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
                     apiTestCaseExample.createCriteria().andIdEqualTo(apiTestCaseId).andProjectIdEqualTo(apiDynamicAgile.getProjectId());
                     List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(apiTestCaseExample);
-                    if (CollectionUtils.isNotEmpty(apiTestCases)){
+                    if (CollectionUtils.isNotEmpty(apiTestCases)) {
                         TestCaseRelevance testCaseRelevance = new TestCaseRelevance();
                         testCaseRelevance.setId(UUID.randomUUID().toString());
                         testCaseRelevance.setApiDynamicAgileId(testpalnaopi);
@@ -357,16 +359,16 @@ public class TestPlanExecuteService {
                     }
                 }
             }
-            if (TestCaseAutomationRelevancelist!=null&&TestCaseAutomationRelevancelist.size()!=0){
+            if (TestCaseAutomationRelevancelist != null && TestCaseAutomationRelevancelist.size() != 0) {
                 testCaseAutomationRelevanceMapper.bathInsertStatisticsProjectInfo(TestCaseAutomationRelevancelist);
             }
-            if (CollectionUtils.isNotEmpty(testCaseRelevanceList)){
+            if (CollectionUtils.isNotEmpty(testCaseRelevanceList)) {
                 testCaseRelevanceMapper.bathInsertStatisticsProjectInfo(testCaseRelevanceList);
             }
             apiDynamicAgileMapper.insert(apiDynamicAgile);
-        }catch (Exception e){
-            log.info("没有存在关联表当中"+e);
-        }finally {
+        } catch (Exception e) {
+            log.info("没有存在关联表当中" + e);
+        } finally {
             segmentData.clear();
             apiCaseData.clear();
         }
@@ -380,57 +382,57 @@ public class TestPlanExecuteService {
         if (StringUtils.isNotEmpty(jsonObject.getString("type"))
                 && StringUtils.isNotEmpty(jsonObject.getString("id"))
                 && "HTTPSamplerProxy".equals(jsonObject.getString("type"))
-                && "API".equals(jsonObject.getString("refType"))&&true==jsonObject.getBoolean("enable")){
+                && "API".equals(jsonObject.getString("refType")) && true == jsonObject.getBoolean("enable")) {
             //添加到统计结果集 如果场景里面把这个接口删除了还是在统计里面
             apidefinitionsize.add(jsonObject.getString("id"));
-            addTestPlanExecute(jsonObject.getString("id"),testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
-        }else if (StringUtils.isNotEmpty(jsonObject.getString("type"))
+            addTestPlanExecute(jsonObject.getString("id"), testPlanExecuteList, organization, workspace, project, testPlan, testPlanId, execTime);
+        } else if (StringUtils.isNotEmpty(jsonObject.getString("type"))
                 && StringUtils.isNotEmpty(jsonObject.getString("id"))
                 && "HTTPSamplerProxy".equals(jsonObject.getString("type"))
-                && "CASE".equals(jsonObject.getString("refType"))){
+                && "CASE".equals(jsonObject.getString("refType"))) {
             //case不反查是否存在, 场景里有就入库
-            addTestPlanApiCaseExecute(jsonObject.getString("id"),testPlanApiCaseExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
+            addTestPlanApiCaseExecute(jsonObject.getString("id"), testPlanApiCaseExecuteList, organization, workspace, project, testPlan, testPlanId, execTime);
             //根据case查询api信息
             ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
             apiTestCaseExample.createCriteria().andIdEqualTo(jsonObject.getString("id"));
             List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(apiTestCaseExample);
-            if (CollectionUtils.isNotEmpty(apiTestCases)){
+            if (CollectionUtils.isNotEmpty(apiTestCases)) {
                 for (ApiTestCase apiTestCase : apiTestCases) {
                     apiCaseDataList.add(apiTestCase.getId());
                 }
-                ApiDefinition apiDefinition= apiDefinitionMapper.selectByPrimaryKey(apiTestCases.get(0).getApiDefinitionId());
-                if (apiDefinition!=null){
+                ApiDefinition apiDefinition = apiDefinitionMapper.selectByPrimaryKey(apiTestCases.get(0).getApiDefinitionId());
+                if (apiDefinition != null) {
                     apidefinitionsize.add(apiDefinition.getId());
                 }
-                addTestPlanExecute(apiTestCases.get(0).getApiDefinitionId(),testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
+                addTestPlanExecute(apiTestCases.get(0).getApiDefinitionId(), testPlanExecuteList, organization, workspace, project, testPlan, testPlanId, execTime);
             }
         } else if (StringUtils.isNotEmpty(jsonObject.getString("type"))
                 && StringUtils.isNotEmpty(jsonObject.getString("id"))
-                && "scenario".equals(jsonObject.getString("type"))){
+                && "scenario".equals(jsonObject.getString("type"))) {
             //递归添加统计结果集
             JSONArray scenarioArray = jsonObject.getJSONArray("hashTree");
-            if (CollectionUtils.isNotEmpty(scenarioArray)){
+            if (CollectionUtils.isNotEmpty(scenarioArray)) {
                 for (Object step : scenarioArray) {
-                    getDefinitionApiInfo((JSONObject) step,testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime,apidefinitionsize,apiCaseDataList,testPlanApiCaseExecuteList);
+                    getDefinitionApiInfo((JSONObject) step, testPlanExecuteList, organization, workspace, project, testPlan, testPlanId, execTime, apidefinitionsize, apiCaseDataList, testPlanApiCaseExecuteList);
                 }
             }
         }
     }
 
 
-    private void addTestPlanExecute(String apiId,List<StatisticsTestPlanExecute> testPlanExecuteList,
-                                    Organization organization,Workspace workspace, Project project,
-                                    TestPlan testPlan,String testPlanId,long execTime){
+    private void addTestPlanExecute(String apiId, List<StatisticsTestPlanExecute> testPlanExecuteList,
+                                    Organization organization, Workspace workspace, Project project,
+                                    TestPlan testPlan, String testPlanId, long execTime) {
         StatisticsTestPlanExecute testPlanExecute = new StatisticsTestPlanExecute();
-        if (organization!=null){
+        if (organization != null) {
             testPlanExecute.setOrganizationId(organization.getId());
             testPlanExecute.setOrganizationName(organization.getName());
         }
-        if (workspace!=null){
+        if (workspace != null) {
             testPlanExecute.setWorkspaceId(workspace.getId());
             testPlanExecute.setWorkspaceName(workspace.getName());
         }
-        if (project!=null){
+        if (project != null) {
             testPlanExecute.setProjectName(project.getName());
         }
         testPlanExecute.setProjectId(testPlan.getProjectId());
@@ -446,15 +448,15 @@ public class TestPlanExecuteService {
                                            Organization organization, Workspace workspace, Project project,
                                            TestPlan testPlan, String testPlanId, long execTime) {
         StatisticsTestPlanApiCaseExecute testPlanApiCaseExecute = new StatisticsTestPlanApiCaseExecute();
-        if (organization!=null){
+        if (organization != null) {
             testPlanApiCaseExecute.setOrganizationId(organization.getId());
             testPlanApiCaseExecute.setOrganizationName(organization.getName());
         }
-        if (workspace!=null){
+        if (workspace != null) {
             testPlanApiCaseExecute.setWorkspaceId(workspace.getId());
             testPlanApiCaseExecute.setWorkspaceName(workspace.getName());
         }
-        if (project!=null){
+        if (project != null) {
             testPlanApiCaseExecute.setProjectName(project.getName());
         }
 
@@ -466,69 +468,102 @@ public class TestPlanExecuteService {
         testPlanApiCaseExecutes.add(testPlanApiCaseExecute);
     }
 
-    private void switchCollectionName(String tfsId,Long execTime, List<StatisticsTestPlanExecute> testPlanExecuteList,List<StatisticsTestPlanApiCaseExecute> testPlanApiCaseExecuteList){
+    public void switchCollectionName(String tfsId, Long execTime, List<StatisticsTestPlanExecute> testPlanExecuteList, List<StatisticsTestPlanApiCaseExecute> testPlanApiCaseExecuteList) {
         switch (Objects.requireNonNull(ReportingEnum.getById(String.valueOf(tfsId)))) {
             case NET_COLLECTION:
-                if (execTime>HALF_NEXT_STATISTIC){
+                if (execTime > HALF_NEXT_STATISTIC) {
+
                     netAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
                     netAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                }else {
-                    netCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    netCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                } else {
+                    if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                        netCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    }
+                    if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                        netCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    }
                 }
                 break;
             case FIVE_COLLECTION:
-                if (execTime>HALF_NEXT_STATISTIC){
+                if (execTime > HALF_NEXT_STATISTIC) {
                     fiveAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
                     fiveAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                }else {
-                    fiveCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    fiveCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                } else {
+                    if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                        fiveCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    }
+                    if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                        fiveCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    }
                 }
                 break;
             case NETPD_COLLECTION:
-                if (execTime>HALF_NEXT_STATISTIC){
+                if (execTime > HALF_NEXT_STATISTIC) {
                     netpdAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
                     netpdAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                }else {
-                    netpdCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    netpdCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                } else {
+                    if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                        netpdCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    }
+                    if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                        netpdCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    }
                 }
                 break;
             case NETRD_WCOLLECTION:
-                if (execTime>HALF_NEXT_STATISTIC){
+                if (execTime > HALF_NEXT_STATISTIC) {
                     netrdWcollectionAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
                     netpdwAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                }else {
-                    netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    netrdWcollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                } else {
+                    if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                        netrdWcollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    }
+                    if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                        netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    }
+
                 }
                 break;
             case SHRDC_COLLECTION:
-                if (execTime>HALF_NEXT_STATISTIC){
+                if (execTime > HALF_NEXT_STATISTIC) {
                     shrdcAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
                     shrdcAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                }else {
-                    shrdcCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    shrdcCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                } else {
+                    if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                        shrdcCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    }
+                    if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                        shrdcCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    }
                 }
                 break;
             case WLCP_COLLECTION_TOB:
-                if (execTime>HALF_NEXT_STATISTIC){
+                if (execTime > HALF_NEXT_STATISTIC) {
                     wlcptobAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
                     wlcptobAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                }else {
-                    wlcptobStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    wlcptobStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                } else {
+                    if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                        wlcptobStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    }
+                    if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                        wlcptobStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    }
+
                 }
                 break;
             case WLCP_COLLECTION_TOC:
-                if (execTime>HALF_NEXT_STATISTIC){
+                if (execTime > HALF_NEXT_STATISTIC) {
                     wlcptocAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
                     wlcptocAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                }else {
-                    wlcptocStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
-                    wlcptocStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                } else {
+
+                    if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                        wlcptocStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    }
+                    if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                        wlcptocStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+
+                    }
                 }
                 break;
             default:

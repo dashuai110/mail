@@ -33,6 +33,8 @@ public class StatisticTablesService {
     ApiCountIdMapper apiCountIdMapper;
     @Resource
     StatisticsProjectInfoMapper statisticsProjectInfoMapper;
+    @Resource
+    private TestPlanExecuteService testPlanExecuteService;
 
     @Resource
     private NetAfterStatisticsTestPlanApiCaseExecuteMapper netAfterStatisticsTestPlanApiCaseExecuteMapper;
@@ -127,13 +129,32 @@ public class StatisticTablesService {
     private final Long HALF_NEXT_STATISTIC = 1656604800000L;
 
 
-    public ApiOldDynamicAgilePlanDto selcetTables(String startTime, String endTime, List<String> projectIds, String organizationId) {
+    public ApiOldDynamicAgilePlanDto selectTables(String startTime, String endTime, List<String> projectIds, String organizationId) {
         Organization organization = organizationMapper.selectByPrimaryKey(organizationId);
         if (StringUtils.isEmpty(organization.getTfsId() + "")) {
             return null;
         }
         return switchCollectionName(String.valueOf(organization.getTfsId()), startTime, endTime, projectIds);
     }
+
+
+    public void transferTables( String organizationId) {
+        Organization organization = organizationMapper.selectByPrimaryKey(organizationId);
+        if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
+            StatisticsTestPlanApiCaseExecuteExample statisticsTestPlanApiCaseExecuteExample=new StatisticsTestPlanApiCaseExecuteExample();
+            statisticsTestPlanApiCaseExecuteExample.createCriteria().andOrganizationIdEqualTo(organizationId);
+            StatisticsTestPlanExecuteExample statisticsProjectInfoExample=new StatisticsTestPlanExecuteExample();
+            statisticsProjectInfoExample.createCriteria().andOrganizationIdEqualTo(organizationId);
+            List<StatisticsTestPlanExecute> testPlanExecuteList=statisticsTestPlanExecuteMapper.selectByExample(statisticsProjectInfoExample);
+            List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecuteList= statisticsTestPlanApiCaseExecuteMapper.selectByExample(statisticsTestPlanApiCaseExecuteExample);
+            Long execTime=System.currentTimeMillis();
+
+            testPlanExecuteService.switchCollectionName(String.valueOf(organization.getTfsId()),execTime,testPlanExecuteList,statisticsTestPlanApiCaseExecuteList);
+        }
+
+
+    }
+
 
 
     private ApiOldDynamicAgilePlanDto switchCollectionName(String tfsId, String startTime, String endTime, List<String> projectIds) {

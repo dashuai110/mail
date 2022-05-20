@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
 
+/**
+ * @author shahaiinfo666
+ */
 @RequestMapping("/")
 @RestController
 public class DebugController {

@@ -10,6 +10,9 @@ import org.springframework.stereotype.Component;
 import javax.annotation.Resource;
 import java.util.Optional;
 
+/**
+ * @author shahaiinfo666
+ */
 @Component
 public class KafkaConsumeTestPlan {
 

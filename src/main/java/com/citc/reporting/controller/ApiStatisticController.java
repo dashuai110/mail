@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+/**
+ * @author shahaiinfo666
+ */
 @RestController
 @RequestMapping(value = "/api/statistic")
 public class ApiStatisticController {
@@ -17,7 +20,13 @@ public class ApiStatisticController {
     private StatisticTablesService statisticTablesService;
     /**根据sql统计*/
     @GetMapping(value = "/selectDataBase/statisticTables")
-    public ApiOldDynamicAgilePlanDto selcetTables(@RequestParam String startTime, @RequestParam String endTime, @RequestParam List<String> projectIds,@RequestParam String organizationId) {
-       return statisticTablesService.selcetTables( startTime, endTime, projectIds,organizationId);
+    public ApiOldDynamicAgilePlanDto selectTables(@RequestParam String startTime, @RequestParam String endTime, @RequestParam List<String> projectIds,@RequestParam String organizationId) {
+       return statisticTablesService.selectTables( startTime, endTime, projectIds,organizationId);
+    }
+
+    /**迁移接口*/
+    @GetMapping(value = "/transfer/statisticTables")
+    public void transferTables(@RequestParam String organizationId) {
+         statisticTablesService.transferTables(organizationId);
     }
 }
