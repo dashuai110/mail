@@ -35,4 +35,6 @@ public interface ApiTestCaseMapper {
     int updateByPrimaryKey(ApiTestCase record);
 
     Integer apiTestcaseCount(@Param("projectId")String projectId);
+
+    List<ApiTestCase> countProtocolByAll();
 }
