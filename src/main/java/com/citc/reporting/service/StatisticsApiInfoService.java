@@ -183,7 +183,7 @@ public class StatisticsApiInfoService {
         }
         if (!CollectionUtils.isEmpty(idList)) {
             for (Integer tfs:tfsIds) {
-                if (StringUtils.isNotEmpty(tfs+"")){
+                if (StringUtils.isNotEmpty(tfs+"")&&tfs!=0){
                     switchCollectionName(tfs,idList);
                 }
             }
