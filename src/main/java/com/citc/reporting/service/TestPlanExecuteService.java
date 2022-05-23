@@ -21,6 +21,10 @@ import javax.annotation.Resource;
 import java.util.*;
 import java.util.stream.Collectors;
 
+/**
+ * 接口执行统计
+ *
+ * @author shahaiinfo666*/
 @Slf4j
 @Service
 @Transactional(rollbackFor = Exception.class)
@@ -249,7 +253,7 @@ public class TestPlanExecuteService {
 
     }
 
-    //测试计划动态查询入库
+    /**测试计划动态查询入库*/
     public void saveDynamicAgile(String testPlanId) {
         try {
             //生成执行时间
