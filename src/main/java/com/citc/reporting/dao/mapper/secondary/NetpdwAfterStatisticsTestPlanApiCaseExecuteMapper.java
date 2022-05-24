@@ -38,4 +38,6 @@ public interface NetpdwAfterStatisticsTestPlanApiCaseExecuteMapper {
     void bathInsertStatisticsTestPlanApiCaseExecute(@Param("saveList") List<StatisticsTestPlanApiCaseExecute> saveList);
     List<StatisticsTestPlanApiCaseExecute> selectByTime(@Param("projectIds")List<String> projectIds, @Param("startTime")Long startTime, @Param("endTime")Long endTime);
 
+    List<StatisticsTestPlanApiCaseExecute> listApids(@Param("apiIds")List<String> apiIds);
+
 }

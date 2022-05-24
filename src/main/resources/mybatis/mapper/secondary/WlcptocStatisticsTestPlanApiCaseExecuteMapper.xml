@@ -351,4 +351,11 @@
     </foreach>
     and exec_time BETWEEN #{startTime,jdbcType=BIGINT} and #{endTime,jdbcType=BIGINT}
   </select>
+
+  <select id="listApids" resultMap="BaseResultMap">
+    select id from wlcptoc_statistics_test_plan_api_case_execute where api_case_id not in
+    <foreach collection="apiIds" item="apiId" separator="," open="(" close=")">
+      #{apiId}
+    </foreach>
+  </select>
 </mapper>

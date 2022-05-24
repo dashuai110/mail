@@ -350,4 +350,10 @@
     </foreach>
   </insert>
 
+  <select id="listApids" resultMap="BaseResultMap">
+    select id from five_after_statistics_test_plan_api_case_execute where api_case_id not in
+    <foreach collection="apiIds" item="apiId" separator="," open="(" close=")">
+      #{apiId}
+    </foreach>
+  </select>
 </mapper>
