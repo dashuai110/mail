@@ -22,7 +22,7 @@ public class KafkaConsumeTestPlan {
         if (kafkaMessage.isPresent()) {
             String value = record.value();
             testPlanExecuteService.saveResult(value);
-            testPlanExecuteService.saveDynamicAgile(value);
+//            testPlanExecuteService.saveDynamicAgile(value);
         }
     }
 
