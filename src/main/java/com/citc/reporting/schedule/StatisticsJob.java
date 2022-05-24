@@ -52,8 +52,8 @@ public class StatisticsJob {
      * 每日统计-接口总数信息
      * 每10分钟一次运行
      */
-
-    @Scheduled(cron = "0 0 0/2 * * ?")
+    @Scheduled(cron = "0 0/9 * * * ?")
+//    @Scheduled(cron = "0 0 0/2 * * ?")
     public void statisticsApiInfo() {
         log.info("-----------每日统计-接口信息开始--------------");
         try {
@@ -69,7 +69,7 @@ public class StatisticsJob {
      * 每3分钟一次运行
      */
 
-    @Scheduled(cron = "0 0/15 * * * ?")
+    @Scheduled(cron = "0 0/9 * * * ?")
     public void statisticsApiCaseInfo() {
         log.info("-----------每日统计-接口用例信息开始--------------");
         try {
@@ -85,7 +85,7 @@ public class StatisticsJob {
      * 每10分钟一次运行
      */
 
-    @Scheduled(cron = "30 0/30 * * * ?")
+//    @Scheduled(cron = "30 0/30 * * * ?")
     public void statisticsApidefinitionInfo() {
         log.info("-----------每日统计-接口swagger导入信息开始--------------");
         try {
