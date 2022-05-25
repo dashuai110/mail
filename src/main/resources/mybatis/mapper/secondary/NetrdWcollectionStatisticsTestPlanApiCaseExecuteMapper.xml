@@ -290,7 +290,7 @@
   </update>
 
   <insert id="batchInsertApiCaseExecute" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute">
-    insert into netpdw_after_statistics_test_plan_api_case_execute
+    insert into netrd_wcollection_statistics_test_plan_api_case_execute
     (id, organization_id, organization_name,
     workspace_id, workspace_name, project_id,
     project_name, test_plan_id, api_case_id,
@@ -312,7 +312,7 @@
   </insert>
 
   <delete id="batchDeleteStatistics" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute">
-    delete from netpdw_after_statistics_test_plan_api_case_execute where id in
+    delete from netrd_wcollection_statistics_test_plan_api_case_execute where id in
     <foreach collection="delList" item="StatisticsTestPlanApiCaseExecute" open="(" separator="," close=")">
       #{StatisticsTestPlanApiCaseExecute.id,jdbcType=VARCHAR}
     </foreach>
@@ -322,7 +322,7 @@
 
 
   <insert id="bathInsertStatisticsTestPlanApiCaseExecute" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute">
-    insert into netpdw_after_statistics_test_plan_api_case_execute
+    insert into netrd_wcollection_statistics_test_plan_api_case_execute
     (id, organization_id, organization_name,
     workspace_id, workspace_name, project_id,
     project_name, test_plan_id, api_case_id,
@@ -345,7 +345,7 @@
 
 
   <select id="selectByTime" resultMap="BaseResultMap">
-    SELECT  DISTINCT api_case_id  from netpdw_after_statistics_test_plan_api_case_execute  where project_id in
+    SELECT  DISTINCT api_case_id  from netrd_wcollection_statistics_test_plan_api_case_execute  where project_id in
     <foreach collection="projectIds" item="projectId" separator="," open="(" close=")">
       #{projectId}
     </foreach>
@@ -353,7 +353,7 @@
   </select>
 
   <select id="listApids" resultMap="BaseResultMap">
-    select id from netpdw_after_statistics_test_plan_api_case_execute where api_case_id not in
+    select id from netrd_wcollection_statistics_test_plan_api_case_execute where api_case_id not in
     <foreach collection="apiIds" item="apiId" separator="," open="(" close=")">
       #{apiId}
     </foreach>

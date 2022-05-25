@@ -134,9 +134,9 @@ public class StatisticTablesService {
     @Resource
     private OrganizationMapper organizationMapper;
 
-//    private final Long HALF_NEXT_STATISTIC = 1656604800000L;
+    private final Long HALF_NEXT_STATISTIC = 1656604800000L;
 
-    private final Long HALF_NEXT_STATISTIC  =  1653321641000L;
+//    private final Long HALF_NEXT_STATISTIC  =  1653321641000L;
     public ApiOldDynamicAgilePlanDto selectTables(String startTime, String endTime, List<String> projectIds, String organizationId) {
         Organization organization = organizationMapper.selectByPrimaryKey(organizationId);
         if (StringUtils.isEmpty(organization.getTfsId() + "")) {
@@ -245,7 +245,7 @@ public class StatisticTablesService {
                     apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutes, apiCaseCountIds, statisticsTestPlanExecuteList, statisticsProjectInformation, apiCountIds);
 
                 } else {
-                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
+                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = netrdWcollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecuteList = netrdWcollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
                     apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutes, apiCaseCountIds, statisticsTestPlanExecuteList, statisticsProjectInformation, apiCountIds);
                 }
