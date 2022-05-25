@@ -168,10 +168,10 @@ public class TestPlanExecuteService {
     @Resource
     private StatisticsTestPlanApiCaseExecuteMapper statisticsTestPlanApiCaseExecuteMapper;
 
-    private final Long HALF_NEXT_STATISTIC = 1656604800000L;
+//    private final Long HALF_NEXT_STATISTIC = 1656604800000L;
 
-//    private final Long HALF_NEXT_STATISTIC = 1653321641000L;
-
+    private final Long HALF_NEXT_STATISTIC = 1653321641000L;
+                                             
     /**
      * 记录测试计划关联接口执行信息(包含关联场景中的接口)
      *

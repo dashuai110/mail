@@ -93,8 +93,8 @@ public class StatisticsApiCaseInfoService {
 
     private static final int BATH_INSERT_NUM = 100;
 
-    private final Long HALF_NEXT_STATISTIC = 1656604800000L;
-//      private final Long HALF_NEXT_STATISTIC=  1653321641000L;
+//    private final Long HALF_NEXT_STATISTIC = 1656604800000L;
+      private final Long HALF_NEXT_STATISTIC=  1653321641000L;
     public void execute() {
         //先删除存量表内数据
         apiCaseCountIdMapper.deleteByExample(null);
