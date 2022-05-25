@@ -146,10 +146,12 @@ public class TestPlanExecuteService {
             }
         }
 
-        if (CollectionUtils.isNotEmpty(testPlanExecuteList) && CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)){
-            segmentData.add(apidefinitionsize);
-            apiCaseData.add(apiCaseDataList);
+        if (CollectionUtils.isNotEmpty(testPlanExecuteList) ){
+//            segmentData.add(apidefinitionsize);
+//            apiCaseData.add(apiCaseDataList);
             statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+        }
+        if(CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)){
             statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
         }
 
@@ -289,7 +291,7 @@ public class TestPlanExecuteService {
                 && StringUtils.isNotEmpty(jsonObject.getString("id"))
                 && "HTTPSamplerProxy".equals(jsonObject.getString("type"))
                 && "API".equals(jsonObject.getString("refType"))&&true==jsonObject.getBoolean("enable")){
-            log.info("接口统计");
+//            log.info("接口统计");
             //添加到统计结果集 如果场景里面把这个接口删除了还是在统计里面
             apidefinitionsize.add(jsonObject.getString("id"));
             addTestPlanExecute(jsonObject.getString("id"),testPlanExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
@@ -297,7 +299,7 @@ public class TestPlanExecuteService {
                 && StringUtils.isNotEmpty(jsonObject.getString("id"))
                 && "HTTPSamplerProxy".equals(jsonObject.getString("type"))
                 && "CASE".equals(jsonObject.getString("refType"))){
-            log.info("case统计");
+//            log.info("case统计");
             //case不反查是否存在, 场景里有就入库
             addTestPlanApiCaseExecute(jsonObject.getString("id"),testPlanApiCaseExecuteList,organization,workspace,project,testPlan,testPlanId,execTime);
             //根据case查询api信息
@@ -317,7 +319,7 @@ public class TestPlanExecuteService {
         } else if (StringUtils.isNotEmpty(jsonObject.getString("type"))
                 && StringUtils.isNotEmpty(jsonObject.getString("id"))
                 && "scenario".equals(jsonObject.getString("type"))){
-            log.info("递归统计场景下的接口入库");
+//            log.info("递归统计场景下的接口入库");
             //递归添加统计结果集
             JSONArray scenarioArray = jsonObject.getJSONArray("hashTree");
             if (CollectionUtils.isNotEmpty(scenarioArray)){
