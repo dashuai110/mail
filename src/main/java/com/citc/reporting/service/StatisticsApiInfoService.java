@@ -125,7 +125,10 @@ public class StatisticsApiInfoService {
     @Resource
     StatisticsTestPlanExecuteMapper statisticsTestPlanExecuteMapper;
 
-    private final Long HALF_NEXT_STATISTIC=1656604800000L;
+//    private final Long HALF_NEXT_STATISTIC=1656604800000L;
+
+    private final Long HALF_NEXT_STATISTIC = 1653321641000L;
+
 
     @Transactional(rollbackFor = Exception.class)
     public void execute() {
