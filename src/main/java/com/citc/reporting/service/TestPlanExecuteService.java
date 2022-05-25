@@ -170,8 +170,8 @@ public class TestPlanExecuteService {
 
 //    private final Long HALF_NEXT_STATISTIC = 1656604800000L;
 
-    private final Long HALF_NEXT_STATISTIC = 1653321641000L;
-                                             
+    private final Long HALF_NEXT_STATISTIC = 1653407999999L;
+
     /**
      * 记录测试计划关联接口执行信息(包含关联场景中的接口)
      *
@@ -399,11 +399,13 @@ public class TestPlanExecuteService {
             //添加到统计结果集 如果场景里面把这个接口删除了还是在统计里面
             apidefinitionsize.add(jsonObject.getString("id"));
             addTestPlanExecute(jsonObject.getString("id"), testPlanExecuteList, organization, workspace, project, testPlan, testPlanId, execTime);
+
         } else if (StringUtils.isNotEmpty(jsonObject.getString("type"))
                 && StringUtils.isNotEmpty(jsonObject.getString("id"))
                 && "HTTPSamplerProxy".equals(jsonObject.getString("type"))
                 && "CASE".equals(jsonObject.getString("refType"))) {
             //case不反查是否存在, 场景里有就入库
+            log.info("case统计");
             addTestPlanApiCaseExecute(jsonObject.getString("id"), testPlanApiCaseExecuteList, organization, workspace, project, testPlan, testPlanId, execTime);
             //根据case查询api信息
             ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
@@ -422,6 +424,7 @@ public class TestPlanExecuteService {
         } else if (StringUtils.isNotEmpty(jsonObject.getString("type"))
                 && StringUtils.isNotEmpty(jsonObject.getString("id"))
                 && "scenario".equals(jsonObject.getString("type"))) {
+            log.info("递归统计场景下的接口入库");
             //递归添加统计结果集
             JSONArray scenarioArray = jsonObject.getJSONArray("hashTree");
             if (CollectionUtils.isNotEmpty(scenarioArray)) {

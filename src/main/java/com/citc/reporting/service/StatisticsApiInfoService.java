@@ -127,7 +127,7 @@ public class StatisticsApiInfoService {
 
 //    private final Long HALF_NEXT_STATISTIC=1656604800000L;
 
-    private final Long HALF_NEXT_STATISTIC = 1653321641000L;
+    private final Long HALF_NEXT_STATISTIC = 1653407999999L;
 
 
     @Transactional(rollbackFor = Exception.class)
