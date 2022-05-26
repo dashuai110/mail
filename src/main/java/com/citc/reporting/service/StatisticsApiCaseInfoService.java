@@ -153,7 +153,11 @@ public class StatisticsApiCaseInfoService {
         List<String> apiCaseList = new ArrayList<>();
         Set<Integer> tfsIds =new HashSet<>();
         for (ApiCaseDto apiCaseDto : apiCaseDtoList) {
-            apiCaseList.add(apiCaseDto.getApiCaseId());
+            if (apiCaseDto.getCreateTime()>HALF_NEXT_STATISTIC){
+                apiCaseList.add(apiCaseDto.getApiCaseId());
+            }else if (apiCaseDto.getCreateTime()<HALF_NEXT_STATISTIC){
+                apiCaseList.add(apiCaseDto.getApiCaseId());
+            }
             tfsIds.add(apiCaseDto.getTfsId());
         }
 
