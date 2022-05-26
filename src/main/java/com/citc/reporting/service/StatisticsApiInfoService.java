@@ -179,19 +179,26 @@ public class StatisticsApiInfoService {
 
         //a 1234  b 789  13  c24 789   24789   13
         List<String> idList = new ArrayList<>();
+        List<String> apListBefore = new ArrayList<>();
         Set<Integer> tfsIds =new HashSet<>();
         for (ApiDefinitionDto apiDefinitionDto : projectList) {
+
             if (apiDefinitionDto.getCreateTime()>HALF_NEXT_STATISTIC){
                 idList.add(apiDefinitionDto.getApiId());
             }else if (apiDefinitionDto.getCreateTime()<HALF_NEXT_STATISTIC){
-                idList.add(apiDefinitionDto.getApiId());
+                apListBefore.add(apiDefinitionDto.getApiId());
             }
             tfsIds.add(apiDefinitionDto.getTfsId());
         }
         if (!CollectionUtils.isEmpty(idList)) {
             for (Integer tfs:tfsIds) {
                 if (StringUtils.isNotEmpty(tfs+"")&&tfs!=0){
-                    switchCollectionName(tfs,idList);
+                    Long execTime=System.currentTimeMillis();
+                    if (execTime>HALF_NEXT_STATISTIC){
+                        switchCollectionName(tfs,idList,execTime);
+                    }else {
+                        switchCollectionName(tfs,apListBefore,execTime);
+                    }
                 }
             }
 
@@ -199,8 +206,8 @@ public class StatisticsApiInfoService {
         }
     }
 
-    private void switchCollectionName(int tfsId,List<String> idList){
-         Long execTime=System.currentTimeMillis();
+    private void switchCollectionName(int tfsId,List<String> idList,Long execTime){
+
         switch (Objects.requireNonNull(ReportingEnum.getById(String.valueOf(tfsId)))) {
             case NET_COLLECTION:
                 if (execTime>HALF_NEXT_STATISTIC){

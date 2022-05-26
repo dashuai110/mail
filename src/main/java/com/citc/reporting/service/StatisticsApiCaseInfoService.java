@@ -150,13 +150,14 @@ public class StatisticsApiCaseInfoService {
 
 
 
+        List<String> apiCaseListBefore = new ArrayList<>();
         List<String> apiCaseList = new ArrayList<>();
         Set<Integer> tfsIds =new HashSet<>();
         for (ApiCaseDto apiCaseDto : apiCaseDtoList) {
-            if (apiCaseDto.getUpdateTime()>HALF_NEXT_STATISTIC){
+            if (apiCaseDto.getCreateTime()>HALF_NEXT_STATISTIC){
                 apiCaseList.add(apiCaseDto.getApiCaseId());
-            }else if (apiCaseDto.getUpdateTime()<HALF_NEXT_STATISTIC){
-                apiCaseList.add(apiCaseDto.getApiCaseId());
+            }else if (apiCaseDto.getCreateTime()<HALF_NEXT_STATISTIC){
+                apiCaseListBefore.add(apiCaseDto.getApiCaseId());
             }
             tfsIds.add(apiCaseDto.getTfsId());
         }
@@ -164,7 +165,13 @@ public class StatisticsApiCaseInfoService {
         if (!CollectionUtils.isEmpty(apiCaseList)) {
             for (Integer tfs:tfsIds) {
                 if (StringUtils.isNotEmpty(tfs+"")&&tfs!=0){
-                    switchCollectionName(tfs,apiCaseList);
+                    Long execTime=System.currentTimeMillis();
+                    if (execTime>HALF_NEXT_STATISTIC){
+                        switchCollectionName(tfs,apiCaseList,execTime);
+                    }else {
+                        switchCollectionName(tfs,apiCaseListBefore,execTime);
+                    }
+
                 }
             }
 
@@ -172,8 +179,8 @@ public class StatisticsApiCaseInfoService {
         }
     }
 
-    private void switchCollectionName(int tfsId,List<String> idList){
-        Long execTime=System.currentTimeMillis();
+    private void switchCollectionName(int tfsId,List<String> idList,Long execTime){
+
         switch (Objects.requireNonNull(ReportingEnum.getById(String.valueOf(tfsId)))) {
             case NET_COLLECTION:
                 if (execTime>HALF_NEXT_STATISTIC){
