@@ -181,7 +181,11 @@ public class StatisticsApiInfoService {
         List<String> idList = new ArrayList<>();
         Set<Integer> tfsIds =new HashSet<>();
         for (ApiDefinitionDto apiDefinitionDto : projectList) {
-            idList.add(apiDefinitionDto.getApiId());
+            if (apiDefinitionDto.getCreateTime()>HALF_NEXT_STATISTIC){
+                idList.add(apiDefinitionDto.getApiId());
+            }else if (apiDefinitionDto.getCreateTime()<HALF_NEXT_STATISTIC){
+                idList.add(apiDefinitionDto.getApiId());
+            }
             tfsIds.add(apiDefinitionDto.getTfsId());
         }
         if (!CollectionUtils.isEmpty(idList)) {

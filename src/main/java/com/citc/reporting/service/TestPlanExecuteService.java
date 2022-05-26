@@ -249,11 +249,15 @@ public class TestPlanExecuteService {
                 }
             }
         }
-        if (CollectionUtils.isNotEmpty(testPlanExecuteList) && CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
-            segmentData.add(apidefinitionsize);
-            apiCaseData.add(apiCaseDataList);
-            //还要保留一段时间，等那边sql写好了数据再取消掉
+
+        if (CollectionUtils.isNotEmpty(testPlanExecuteList)){
             statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+            if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
+                switchCollectionName(String.valueOf(organization.getTfsId()), execTime, testPlanExecuteList, testPlanApiCaseExecuteList);
+            }
+        }
+
+        if ( CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)){
             statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
             if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
                 switchCollectionName(String.valueOf(organization.getTfsId()), execTime, testPlanExecuteList, testPlanApiCaseExecuteList);
@@ -488,7 +492,6 @@ public class TestPlanExecuteService {
         switch (Objects.requireNonNull(ReportingEnum.getById(String.valueOf(tfsId)))) {
             case NET_COLLECTION:
                 if (execTime > HALF_NEXT_STATISTIC) {
-
                     netAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
                     netAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
                 } else {
