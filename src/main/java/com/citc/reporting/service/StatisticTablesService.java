@@ -188,12 +188,12 @@ public class StatisticTablesService {
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteList = netAfterStatisticsTestPlanExecuteMapper.selectByTime(projectIds, HALF_NEXT_STATISTIC, Long.valueOf(endTime)).parallelStream().collect(toList());
                 List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesBefore = netCollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBefore = netCollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
-                if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutes)){
+//                if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutes)){
                     statisticsTestPlanApiCaseExecutes.addAll(statisticsTestPlanApiCaseExecutesBefore);
-                }
-                if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteList)){
+//                }
+//                if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteList)){
                     statisticsTestPlanExecuteList.addAll(statisticsTestPlanExecuteListBefore);
-                }
+//                }
                 apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutes, apiCaseCountIds, statisticsTestPlanExecuteList, statisticsProjectInformation, apiCountIds);
 
                 break;
@@ -214,11 +214,12 @@ public class StatisticTablesService {
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListFive = fiveAfterStatisticsTestPlanExecuteMapper.selectByTime(projectIds, HALF_NEXT_STATISTIC, Long.valueOf(endTime)).parallelStream().collect(toList());
                 List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesBeforeFive = fiveCollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBeforeFive = fiveCollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
-                if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutesFive)){
-                    statisticsTestPlanApiCaseExecutesFive.addAll(statisticsTestPlanApiCaseExecutesBeforeFive);                }
-                if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteListFive)){
+//                if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutesFive)){
+                    statisticsTestPlanApiCaseExecutesFive.addAll(statisticsTestPlanApiCaseExecutesBeforeFive);
+//        }
+//                if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteListFive)){
                     statisticsTestPlanExecuteListFive.addAll(statisticsTestPlanExecuteListBeforeFive);
-                }
+//                }
 
                 statisticsTestPlanExecuteListFive.addAll(statisticsTestPlanExecuteListBeforeFive);
                 apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutesFive, apiCaseCountIds, statisticsTestPlanExecuteListFive, statisticsProjectInformation, apiCountIds);
@@ -243,11 +244,12 @@ public class StatisticTablesService {
                 List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesBeforeNet = netpdCollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBeforeNet = netpdCollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
 
-                if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutesNet)){
-                    statisticsTestPlanApiCaseExecutesNet.addAll(statisticsTestPlanApiCaseExecutesBeforeNet);              }
-                if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteListNet)){
+//                if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutesNet)){
+                    statisticsTestPlanApiCaseExecutesNet.addAll(statisticsTestPlanApiCaseExecutesBeforeNet);
+//                }
+//                if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteListNet)){
                     statisticsTestPlanExecuteListNet.addAll(statisticsTestPlanExecuteListBeforeNet);
-                }
+//                }
 
                 apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutesNet, apiCaseCountIds, statisticsTestPlanExecuteListNet, statisticsProjectInformation, apiCountIds);
                 break;
@@ -271,11 +273,12 @@ public class StatisticTablesService {
                 List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesBeforeNetWork = netrdWcollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBeforeNetwork = netrdWcollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
 
-                if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutesNetWork)){
-                    statisticsTestPlanApiCaseExecutesNetWork.addAll(statisticsTestPlanApiCaseExecutesBeforeNetWork);            }
-                if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteListNetWork)){
+//                if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutesNetWork)){
+                    statisticsTestPlanApiCaseExecutesNetWork.addAll(statisticsTestPlanApiCaseExecutesBeforeNetWork);
+//        }
+//                if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteListNetWork)){
                     statisticsTestPlanExecuteListNetWork.addAll(statisticsTestPlanExecuteListBeforeNetwork);
-                }
+//                }
                 apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutesNetWork, apiCaseCountIds, statisticsTestPlanExecuteListNetWork, statisticsProjectInformation, apiCountIds);
 
                 break;
@@ -299,12 +302,12 @@ public class StatisticTablesService {
                 List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesBeforeSH = shrdcCollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBeforeSH = shrdcCollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
 
-                if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutesSH)){
+//                if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutesSH)){
                     statisticsTestPlanApiCaseExecutesSH.addAll(statisticsTestPlanApiCaseExecutesBeforeSH);
-                }
-                if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteListSH)){
+//                }
+//                if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteListSH)){
                     statisticsTestPlanExecuteListSH.addAll(statisticsTestPlanExecuteListBeforeSH);
-                }
+//                }
 
                 apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutesSH, apiCaseCountIds, statisticsTestPlanExecuteListSH, statisticsProjectInformation, apiCountIds);
 
@@ -329,12 +332,12 @@ public class StatisticTablesService {
                 List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesBeforeWLCP = wlcptobStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBeforeWLCP = wlcptobStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
 
-                if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutesWLCP)){
+//                if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutesWLCP)){
                     statisticsTestPlanApiCaseExecutesWLCP.addAll(statisticsTestPlanApiCaseExecutesBeforeWLCP);
-                }
-                if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteListWLCP)){
+//                }
+//                if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteListWLCP)){
                     statisticsTestPlanExecuteListWLCP.addAll(statisticsTestPlanExecuteListBeforeWLCP);
-                }
+//                }
 
                 apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutesWLCP, apiCaseCountIds, statisticsTestPlanExecuteListWLCP, statisticsProjectInformation, apiCountIds);
 
@@ -358,12 +361,12 @@ public class StatisticTablesService {
                 List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesBeforeToC = wlcptocStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBeforeToC = wlcptocStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
 
-                if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutesToC)){
+//                if (CollectionUtils.isNotEmpty(statisticsTestPlanApiCaseExecutesToC)){
                     statisticsTestPlanApiCaseExecutesToC.addAll(statisticsTestPlanApiCaseExecutesBeforeToC);
-                }
-                if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteListToC)){
+//                }
+//                if (CollectionUtils.isNotEmpty(statisticsTestPlanExecuteListToC)){
                     statisticsTestPlanExecuteListToC.addAll(statisticsTestPlanExecuteListBeforeToC);
-                }
+//                }
                 apiOldDynamicAgilePlanDto = buildData(statisticsTestPlanApiCaseExecutesToC, apiCaseCountIds, statisticsTestPlanExecuteListToC, statisticsProjectInformation, apiCountIds);
 
                 break;
