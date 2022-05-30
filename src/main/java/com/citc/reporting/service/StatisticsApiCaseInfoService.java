@@ -170,7 +170,7 @@ public class StatisticsApiCaseInfoService {
                     if (execTime>HALF_NEXT_STATISTIC){
                         switchCollectionName(tfs,apiCaseList,execTime);
                     }else {
-                        switchCollectionName(tfs,apiCaseListBefore,execTimeBefore);
+                        switchCollectionName(tfs,apiCaseListBefore,100L);
                     }
 
                 }

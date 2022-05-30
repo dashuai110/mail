@@ -198,7 +198,7 @@ public class StatisticsApiInfoService {
                     if (execTime>HALF_NEXT_STATISTIC){
                         switchCollectionName(tfs,idList,execTime);
                     }else {
-                        switchCollectionName(tfs,apListBefore,execTimeBefore);
+                        switchCollectionName(tfs,apListBefore,100L);
                     }
                 }
             }
