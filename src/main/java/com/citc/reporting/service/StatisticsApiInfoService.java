@@ -194,10 +194,11 @@ public class StatisticsApiInfoService {
             for (Integer tfs:tfsIds) {
                 if (StringUtils.isNotEmpty(tfs+"")&&tfs!=0){
                     Long execTime=System.currentTimeMillis();
+                    Long  execTimeBefore= HALF_NEXT_STATISTIC;
                     if (execTime>HALF_NEXT_STATISTIC){
                         switchCollectionName(tfs,idList,execTime);
                     }else {
-                        switchCollectionName(tfs,apListBefore,execTime);
+                        switchCollectionName(tfs,apListBefore,execTimeBefore);
                     }
                 }
             }

@@ -166,10 +166,11 @@ public class StatisticsApiCaseInfoService {
             for (Integer tfs:tfsIds) {
                 if (StringUtils.isNotEmpty(tfs+"")&&tfs!=0){
                     Long execTime=System.currentTimeMillis();
+                    Long  execTimeBefore= HALF_NEXT_STATISTIC;
                     if (execTime>HALF_NEXT_STATISTIC){
                         switchCollectionName(tfs,apiCaseList,execTime);
                     }else {
-                        switchCollectionName(tfs,apiCaseListBefore,execTime);
+                        switchCollectionName(tfs,apiCaseListBefore,execTimeBefore);
                     }
 
                 }
