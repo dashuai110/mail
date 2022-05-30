@@ -161,7 +161,7 @@ public class StatisticsApiCaseInfoService {
             }
             tfsIds.add(apiCaseDto.getTfsId());
         }
-
+//todo 发布到生产还是要把注释打开
         if (!CollectionUtils.isEmpty(apiCaseList)) {
             for (Integer tfs:tfsIds) {
                 if (StringUtils.isNotEmpty(tfs+"")&&tfs!=0){
@@ -169,8 +169,8 @@ public class StatisticsApiCaseInfoService {
                     Long  execTimeBefore= HALF_NEXT_STATISTIC;
                     if (execTime>HALF_NEXT_STATISTIC){
                         switchCollectionName(tfs,apiCaseList,execTime);
-                    }else {
-                        switchCollectionName(tfs,apiCaseListBefore,100L);
+//                    }else {
+                        switchCollectionName(tfs,apiCaseListBefore,execTimeBefore);
                     }
 
                 }
