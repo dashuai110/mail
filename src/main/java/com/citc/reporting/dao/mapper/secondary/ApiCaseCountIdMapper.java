@@ -34,6 +34,6 @@ public interface ApiCaseCountIdMapper {
 
     void bathInsertStatisticsProjectInfo(@Param("dtoList") List<ApiCaseDto> dtoList);
 
-    List<ApiCaseCountId> selectByTime(@Param("projectIds")List<String> projectIds, @Param("startTime")Long startTime, @Param("endTime")Long endTime);
+    List<ApiCaseCountId> selectByTime(@Param("projectIds")List<String> projectIds);
 
 }

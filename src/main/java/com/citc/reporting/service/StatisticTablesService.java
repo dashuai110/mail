@@ -167,9 +167,9 @@ public class StatisticTablesService {
 
     private ApiOldDynamicAgilePlanDto switchCollectionName(String tfsId, String startTime, String endTime, List<String> projectIds) {
         ApiOldDynamicAgilePlanDto apiOldDynamicAgilePlanDto = null;
-        List<ApiCaseCountId> apiCaseCountIds = apiCaseCountIdMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
+        List<ApiCaseCountId> apiCaseCountIds = apiCaseCountIdMapper.selectByTime(projectIds);
         List<StatisticsProjectInfo> statisticsProjectInformation = statisticsProjectInfoMapper.listByProjectds(projectIds);
-        List<ApiCountId> apiCountIds = apiCountIdMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime));
+        List<ApiCountId> apiCountIds = apiCountIdMapper.selectByTime(projectIds);
         switch (Objects.requireNonNull(ReportingEnum.getById(String.valueOf(tfsId)))) {
             case NET_COLLECTION:
                 if (Long.valueOf(startTime) > HALF_NEXT_STATISTIC) {
