@@ -134,9 +134,9 @@ public class StatisticTablesService {
     @Resource
     private OrganizationMapper organizationMapper;
 
-//    private final Long HALF_NEXT_STATISTIC = 1656604800000L;
+    private final Long HALF_NEXT_STATISTIC = 1656604800000L;
 
-    private final Long HALF_NEXT_STATISTIC  =  1653407999999L;
+
     public ApiOldDynamicAgilePlanDto selectTables(String startTime, String endTime, List<String> projectIds, String organizationId) {
         Organization organization = organizationMapper.selectByPrimaryKey(organizationId);
         if (StringUtils.isEmpty(organization.getTfsId() + "")) {
