@@ -6,6 +6,7 @@ import com.citc.reporting.dao.mapper.primary.OrganizationMapper;
 import com.citc.reporting.dao.mapper.primary.ProjectMapper;
 import com.citc.reporting.dao.mapper.primary.WorkspaceMapper;
 import com.citc.reporting.dao.mapper.secondary.*;
+import com.citc.reporting.dao.mapper.secondary.ext.*;
 import com.citc.reporting.dto.ApiDefinitionDto;
 import com.citc.reporting.reportingenum.ReportingEnum;
 import com.google.common.collect.Lists;
@@ -31,103 +32,103 @@ public class StatisticsApiInfoService {
     private OrganizationMapper organizationMapper;
 
     @Resource
-    private NetAfterStatisticsTestPlanApiCaseExecuteMapper netAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private NetAfterStatisticsTestPlanApiCaseExecuteMapperExt netAfterStatisticsTestPlanApiCaseExecuteMapper;
 
 
     @Resource
-    private NetCollectionStatisticsTestPlanApiCaseExecuteMapper netCollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private NetCollectionStatisticsTestPlanApiCaseExecuteMapperExt netCollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private NetAfterStatisticsTestPlanExecuteMapper netAfterStatisticsTestPlanExecuteMapper;
+    private NetAfterStatisticsTestPlanExecuteMapperExt netAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private NetCollectionStatisticsTestPlanExecuteMapper netCollectionStatisticsTestPlanExecuteMapper;
-
-
-    @Resource
-    private WlcptocAfterStatisticsTestPlanApiCaseExecuteMapper wlcptocAfterStatisticsTestPlanApiCaseExecuteMapper;
-
-    @Resource
-    private WlcptocAfterStatisticsTestPlanExecuteMapper wlcptocAfterStatisticsTestPlanExecuteMapper;
-
-    @Resource
-    private WlcptocStatisticsTestPlanApiCaseExecuteMapper wlcptocStatisticsTestPlanApiCaseExecuteMapper;
-
-    @Resource
-    private WlcptocStatisticsTestPlanExecuteMapper wlcptocStatisticsTestPlanExecuteMapper;
+    private NetCollectionStatisticsTestPlanExecuteMapperExt netCollectionStatisticsTestPlanExecuteMapper;
 
 
     @Resource
-    private NetrdCollectionStatisticsTestPlanExecuteMapper netrdCollectionStatisticsTestPlanExecuteMapper;
+    private WlcptocAfterStatisticsTestPlanApiCaseExecuteMapperExt wlcptocAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private NetrdCollectionStatisticsTestPlanApiCaseExecuteMapper netrdCollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private WlcptocAfterStatisticsTestPlanExecuteMapperExt wlcptocAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private NetrdAfterStatisticsTestPlanExecuteMapper netrdAfterStatisticsTestPlanExecuteMapper;
+    private WlcptocStatisticsTestPlanApiCaseExecuteMapperExt wlcptocStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private NetrdAfterStatisticsTestPlanApiCaseExecuteMapper netrdAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private WlcptocStatisticsTestPlanExecuteMapperExt wlcptocStatisticsTestPlanExecuteMapper;
+
 
     @Resource
-    private ShrdcAfterStatisticsTestPlanApiCaseExecuteMapper shrdcAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private NetrdCollectionStatisticsTestPlanExecuteMapperExt netrdCollectionStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private ShrdcAfterStatisticsTestPlanExecuteMapper shrdcAfterStatisticsTestPlanExecuteMapper;
+    private NetrdCollectionStatisticsTestPlanApiCaseExecuteMapperExt netrdCollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private ShrdcCollectionStatisticsTestPlanApiCaseExecuteMapper shrdcCollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private NetrdAfterStatisticsTestPlanExecuteMapperExt netrdAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private ShrdcCollectionStatisticsTestPlanExecuteMapper shrdcCollectionStatisticsTestPlanExecuteMapper;
+    private NetrdAfterStatisticsTestPlanApiCaseExecuteMapperExt netrdAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private NetpdwAfterStatisticsTestPlanApiCaseExecuteMapper netpdwAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private ShrdcAfterStatisticsTestPlanApiCaseExecuteMapperExt shrdcAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private NetpdWcollectionStatisticsTestPlanApiCaseExecuteMapper netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private ShrdcAfterStatisticsTestPlanExecuteMapperExt shrdcAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private NetrdWcollectionAfterStatisticsTestPlanExecuteMapper netrdWcollectionAfterStatisticsTestPlanExecuteMapper;
+    private ShrdcCollectionStatisticsTestPlanApiCaseExecuteMapperExt shrdcCollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private NetrdWcollectionStatisticsTestPlanExecuteMapper netrdWcollectionStatisticsTestPlanExecuteMapper;
+    private ShrdcCollectionStatisticsTestPlanExecuteMapperExt shrdcCollectionStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private WlcptobAfterStatisticsTestPlanApiCaseExecuteMapper wlcptobAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private NetpdwAfterStatisticsTestPlanApiCaseExecuteMapperExt netpdwAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private WlcptobAfterStatisticsTestPlanExecuteMapper wlcptobAfterStatisticsTestPlanExecuteMapper;
+    private NetpdWcollectionStatisticsTestPlanApiCaseExecuteMapperExt netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private WlcptobStatisticsTestPlanApiCaseExecuteMapper wlcptobStatisticsTestPlanApiCaseExecuteMapper;
+    private NetrdWcollectionAfterStatisticsTestPlanExecuteMapperExt netrdWcollectionAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private WlcptobStatisticsTestPlanExecuteMapper wlcptobStatisticsTestPlanExecuteMapper;
+    private NetrdWcollectionStatisticsTestPlanExecuteMapperExt netrdWcollectionStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private NetpdAfterStatisticsTestPlanApiCaseExecuteMapper netpdAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private WlcptobAfterStatisticsTestPlanApiCaseExecuteMapperExt wlcptobAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private NetpdAfterStatisticsTestPlanExecuteMapper netpdAfterStatisticsTestPlanExecuteMapper;
+    private WlcptobAfterStatisticsTestPlanExecuteMapperExt wlcptobAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private NetpdCollectionStatisticsTestPlanApiCaseExecuteMapper netpdCollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private WlcptobStatisticsTestPlanApiCaseExecuteMapperExt wlcptobStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private NetpdCollectionStatisticsTestPlanExecuteMapper netpdCollectionStatisticsTestPlanExecuteMapper;
+    private WlcptobStatisticsTestPlanExecuteMapperExt wlcptobStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private FiveAfterStatisticsTestPlanApiCaseExecuteMapper fiveAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private NetpdAfterStatisticsTestPlanApiCaseExecuteMapperExt netpdAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private FiveAfterStatisticsTestPlanExecuteMapper fiveAfterStatisticsTestPlanExecuteMapper;
+    private NetpdAfterStatisticsTestPlanExecuteMapperExt netpdAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private FiveCollectionStatisticsTestPlanApiCaseExecuteMapper fiveCollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private NetpdCollectionStatisticsTestPlanApiCaseExecuteMapperExt netpdCollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private FiveCollectionStatisticsTestPlanExecuteMapper fiveCollectionStatisticsTestPlanExecuteMapper;
+    private NetpdCollectionStatisticsTestPlanExecuteMapperExt netpdCollectionStatisticsTestPlanExecuteMapper;
+
+    @Resource
+    private FiveAfterStatisticsTestPlanApiCaseExecuteMapperExt fiveAfterStatisticsTestPlanApiCaseExecuteMapper;
+
+    @Resource
+    private FiveAfterStatisticsTestPlanExecuteMapperExt fiveAfterStatisticsTestPlanExecuteMapper;
+
+    @Resource
+    private FiveCollectionStatisticsTestPlanApiCaseExecuteMapperExt fiveCollectionStatisticsTestPlanApiCaseExecuteMapper;
+
+    @Resource
+    private FiveCollectionStatisticsTestPlanExecuteMapperExt fiveCollectionStatisticsTestPlanExecuteMapper;
 
     private static final int BATH_INSERT_NUM = 100;
 
@@ -187,7 +188,7 @@ public class StatisticsApiInfoService {
             }
         }
 
-        //a 1234  b 789  13  c24 789   24789   13
+
         List<String> idList = new ArrayList<>();
         List<String> apListBefore = new ArrayList<>();
         Set<Integer> tfsIds = new HashSet<>();
@@ -202,12 +203,11 @@ public class StatisticsApiInfoService {
         }
         if (!CollectionUtils.isEmpty(idList)) {
             for (Integer tfs : tfsIds) {
-                if (StringUtils.isNotEmpty(tfs + "") && tfs != 0) {
+                if (tfs!=null && tfs != 0) {
                     Long execTime = System.currentTimeMillis();
                     Long execTimeBefore = HALF_NEXT_STATISTIC;
                     if (execTime > HALF_NEXT_STATISTIC) {
                         switchCollectionName(tfs, idList, execTime);
-//                    }else {
                         switchCollectionName(tfs, apListBefore, execTimeBefore);
                     }
                 }

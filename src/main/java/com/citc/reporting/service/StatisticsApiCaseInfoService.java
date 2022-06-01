@@ -6,6 +6,7 @@ import com.citc.reporting.dao.mapper.primary.OrganizationMapper;
 import com.citc.reporting.dao.mapper.primary.ProjectMapper;
 import com.citc.reporting.dao.mapper.primary.WorkspaceMapper;
 import com.citc.reporting.dao.mapper.secondary.*;
+import com.citc.reporting.dao.mapper.secondary.ext.*;
 import com.citc.reporting.dto.ApiCaseDto;
 import com.citc.reporting.dto.ApiDefinitionDto;
 import com.citc.reporting.reportingenum.ReportingEnum;
@@ -40,60 +41,60 @@ public class StatisticsApiCaseInfoService {
     ApiCaseCountIdMapper apiCaseCountIdMapper;
 
     @Resource
-    private FiveAfterStatisticsTestPlanApiCaseExecuteMapper fiveAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private FiveAfterStatisticsTestPlanApiCaseExecuteMapperExt fiveAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private FiveCollectionStatisticsTestPlanApiCaseExecuteMapper fiveCollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private FiveCollectionStatisticsTestPlanApiCaseExecuteMapperExt fiveCollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private NetAfterStatisticsTestPlanApiCaseExecuteMapper netAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private NetAfterStatisticsTestPlanApiCaseExecuteMapperExt netAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private   NetCollectionStatisticsTestPlanApiCaseExecuteMapper netCollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private NetCollectionStatisticsTestPlanApiCaseExecuteMapperExt netCollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private NetpdAfterStatisticsTestPlanApiCaseExecuteMapper  netpdAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private NetpdAfterStatisticsTestPlanApiCaseExecuteMapperExt netpdAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private NetpdCollectionStatisticsTestPlanApiCaseExecuteMapper netpdCollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private NetpdCollectionStatisticsTestPlanApiCaseExecuteMapperExt netpdCollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private  NetpdwAfterStatisticsTestPlanApiCaseExecuteMapper netpdwAfterStatisticsTestPlanApiCaseExecuteMapper;
-
-
-    @Resource
-    private NetrdCollectionStatisticsTestPlanApiCaseExecuteMapper netrdCollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private  NetpdwAfterStatisticsTestPlanApiCaseExecuteMapperExt netpdwAfterStatisticsTestPlanApiCaseExecuteMapper;
 
 
     @Resource
-    private NetrdAfterStatisticsTestPlanApiCaseExecuteMapper netrdAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private NetrdCollectionStatisticsTestPlanApiCaseExecuteMapperExt netrdCollectionStatisticsTestPlanApiCaseExecuteMapper;
+
 
     @Resource
-    private NetpdWcollectionStatisticsTestPlanApiCaseExecuteMapper  netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private NetrdAfterStatisticsTestPlanApiCaseExecuteMapperExt netrdAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private  NetrdwAfterStatisticsTestPlanApiCaseExecuteMapper   netrdwAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private NetpdWcollectionStatisticsTestPlanApiCaseExecuteMapperExt  netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private NetrdWcollectionStatisticsTestPlanApiCaseExecuteMapper  netrdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private  NetrdwAfterStatisticsTestPlanApiCaseExecuteMapperExt   netrdwAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private ShrdcAfterStatisticsTestPlanApiCaseExecuteMapper  shrdcAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private NetrdWcollectionStatisticsTestPlanApiCaseExecuteMapperExt  netrdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private ShrdcCollectionStatisticsTestPlanApiCaseExecuteMapper  shrdcCollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private ShrdcAfterStatisticsTestPlanApiCaseExecuteMapperExt  shrdcAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private WlcptobAfterStatisticsTestPlanApiCaseExecuteMapper  wlcptobAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private ShrdcCollectionStatisticsTestPlanApiCaseExecuteMapperExt  shrdcCollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private WlcptobStatisticsTestPlanApiCaseExecuteMapper wlcptobStatisticsTestPlanApiCaseExecuteMapper;
+    private WlcptobAfterStatisticsTestPlanApiCaseExecuteMapperExt  wlcptobAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private  WlcptocAfterStatisticsTestPlanApiCaseExecuteMapper  wlcptocAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private WlcptobStatisticsTestPlanApiCaseExecuteMapperExt wlcptobStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private  WlcptocStatisticsTestPlanApiCaseExecuteMapper wlcptocStatisticsTestPlanApiCaseExecuteMapper;
+    private  WlcptocAfterStatisticsTestPlanApiCaseExecuteMapperExt  wlcptocAfterStatisticsTestPlanApiCaseExecuteMapper;
+
+    @Resource
+    private  WlcptocStatisticsTestPlanApiCaseExecuteMapperExt wlcptocStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
     StatisticsTestPlanApiCaseExecuteMapper statisticsTestPlanApiCaseExecuteMapper;
@@ -168,15 +169,13 @@ public class StatisticsApiCaseInfoService {
             }
             tfsIds.add(apiCaseDto.getTfsId());
         }
-//todo 发布到生产还是要把注释打开
         if (!CollectionUtils.isEmpty(apiCaseList)) {
             for (Integer tfs:tfsIds) {
-                if (StringUtils.isNotEmpty(tfs+"")&&tfs!=0){
+                if (tfs!=null && tfs != 0){
                     Long execTime=System.currentTimeMillis();
                     Long  execTimeBefore= HALF_NEXT_STATISTIC;
                     if (execTime>HALF_NEXT_STATISTIC){
                         switchCollectionName(tfs,apiCaseList,execTime);
-//                    }else {
                         switchCollectionName(tfs,apiCaseListBefore,execTimeBefore);
                     }
 
@@ -236,9 +235,6 @@ public class StatisticsApiCaseInfoService {
                 }
                 break;
             case NETRD_WCOLLECTION:
-
-
-
                 if (execTime>HALF_NEXT_STATISTIC){
                     List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanExecutes = netrdAfterStatisticsTestPlanApiCaseExecuteMapper.listApids(idList);
                     // 批量删除
