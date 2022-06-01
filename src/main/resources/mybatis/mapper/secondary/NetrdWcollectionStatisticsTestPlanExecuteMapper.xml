@@ -289,12 +289,7 @@
     where id = #{id,jdbcType=VARCHAR}
   </update>
 
-  <delete id="batchDeleteStatistics" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlanExecute">
-    delete from netrd_wcollection_statistics_test_plan_execute where id in
-    <foreach collection="StatisticsTestPlanExecuteList" item="StatisticsTestPlanExecute" open="(" separator="," close=")">
-      #{StatisticsTestPlanExecute.id,jdbcType=VARCHAR}
-    </foreach>
-  </delete>
+
 
   <select id="selectByTime" resultMap="BaseResultMap">
     select DISTINCT api_id from netrd_wcollection_statistics_test_plan_execute where project_id in
@@ -304,6 +299,12 @@
     and exec_time BETWEEN #{startTime,jdbcType=BIGINT} and #{endTime,jdbcType=BIGINT}
   </select>
 
+  <delete id="batchDeleteStatistics" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlanExecute">
+    delete from netrd_wcollection_statistics_test_plan_execute where id in
+    <foreach collection="StatisticsTestPlanExecuteList" item="StatisticsTestPlanExecute" open="(" separator="," close=")">
+      #{StatisticsTestPlanExecute.id,jdbcType=VARCHAR}
+    </foreach>
+  </delete>
 
   <select id="listApids" resultMap="BaseResultMap">
     select id from netrd_wcollection_statistics_test_plan_execute where api_id not in

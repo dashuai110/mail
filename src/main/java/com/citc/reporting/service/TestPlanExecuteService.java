@@ -24,7 +24,8 @@ import java.util.stream.Collectors;
 /**
  * 接口执行统计
  *
- * @author shahaiinfo666*/
+ * @author shahaiinfo666
+ */
 @Slf4j
 @Service
 @Transactional(rollbackFor = Exception.class)
@@ -83,6 +84,19 @@ public class TestPlanExecuteService {
 
     @Resource
     private NetCollectionStatisticsTestPlanExecuteMapper netCollectionStatisticsTestPlanExecuteMapper;
+
+
+    @Resource
+    private NetrdCollectionStatisticsTestPlanExecuteMapper netrdCollectionStatisticsTestPlanExecuteMapper;
+
+    @Resource
+    private NetrdCollectionStatisticsTestPlanApiCaseExecuteMapper netrdCollectionStatisticsTestPlanApiCaseExecuteMapper;
+
+    @Resource
+    private NetrdAfterStatisticsTestPlanExecuteMapper netrdAfterStatisticsTestPlanExecuteMapper;
+
+    @Resource
+    private NetrdAfterStatisticsTestPlanApiCaseExecuteMapper netrdAfterStatisticsTestPlanApiCaseExecuteMapper;
 
 
     @Resource
@@ -171,7 +185,6 @@ public class TestPlanExecuteService {
     private final Long HALF_NEXT_STATISTIC = 1656604800000L;
 
 
-
     /**
      * 记录测试计划关联接口执行信息(包含关联场景中的接口)
      *
@@ -250,14 +263,14 @@ public class TestPlanExecuteService {
             }
         }
 
-        if (CollectionUtils.isNotEmpty(testPlanExecuteList)){
+        if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
             statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
             if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
                 switchCollectionName(String.valueOf(organization.getTfsId()), execTime, testPlanExecuteList, testPlanApiCaseExecuteList);
             }
         }
 
-        if ( CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)){
+        if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
             statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
             if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
                 switchCollectionName(String.valueOf(organization.getTfsId()), execTime, testPlanExecuteList, testPlanApiCaseExecuteList);
@@ -266,7 +279,9 @@ public class TestPlanExecuteService {
 
     }
 
-    /**测试计划动态查询入库*/
+    /**
+     * 测试计划动态查询入库
+     */
     public void saveDynamicAgile(String testPlanId) {
         try {
             //生成执行时间
@@ -531,14 +546,14 @@ public class TestPlanExecuteService {
                 break;
             case NETRD_WCOLLECTION:
                 if (execTime > HALF_NEXT_STATISTIC) {
-                    netrdWcollectionAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    netrdwAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    netrdAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    netrdAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
                 } else {
                     if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
-                        netrdWcollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                        netrdCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
                     }
                     if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
-                        netrdWcollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                        netrdCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
                     }
 
                 }

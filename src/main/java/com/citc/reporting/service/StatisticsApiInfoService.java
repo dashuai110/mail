@@ -48,14 +48,26 @@ public class StatisticsApiInfoService {
     private WlcptocAfterStatisticsTestPlanApiCaseExecuteMapper wlcptocAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private WlcptocAfterStatisticsTestPlanExecuteMapper  wlcptocAfterStatisticsTestPlanExecuteMapper;
+    private WlcptocAfterStatisticsTestPlanExecuteMapper wlcptocAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private  WlcptocStatisticsTestPlanApiCaseExecuteMapper  wlcptocStatisticsTestPlanApiCaseExecuteMapper;
+    private WlcptocStatisticsTestPlanApiCaseExecuteMapper wlcptocStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
     private WlcptocStatisticsTestPlanExecuteMapper wlcptocStatisticsTestPlanExecuteMapper;
 
+
+    @Resource
+    private NetrdCollectionStatisticsTestPlanExecuteMapper netrdCollectionStatisticsTestPlanExecuteMapper;
+
+    @Resource
+    private NetrdCollectionStatisticsTestPlanApiCaseExecuteMapper netrdCollectionStatisticsTestPlanApiCaseExecuteMapper;
+
+    @Resource
+    private NetrdAfterStatisticsTestPlanExecuteMapper netrdAfterStatisticsTestPlanExecuteMapper;
+
+    @Resource
+    private NetrdAfterStatisticsTestPlanApiCaseExecuteMapper netrdAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
     private ShrdcAfterStatisticsTestPlanApiCaseExecuteMapper shrdcAfterStatisticsTestPlanApiCaseExecuteMapper;
@@ -70,52 +82,52 @@ public class StatisticsApiInfoService {
     private ShrdcCollectionStatisticsTestPlanExecuteMapper shrdcCollectionStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private  NetpdwAfterStatisticsTestPlanApiCaseExecuteMapper   netpdwAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private NetpdwAfterStatisticsTestPlanApiCaseExecuteMapper netpdwAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private  NetpdWcollectionStatisticsTestPlanApiCaseExecuteMapper   netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private NetpdWcollectionStatisticsTestPlanApiCaseExecuteMapper netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
     private NetrdWcollectionAfterStatisticsTestPlanExecuteMapper netrdWcollectionAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private  NetrdWcollectionStatisticsTestPlanExecuteMapper   netrdWcollectionStatisticsTestPlanExecuteMapper;
+    private NetrdWcollectionStatisticsTestPlanExecuteMapper netrdWcollectionStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private  WlcptobAfterStatisticsTestPlanApiCaseExecuteMapper   wlcptobAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private WlcptobAfterStatisticsTestPlanApiCaseExecuteMapper wlcptobAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private  WlcptobAfterStatisticsTestPlanExecuteMapper   wlcptobAfterStatisticsTestPlanExecuteMapper;
+    private WlcptobAfterStatisticsTestPlanExecuteMapper wlcptobAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private  WlcptobStatisticsTestPlanApiCaseExecuteMapper   wlcptobStatisticsTestPlanApiCaseExecuteMapper;
+    private WlcptobStatisticsTestPlanApiCaseExecuteMapper wlcptobStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private  WlcptobStatisticsTestPlanExecuteMapper   wlcptobStatisticsTestPlanExecuteMapper;
+    private WlcptobStatisticsTestPlanExecuteMapper wlcptobStatisticsTestPlanExecuteMapper;
 
     @Resource
     private NetpdAfterStatisticsTestPlanApiCaseExecuteMapper netpdAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private  NetpdAfterStatisticsTestPlanExecuteMapper netpdAfterStatisticsTestPlanExecuteMapper;
+    private NetpdAfterStatisticsTestPlanExecuteMapper netpdAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private  NetpdCollectionStatisticsTestPlanApiCaseExecuteMapper netpdCollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private NetpdCollectionStatisticsTestPlanApiCaseExecuteMapper netpdCollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private  NetpdCollectionStatisticsTestPlanExecuteMapper  netpdCollectionStatisticsTestPlanExecuteMapper;
+    private NetpdCollectionStatisticsTestPlanExecuteMapper netpdCollectionStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private  FiveAfterStatisticsTestPlanApiCaseExecuteMapper  fiveAfterStatisticsTestPlanApiCaseExecuteMapper;
+    private FiveAfterStatisticsTestPlanApiCaseExecuteMapper fiveAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private FiveAfterStatisticsTestPlanExecuteMapper  fiveAfterStatisticsTestPlanExecuteMapper;
+    private FiveAfterStatisticsTestPlanExecuteMapper fiveAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
-    private   FiveCollectionStatisticsTestPlanApiCaseExecuteMapper  fiveCollectionStatisticsTestPlanApiCaseExecuteMapper;
+    private FiveCollectionStatisticsTestPlanApiCaseExecuteMapper fiveCollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    private  FiveCollectionStatisticsTestPlanExecuteMapper  fiveCollectionStatisticsTestPlanExecuteMapper;
+    private FiveCollectionStatisticsTestPlanExecuteMapper fiveCollectionStatisticsTestPlanExecuteMapper;
 
     private static final int BATH_INSERT_NUM = 100;
 
@@ -125,9 +137,7 @@ public class StatisticsApiInfoService {
     @Resource
     StatisticsTestPlanExecuteMapper statisticsTestPlanExecuteMapper;
 
-    private final Long HALF_NEXT_STATISTIC=1656604800000L;
-
-
+    private final Long HALF_NEXT_STATISTIC = 1656604800000L;
 
 
     @Transactional(rollbackFor = Exception.class)
@@ -142,37 +152,37 @@ public class StatisticsApiInfoService {
         for (ApiDefinition apiDefinition : apiDefinitionList) {
             //根据apiid去查询
             ApiDefinitionDto apiDefinitionDto = new ApiDefinitionDto();
-            Project project=projectMapper.selectByPrimaryKey(apiDefinition.getProjectId());
-            if (project!=null){
-                 workspace = workspaceMapper.selectByPrimaryKey(project.getWorkspaceId());
-                 if (workspace!=null){
-                     apiDefinitionDto.setWorspaceId(workspace.getId());
-                     apiDefinitionDto.setWorspaceName(workspace.getName());
-                     organization=organizationMapper.selectByPrimaryKey(workspace.getOrganizationId());
-                     if (organization!=null){
-                         apiDefinitionDto.setOrganizationId(organization.getId());
-                         apiDefinitionDto.setOrganizationName(organization.getName());
-                         apiDefinitionDto.setId( UUID.randomUUID().toString());
-                         apiDefinitionDto.setApiId(apiDefinition.getId());
-                         apiDefinitionDto.setCreateTime(apiDefinition.getCreateTime());
-                         apiDefinitionDto.setUpdateTime(apiDefinition.getUpdateTime());
-                         apiDefinitionDto.setProjectId(apiDefinition.getProjectId());
-                         apiDefinitionDto.setProjectName(apiDefinition.getName());
-                         apiDefinitionDto.setTfsId(organization.getTfsId());
-                         projectList.add(apiDefinitionDto);
-                     }
-                 }
+            Project project = projectMapper.selectByPrimaryKey(apiDefinition.getProjectId());
+            if (project != null) {
+                workspace = workspaceMapper.selectByPrimaryKey(project.getWorkspaceId());
+                if (workspace != null) {
+                    apiDefinitionDto.setWorspaceId(workspace.getId());
+                    apiDefinitionDto.setWorspaceName(workspace.getName());
+                    organization = organizationMapper.selectByPrimaryKey(workspace.getOrganizationId());
+                    if (organization != null) {
+                        apiDefinitionDto.setOrganizationId(organization.getId());
+                        apiDefinitionDto.setOrganizationName(organization.getName());
+                        apiDefinitionDto.setId(UUID.randomUUID().toString());
+                        apiDefinitionDto.setApiId(apiDefinition.getId());
+                        apiDefinitionDto.setCreateTime(apiDefinition.getCreateTime());
+                        apiDefinitionDto.setUpdateTime(apiDefinition.getUpdateTime());
+                        apiDefinitionDto.setProjectId(apiDefinition.getProjectId());
+                        apiDefinitionDto.setProjectName(apiDefinition.getName());
+                        apiDefinitionDto.setTfsId(organization.getTfsId());
+                        projectList.add(apiDefinitionDto);
+                    }
+                }
             }
 
         }
         //分批次批量入库
-        if (CollectionUtils.isNotEmpty(projectList)){
-            if (projectList.size()>BATH_INSERT_NUM){
+        if (CollectionUtils.isNotEmpty(projectList)) {
+            if (projectList.size() > BATH_INSERT_NUM) {
                 List<List<ApiDefinitionDto>> partitionList = Lists.partition(projectList, BATH_INSERT_NUM);
                 for (List<ApiDefinitionDto> statisticsProjectInfos : partitionList) {
                     apiCountIdMapper.bathInsertStatisticsProjectInfo(statisticsProjectInfos);
                 }
-            }else {
+            } else {
                 apiCountIdMapper.bathInsertStatisticsProjectInfo(projectList);
             }
         }
@@ -180,25 +190,25 @@ public class StatisticsApiInfoService {
         //a 1234  b 789  13  c24 789   24789   13
         List<String> idList = new ArrayList<>();
         List<String> apListBefore = new ArrayList<>();
-        Set<Integer> tfsIds =new HashSet<>();
+        Set<Integer> tfsIds = new HashSet<>();
         for (ApiDefinitionDto apiDefinitionDto : projectList) {
 
-            if (apiDefinitionDto.getCreateTime()>HALF_NEXT_STATISTIC){
+            if (apiDefinitionDto.getCreateTime() > HALF_NEXT_STATISTIC) {
                 idList.add(apiDefinitionDto.getApiId());
-            }else if (apiDefinitionDto.getCreateTime()<HALF_NEXT_STATISTIC){
+            } else if (apiDefinitionDto.getCreateTime() < HALF_NEXT_STATISTIC) {
                 apListBefore.add(apiDefinitionDto.getApiId());
             }
             tfsIds.add(apiDefinitionDto.getTfsId());
         }
         if (!CollectionUtils.isEmpty(idList)) {
-            for (Integer tfs:tfsIds) {
-                if (StringUtils.isNotEmpty(tfs+"")&&tfs!=0){
-                    Long execTime=System.currentTimeMillis();
-                    Long  execTimeBefore= HALF_NEXT_STATISTIC;
-                    if (execTime>HALF_NEXT_STATISTIC){
-                        switchCollectionName(tfs,idList,execTime);
+            for (Integer tfs : tfsIds) {
+                if (StringUtils.isNotEmpty(tfs + "") && tfs != 0) {
+                    Long execTime = System.currentTimeMillis();
+                    Long execTimeBefore = HALF_NEXT_STATISTIC;
+                    if (execTime > HALF_NEXT_STATISTIC) {
+                        switchCollectionName(tfs, idList, execTime);
 //                    }else {
-                        switchCollectionName(tfs,apListBefore,execTimeBefore);
+                        switchCollectionName(tfs, apListBefore, execTimeBefore);
                     }
                 }
             }
@@ -207,110 +217,110 @@ public class StatisticsApiInfoService {
         }
     }
 
-    private void switchCollectionName(int tfsId,List<String> idList,Long execTime){
+    private void switchCollectionName(int tfsId, List<String> idList, Long execTime) {
 
         switch (Objects.requireNonNull(ReportingEnum.getById(String.valueOf(tfsId)))) {
             case NET_COLLECTION:
-                if (execTime>HALF_NEXT_STATISTIC){
+                if (execTime > HALF_NEXT_STATISTIC) {
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = netAfterStatisticsTestPlanExecuteMapper.listApids(idList);
                     // 批量删除
-                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
+                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
                         netAfterStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
-                }else {
+                } else {
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = netCollectionStatisticsTestPlanExecuteMapper.listApids(idList);
                     // 批量删除
-                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
+                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
                         netCollectionStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
                 }
                 break;
             case FIVE_COLLECTION:
-                if (execTime>HALF_NEXT_STATISTIC){
+                if (execTime > HALF_NEXT_STATISTIC) {
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = fiveAfterStatisticsTestPlanExecuteMapper.listApids(idList);
                     // 批量删除
-                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
+                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
                         fiveAfterStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
-                }else {
+                } else {
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = fiveCollectionStatisticsTestPlanExecuteMapper.listApids(idList);
                     // 批量删除
-                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
+                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
                         fiveCollectionStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
                 }
                 break;
             case NETPD_COLLECTION:
-                if (execTime>HALF_NEXT_STATISTIC){
+                if (execTime > HALF_NEXT_STATISTIC) {
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = netpdAfterStatisticsTestPlanExecuteMapper.listApids(idList);
                     // 批量删除
-                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
+                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
                         netpdAfterStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
-                }else {
+                } else {
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = netpdCollectionStatisticsTestPlanExecuteMapper.listApids(idList);
                     // 批量删除
-                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
+                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
                         netpdCollectionStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
                 }
                 break;
             case NETRD_WCOLLECTION:
-                if (execTime>HALF_NEXT_STATISTIC){
-                    List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = netrdWcollectionAfterStatisticsTestPlanExecuteMapper.listApids(idList);
+                if (execTime > HALF_NEXT_STATISTIC) {
+                    List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = netrdAfterStatisticsTestPlanExecuteMapper.listApids(idList);
                     // 批量删除
-                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
-                        netrdWcollectionAfterStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
+                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
+                        netrdAfterStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
-                }else {
-                    List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = netrdWcollectionStatisticsTestPlanExecuteMapper.listApids(idList);
+                } else {
+                    List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = netrdCollectionStatisticsTestPlanExecuteMapper.listApids(idList);
                     // 批量删除
-                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
-                        netrdWcollectionStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
+                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
+                        netrdCollectionStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
                 }
                 break;
             case SHRDC_COLLECTION:
-                if (execTime>HALF_NEXT_STATISTIC){
+                if (execTime > HALF_NEXT_STATISTIC) {
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = shrdcAfterStatisticsTestPlanExecuteMapper.listApids(idList);
                     // 批量删除
-                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
+                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
                         shrdcAfterStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
-                }else {
+                } else {
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = shrdcCollectionStatisticsTestPlanExecuteMapper.listApids(idList);
                     // 批量删除
-                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
+                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
                         shrdcCollectionStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
                 }
                 break;
             case WLCP_COLLECTION_TOB:
-                if (execTime>HALF_NEXT_STATISTIC){
+                if (execTime > HALF_NEXT_STATISTIC) {
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = wlcptobAfterStatisticsTestPlanExecuteMapper.listApids(idList);
                     // 批量删除
-                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
+                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
                         wlcptobAfterStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
-                }else {
+                } else {
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = wlcptobStatisticsTestPlanExecuteMapper.listApids(idList);
                     // 批量删除
-                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
+                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
                         wlcptobStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
                 }
                 break;
             case WLCP_COLLECTION_TOC:
-                if (execTime>HALF_NEXT_STATISTIC){
+                if (execTime > HALF_NEXT_STATISTIC) {
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = wlcptocAfterStatisticsTestPlanExecuteMapper.listApids(idList);
                     // 批量删除
-                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
+                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
                         wlcptocAfterStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
-                }else {
+                } else {
                     List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = wlcptocStatisticsTestPlanExecuteMapper.listApids(idList);
                     // 批量删除
-                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
+                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
                         wlcptocStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
                 }

@@ -62,6 +62,13 @@ public class StatisticsApiCaseInfoService {
 
 
     @Resource
+    private NetrdCollectionStatisticsTestPlanApiCaseExecuteMapper netrdCollectionStatisticsTestPlanApiCaseExecuteMapper;
+
+
+    @Resource
+    private NetrdAfterStatisticsTestPlanApiCaseExecuteMapper netrdAfterStatisticsTestPlanApiCaseExecuteMapper;
+
+    @Resource
     private NetpdWcollectionStatisticsTestPlanApiCaseExecuteMapper  netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
@@ -229,17 +236,20 @@ public class StatisticsApiCaseInfoService {
                 }
                 break;
             case NETRD_WCOLLECTION:
+
+
+
                 if (execTime>HALF_NEXT_STATISTIC){
-                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanExecutes = netrdwAfterStatisticsTestPlanApiCaseExecuteMapper.listApids(idList);
+                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanExecutes = netrdAfterStatisticsTestPlanApiCaseExecuteMapper.listApids(idList);
                     // 批量删除
                     if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
-                        netrdwAfterStatisticsTestPlanApiCaseExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
+                        netrdAfterStatisticsTestPlanApiCaseExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
                 }else {
-                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanExecutes = netrdWcollectionStatisticsTestPlanApiCaseExecuteMapper.listApids(idList);
+                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanExecutes = netrdCollectionStatisticsTestPlanApiCaseExecuteMapper.listApids(idList);
                     // 批量删除
                     if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
-                        netrdWcollectionStatisticsTestPlanApiCaseExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
+                        netrdCollectionStatisticsTestPlanApiCaseExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
                 }
                 break;
