@@ -324,7 +324,7 @@
 
 
   <select id="selectByTime" resultMap="BaseResultMap">
-    SELECT  DISTINCT api_case_id  from netrd_after_statistics_test_plan_execute  where project_id in
+    SELECT  DISTINCT api_id  from netrd_after_statistics_test_plan_execute  where project_id in
     <foreach collection="projectIds" item="projectId" separator="," open="(" close=")">
       #{projectId}
     </foreach>
