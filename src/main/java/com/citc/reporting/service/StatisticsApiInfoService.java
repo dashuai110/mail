@@ -213,7 +213,10 @@ public class StatisticsApiInfoService {
                 }
             }
 
-
+            List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = statisticsTestPlanExecuteMapper.listApids(apListBefore);
+            if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
+                statisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
+            }
         }
     }
 

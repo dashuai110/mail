@@ -97,7 +97,7 @@ public class StatisticsApiCaseInfoService {
     private  WlcptocStatisticsTestPlanApiCaseExecuteMapperExt wlcptocStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
-    StatisticsTestPlanApiCaseExecuteMapper statisticsTestPlanApiCaseExecuteMapper;
+    private  StatisticsTestPlanApiCaseExecuteMapper statisticsTestPlanApiCaseExecuteMapper;
 
     private static final int BATH_INSERT_NUM = 100;
 
@@ -181,8 +181,10 @@ public class StatisticsApiCaseInfoService {
 
                 }
             }
-
-
+            List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanExecutes = statisticsTestPlanApiCaseExecuteMapper.listApids(apiCaseListBefore);
+            if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
+                statisticsTestPlanApiCaseExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
+            }
         }
     }
 
