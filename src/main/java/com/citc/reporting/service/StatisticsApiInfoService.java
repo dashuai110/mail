@@ -208,6 +208,7 @@ public class StatisticsApiInfoService {
                     Long execTimeBefore = HALF_NEXT_STATISTIC;
                     if (execTime > HALF_NEXT_STATISTIC) {
                         switchCollectionName(tfs, idList, execTime);
+                    }else {
                         switchCollectionName(tfs, apListBefore, execTimeBefore);
                     }
                 }

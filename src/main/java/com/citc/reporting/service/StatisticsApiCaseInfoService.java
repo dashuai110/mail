@@ -176,6 +176,7 @@ public class StatisticsApiCaseInfoService {
                     Long  execTimeBefore= HALF_NEXT_STATISTIC;
                     if (execTime>HALF_NEXT_STATISTIC){
                         switchCollectionName(tfs,apiCaseList,execTime);
+                    }else {
                         switchCollectionName(tfs,apiCaseListBefore,execTimeBefore);
                     }
 
