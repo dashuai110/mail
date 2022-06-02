@@ -24,9 +24,15 @@ public class ApiStatisticController {
        return statisticTablesService.selectTables( startTime, endTime, projectIds,organizationId);
     }
 
-    /**迁移接口*/
+    /**迁移接口6点之前的*/
     @GetMapping(value = "/transfer/statisticTables")
-    public void transferTables(@RequestParam String organizationId) {
-         statisticTablesService.transferTables(organizationId);
+    public void transferTables(@RequestParam String organizationId,@RequestParam Long startTime, @RequestParam Long endTime  ) {
+        statisticTablesService.transferTables(organizationId,startTime,endTime);
+    }
+
+    /**迁移接口6点之后的*/
+    @GetMapping(value = "/transferAfterTables/statisticTables")
+    public void transferAfterTables(@RequestParam String organizationId,@RequestParam Long startTime, @RequestParam Long endTime  ) {
+        statisticTablesService.transferAfterTables(organizationId,startTime,endTime);
     }
 }

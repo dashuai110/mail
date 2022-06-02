@@ -22,6 +22,7 @@ import static java.util.stream.Collectors.toList;
 
 /**
  * 统计类
+ *
  * @author shahaiinfo666
  */
 @Slf4j
@@ -151,25 +152,242 @@ public class StatisticTablesService {
     }
 
 
-    public void transferTables( String organizationId) {
+    public void transferAfterTables(String organizationId, Long startTime, Long endTime) {
         Organization organization = organizationMapper.selectByPrimaryKey(organizationId);
         if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
-            StatisticsTestPlanApiCaseExecuteExample statisticsTestPlanApiCaseExecuteExample=new StatisticsTestPlanApiCaseExecuteExample();
-            statisticsTestPlanApiCaseExecuteExample.createCriteria().andOrganizationIdEqualTo(organizationId);
-            StatisticsTestPlanExecuteExample statisticsProjectInfoExample=new StatisticsTestPlanExecuteExample();
-            statisticsProjectInfoExample.createCriteria().andOrganizationIdEqualTo(organizationId);
-            List<StatisticsTestPlanExecute> testPlanExecuteList=statisticsTestPlanExecuteMapper.selectByExample(statisticsProjectInfoExample);
-            List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecuteList= statisticsTestPlanApiCaseExecuteMapper.selectByExample(statisticsTestPlanApiCaseExecuteExample);
-            Long execTime=System.currentTimeMillis();
+            StatisticsTestPlanApiCaseExecuteExample statisticsTestPlanApiCaseExecuteExample = new StatisticsTestPlanApiCaseExecuteExample();
+            statisticsTestPlanApiCaseExecuteExample.createCriteria().andOrganizationIdEqualTo(organizationId).andExecTimeBetween(startTime, endTime);
+            StatisticsTestPlanExecuteExample statisticsProjectInfoExample = new StatisticsTestPlanExecuteExample();
+            statisticsProjectInfoExample.createCriteria().andOrganizationIdEqualTo(organizationId).andExecTimeBetween(startTime, endTime);
+            List<StatisticsTestPlanExecute> testPlanExecuteList = statisticsTestPlanExecuteMapper.selectByExample(statisticsProjectInfoExample);
+            List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecuteList = statisticsTestPlanApiCaseExecuteMapper.selectByExample(statisticsTestPlanApiCaseExecuteExample);
+            Long execTime = System.currentTimeMillis();
 
-            testPlanExecuteService.switchCollectionName(String.valueOf(organization.getTfsId()),execTime,testPlanExecuteList,statisticsTestPlanApiCaseExecuteList);
+            switchCollectionAfterName(String.valueOf(organization.getTfsId()), execTime, testPlanExecuteList, statisticsTestPlanApiCaseExecuteList);
         }
 
 
     }
 
 
-//todo 不按照上半年下半年和上下半年联合组装查询直接都查询
+    public void switchCollectionAfterName(String tfsId, Long execTime, List<StatisticsTestPlanExecute> testPlanExecuteList, List<StatisticsTestPlanApiCaseExecute> testPlanApiCaseExecuteList) {
+        List<StatisticsTestPlanExecute> testPlanExecuteListRemove=new ArrayList<>();
+        List<StatisticsTestPlanApiCaseExecute> testPlanApiCaseExecutes=new ArrayList<>();
+        switch (Objects.requireNonNull(ReportingEnum.getById(String.valueOf(tfsId)))) {
+            case NET_COLLECTION:
+                if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                        for (StatisticsTestPlanExecute statisticsTestPlanExecute : testPlanExecuteList) {
+                            NetCollectionStatisticsTestPlanExecute  netCollectionStatisticsTestPlanExecute = netCollectionStatisticsTestPlanExecuteMapper.selectByPrimaryKey(statisticsTestPlanExecute.getId());
+                            if (netCollectionStatisticsTestPlanExecute==null){
+                                testPlanExecuteListRemove.add(statisticsTestPlanExecute);
+                            }
+                        }
+                    }
+                    if (CollectionUtils.isNotEmpty(testPlanExecuteListRemove)){
+                        netCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteListRemove);
+                    }
+
+                    if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                        for (StatisticsTestPlanApiCaseExecute statisticsTestPlanApiCaseExecute : testPlanApiCaseExecuteList) {
+                            NetCollectionStatisticsTestPlanApiCaseExecute  netCollectionStatisticsTestPlanApiCaseExecute = netCollectionStatisticsTestPlanApiCaseExecuteMapper.selectByPrimaryKey(statisticsTestPlanApiCaseExecute.getId());
+                            if (netCollectionStatisticsTestPlanApiCaseExecute==null){
+                                testPlanApiCaseExecutes.add(statisticsTestPlanApiCaseExecute);
+                            }
+
+                        }
+                    }
+
+                if (CollectionUtils.isNotEmpty(testPlanApiCaseExecutes)){
+                    netCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecutes);
+                }
+                break;
+            case FIVE_COLLECTION:
+                if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                    for (StatisticsTestPlanExecute statisticsTestPlanExecute : testPlanExecuteList) {
+                        FiveCollectionStatisticsTestPlanExecute  netCollectionStatisticsTestPlanExecute = fiveCollectionStatisticsTestPlanExecuteMapper.selectByPrimaryKey(statisticsTestPlanExecute.getId());
+                        if (netCollectionStatisticsTestPlanExecute==null){
+                            testPlanExecuteListRemove.add(statisticsTestPlanExecute);
+                        }
+                    }
+                }
+                if (CollectionUtils.isNotEmpty(testPlanExecuteListRemove)){
+                    fiveCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteListRemove);
+                }
+                if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                    for (StatisticsTestPlanApiCaseExecute statisticsTestPlanApiCaseExecute : testPlanApiCaseExecuteList) {
+                        FiveCollectionStatisticsTestPlanApiCaseExecute  netCollectionStatisticsTestPlanApiCaseExecute = fiveCollectionStatisticsTestPlanApiCaseExecuteMapper.selectByPrimaryKey(statisticsTestPlanApiCaseExecute.getId());
+                        if (netCollectionStatisticsTestPlanApiCaseExecute==null){
+                            testPlanApiCaseExecutes.add(statisticsTestPlanApiCaseExecute);
+                        }
+
+                    }
+                }
+                if (CollectionUtils.isNotEmpty(testPlanApiCaseExecutes)){
+                    fiveCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecutes);
+                }
+                break;
+            case NETPD_COLLECTION:
+                if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                    for (StatisticsTestPlanExecute statisticsTestPlanExecute : testPlanExecuteList) {
+                        NetpdCollectionStatisticsTestPlanExecute  netCollectionStatisticsTestPlanExecute = netpdCollectionStatisticsTestPlanExecuteMapper.selectByPrimaryKey(statisticsTestPlanExecute.getId());
+                        if (netCollectionStatisticsTestPlanExecute==null){
+                            testPlanExecuteListRemove.add(statisticsTestPlanExecute);
+                        }
+                    }
+                }
+                if (CollectionUtils.isNotEmpty(testPlanExecuteListRemove)){
+                    netpdCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteListRemove);
+                }
+
+                if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                    for (StatisticsTestPlanApiCaseExecute statisticsTestPlanApiCaseExecute : testPlanApiCaseExecuteList) {
+                        NetpdCollectionStatisticsTestPlanApiCaseExecute  netCollectionStatisticsTestPlanApiCaseExecute = netpdCollectionStatisticsTestPlanApiCaseExecuteMapper.selectByPrimaryKey(statisticsTestPlanApiCaseExecute.getId());
+                        if (netCollectionStatisticsTestPlanApiCaseExecute==null){
+                            testPlanApiCaseExecutes.add(statisticsTestPlanApiCaseExecute);
+                        }
+
+                    }
+                }
+
+                if (CollectionUtils.isNotEmpty(testPlanApiCaseExecutes)){
+                    netpdCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecutes);
+                }
+
+                break;
+            case NETRD_WCOLLECTION:
+                if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                    for (StatisticsTestPlanExecute statisticsTestPlanExecute : testPlanExecuteList) {
+                        NetrdCollectionStatisticsTestPlanExecute  netCollectionStatisticsTestPlanExecute = netrdCollectionStatisticsTestPlanExecuteMapper.selectByPrimaryKey(statisticsTestPlanExecute.getId());
+                        if (netCollectionStatisticsTestPlanExecute==null){
+                            testPlanExecuteListRemove.add(statisticsTestPlanExecute);
+                        }
+                    }
+                }
+                if (CollectionUtils.isNotEmpty(testPlanExecuteListRemove)){
+                    netrdCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteListRemove);
+                }
+
+                if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                    for (StatisticsTestPlanApiCaseExecute statisticsTestPlanApiCaseExecute : testPlanApiCaseExecuteList) {
+                        NetrdCollectionStatisticsTestPlanApiCaseExecute  netCollectionStatisticsTestPlanApiCaseExecute = netrdCollectionStatisticsTestPlanApiCaseExecuteMapper.selectByPrimaryKey(statisticsTestPlanApiCaseExecute.getId());
+                        if (netCollectionStatisticsTestPlanApiCaseExecute==null){
+                            testPlanApiCaseExecutes.add(statisticsTestPlanApiCaseExecute);
+                        }
+
+                    }
+                }
+                if (CollectionUtils.isNotEmpty(testPlanApiCaseExecutes)){
+                    netrdCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecutes);
+                }
+
+                break;
+            case SHRDC_COLLECTION:
+                if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                    for (StatisticsTestPlanExecute statisticsTestPlanExecute : testPlanExecuteList) {
+                        ShrdcCollectionStatisticsTestPlanExecute  netCollectionStatisticsTestPlanExecute = shrdcCollectionStatisticsTestPlanExecuteMapper.selectByPrimaryKey(statisticsTestPlanExecute.getId());
+                        if (netCollectionStatisticsTestPlanExecute==null){
+                            testPlanExecuteListRemove.add(statisticsTestPlanExecute);
+                        }
+                    }
+                }
+                if (CollectionUtils.isNotEmpty(testPlanExecuteListRemove)){
+                    shrdcCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteListRemove);
+                }
+
+                if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                    for (StatisticsTestPlanApiCaseExecute statisticsTestPlanApiCaseExecute : testPlanApiCaseExecuteList) {
+                        ShrdcCollectionStatisticsTestPlanApiCaseExecute  netCollectionStatisticsTestPlanApiCaseExecute = shrdcCollectionStatisticsTestPlanApiCaseExecuteMapper.selectByPrimaryKey(statisticsTestPlanApiCaseExecute.getId());
+                        if (netCollectionStatisticsTestPlanApiCaseExecute==null){
+                            testPlanApiCaseExecutes.add(statisticsTestPlanApiCaseExecute);
+                        }
+
+                    }
+                }
+
+                if (CollectionUtils.isNotEmpty(testPlanApiCaseExecutes)){
+                    shrdcCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecutes);
+                }
+                break;
+            case WLCP_COLLECTION_TOB:
+                if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                    for (StatisticsTestPlanExecute statisticsTestPlanExecute : testPlanExecuteList) {
+                        WlcptobStatisticsTestPlanExecute  netCollectionStatisticsTestPlanExecute = wlcptobStatisticsTestPlanExecuteMapper.selectByPrimaryKey(statisticsTestPlanExecute.getId());
+                        if (netCollectionStatisticsTestPlanExecute==null){
+                            testPlanExecuteListRemove.add(statisticsTestPlanExecute);
+                        }
+                    }
+                }
+                if (CollectionUtils.isNotEmpty(testPlanExecuteListRemove)){
+                    wlcptobStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteListRemove);
+                }
+
+                if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                    for (StatisticsTestPlanApiCaseExecute statisticsTestPlanApiCaseExecute : testPlanApiCaseExecuteList) {
+                        WlcptobStatisticsTestPlanApiCaseExecute  netCollectionStatisticsTestPlanApiCaseExecute = wlcptobStatisticsTestPlanApiCaseExecuteMapper.selectByPrimaryKey(statisticsTestPlanApiCaseExecute.getId());
+                        if (netCollectionStatisticsTestPlanApiCaseExecute==null){
+                            testPlanApiCaseExecutes.add(statisticsTestPlanApiCaseExecute);
+                        }
+
+                    }
+                }
+                if (CollectionUtils.isNotEmpty(testPlanApiCaseExecutes)){
+                    wlcptobStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecutes);
+                }
+                break;
+            case WLCP_COLLECTION_TOC:
+
+
+
+                if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                    for (StatisticsTestPlanExecute statisticsTestPlanExecute : testPlanExecuteList) {
+                        WlcptocStatisticsTestPlanExecute  netCollectionStatisticsTestPlanExecute = wlcptocStatisticsTestPlanExecuteMapper.selectByPrimaryKey(statisticsTestPlanExecute.getId());
+                        if (netCollectionStatisticsTestPlanExecute==null){
+                            testPlanExecuteListRemove.add(statisticsTestPlanExecute);
+                        }
+                    }
+                }
+                if (CollectionUtils.isNotEmpty(testPlanExecuteListRemove)){
+                    wlcptocStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteListRemove);
+                }
+
+                if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                    for (StatisticsTestPlanApiCaseExecute statisticsTestPlanApiCaseExecute : testPlanApiCaseExecuteList) {
+                        WlcptocStatisticsTestPlanApiCaseExecute  netCollectionStatisticsTestPlanApiCaseExecute = wlcptocStatisticsTestPlanApiCaseExecuteMapper.selectByPrimaryKey(statisticsTestPlanApiCaseExecute.getId());
+                        if (netCollectionStatisticsTestPlanApiCaseExecute==null){
+                            testPlanApiCaseExecutes.add(statisticsTestPlanApiCaseExecute);
+                        }
+
+                    }
+                }
+                if (CollectionUtils.isNotEmpty(testPlanApiCaseExecutes)){
+                    wlcptocStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecutes);
+                }
+                break;
+            default:
+                break;
+        }
+    }
+
+
+    public void transferTables(String organizationId, Long startTime, Long endTime) {
+        Organization organization = organizationMapper.selectByPrimaryKey(organizationId);
+        if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
+            StatisticsTestPlanApiCaseExecuteExample statisticsTestPlanApiCaseExecuteExample = new StatisticsTestPlanApiCaseExecuteExample();
+            statisticsTestPlanApiCaseExecuteExample.createCriteria().andOrganizationIdEqualTo(organizationId).andExecTimeBetween(startTime, endTime);
+            StatisticsTestPlanExecuteExample statisticsProjectInfoExample = new StatisticsTestPlanExecuteExample();
+            statisticsProjectInfoExample.createCriteria().andOrganizationIdEqualTo(organizationId).andExecTimeBetween(startTime, endTime);
+            List<StatisticsTestPlanExecute> testPlanExecuteList = statisticsTestPlanExecuteMapper.selectByExample(statisticsProjectInfoExample);
+            List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecuteList = statisticsTestPlanApiCaseExecuteMapper.selectByExample(statisticsTestPlanApiCaseExecuteExample);
+            Long execTime = System.currentTimeMillis();
+
+            testPlanExecuteService.switchCollectionName(String.valueOf(organization.getTfsId()), execTime, testPlanExecuteList, statisticsTestPlanApiCaseExecuteList);
+        }
+
+
+    }
+
+
+    //todo 不按照上半年下半年和上下半年联合组装查询直接都查询
     private ApiOldDynamicAgilePlanDto switchCollectionName(String tfsId, String startTime, String endTime, List<String> projectIds) {
         ApiOldDynamicAgilePlanDto apiOldDynamicAgilePlanDto = null;
         List<ApiCaseCountId> apiCaseCountIds = apiCaseCountIdMapper.selectByTime(projectIds);
@@ -181,8 +399,8 @@ public class StatisticTablesService {
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteList = netAfterStatisticsTestPlanExecuteMapper.selectByTime(projectIds, HALF_NEXT_STATISTIC, Long.valueOf(endTime)).parallelStream().collect(toList());
                 List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesBefore = netCollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBefore = netCollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
-                    statisticsTestPlanApiCaseExecutes.addAll(statisticsTestPlanApiCaseExecutesBefore);
-                    statisticsTestPlanExecuteList.addAll(statisticsTestPlanExecuteListBefore);
+                statisticsTestPlanApiCaseExecutes.addAll(statisticsTestPlanApiCaseExecutesBefore);
+                statisticsTestPlanExecuteList.addAll(statisticsTestPlanExecuteListBefore);
                 apiOldDynamicAgilePlanDto = convertToApiOldDynamicAgilePlanDto(statisticsTestPlanApiCaseExecutes, apiCaseCountIds, statisticsTestPlanExecuteList, statisticsProjectInformation, apiCountIds);
 
                 break;
@@ -191,8 +409,8 @@ public class StatisticTablesService {
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListFive = fiveAfterStatisticsTestPlanExecuteMapper.selectByTime(projectIds, HALF_NEXT_STATISTIC, Long.valueOf(endTime)).parallelStream().collect(toList());
                 List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesBeforeFive = fiveCollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBeforeFive = fiveCollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
-                    statisticsTestPlanApiCaseExecutesFive.addAll(statisticsTestPlanApiCaseExecutesBeforeFive);
-                    statisticsTestPlanExecuteListFive.addAll(statisticsTestPlanExecuteListBeforeFive);
+                statisticsTestPlanApiCaseExecutesFive.addAll(statisticsTestPlanApiCaseExecutesBeforeFive);
+                statisticsTestPlanExecuteListFive.addAll(statisticsTestPlanExecuteListBeforeFive);
                 statisticsTestPlanExecuteListFive.addAll(statisticsTestPlanExecuteListBeforeFive);
                 apiOldDynamicAgilePlanDto = convertToApiOldDynamicAgilePlanDto(statisticsTestPlanApiCaseExecutesFive, apiCaseCountIds, statisticsTestPlanExecuteListFive, statisticsProjectInformation, apiCountIds);
 
@@ -202,8 +420,8 @@ public class StatisticTablesService {
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListNet = netpdAfterStatisticsTestPlanExecuteMapper.selectByTime(projectIds, HALF_NEXT_STATISTIC, Long.valueOf(endTime)).parallelStream().collect(toList());
                 List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesBeforeNet = netpdCollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBeforeNet = netpdCollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
-                    statisticsTestPlanApiCaseExecutesNet.addAll(statisticsTestPlanApiCaseExecutesBeforeNet);
-                    statisticsTestPlanExecuteListNet.addAll(statisticsTestPlanExecuteListBeforeNet);
+                statisticsTestPlanApiCaseExecutesNet.addAll(statisticsTestPlanApiCaseExecutesBeforeNet);
+                statisticsTestPlanExecuteListNet.addAll(statisticsTestPlanExecuteListBeforeNet);
                 apiOldDynamicAgilePlanDto = convertToApiOldDynamicAgilePlanDto(statisticsTestPlanApiCaseExecutesNet, apiCaseCountIds, statisticsTestPlanExecuteListNet, statisticsProjectInformation, apiCountIds);
                 break;
             case NETRD_WCOLLECTION:
@@ -211,8 +429,8 @@ public class StatisticTablesService {
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListNetWork = netrdAfterStatisticsTestPlanExecuteMapper.selectByTime(projectIds, HALF_NEXT_STATISTIC, Long.valueOf(endTime)).parallelStream().collect(toList());
                 List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesBeforeNetWork = netrdCollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBeforeNetwork = netrdCollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
-                    statisticsTestPlanApiCaseExecutesNetWork.addAll(statisticsTestPlanApiCaseExecutesBeforeNetWork);
-                    statisticsTestPlanExecuteListNetWork.addAll(statisticsTestPlanExecuteListBeforeNetwork);
+                statisticsTestPlanApiCaseExecutesNetWork.addAll(statisticsTestPlanApiCaseExecutesBeforeNetWork);
+                statisticsTestPlanExecuteListNetWork.addAll(statisticsTestPlanExecuteListBeforeNetwork);
                 apiOldDynamicAgilePlanDto = convertToApiOldDynamicAgilePlanDto(statisticsTestPlanApiCaseExecutesNetWork, apiCaseCountIds, statisticsTestPlanExecuteListNetWork, statisticsProjectInformation, apiCountIds);
 
                 break;
@@ -221,8 +439,8 @@ public class StatisticTablesService {
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListSH = shrdcAfterStatisticsTestPlanExecuteMapper.selectByTime(projectIds, HALF_NEXT_STATISTIC, Long.valueOf(endTime)).parallelStream().collect(toList());
                 List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesBeforeSH = shrdcCollectionStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBeforeSH = shrdcCollectionStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
-                 statisticsTestPlanApiCaseExecutesSH.addAll(statisticsTestPlanApiCaseExecutesBeforeSH);
-                 statisticsTestPlanExecuteListSH.addAll(statisticsTestPlanExecuteListBeforeSH);
+                statisticsTestPlanApiCaseExecutesSH.addAll(statisticsTestPlanApiCaseExecutesBeforeSH);
+                statisticsTestPlanExecuteListSH.addAll(statisticsTestPlanExecuteListBeforeSH);
                 apiOldDynamicAgilePlanDto = convertToApiOldDynamicAgilePlanDto(statisticsTestPlanApiCaseExecutesSH, apiCaseCountIds, statisticsTestPlanExecuteListSH, statisticsProjectInformation, apiCountIds);
 
                 break;
@@ -231,8 +449,8 @@ public class StatisticTablesService {
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListWLCP = wlcptobAfterStatisticsTestPlanExecuteMapper.selectByTime(projectIds, HALF_NEXT_STATISTIC, Long.valueOf(endTime)).parallelStream().collect(toList());
                 List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesBeforeWLCP = wlcptobStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBeforeWLCP = wlcptobStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
-                 statisticsTestPlanApiCaseExecutesWLCP.addAll(statisticsTestPlanApiCaseExecutesBeforeWLCP);
-                    statisticsTestPlanExecuteListWLCP.addAll(statisticsTestPlanExecuteListBeforeWLCP);
+                statisticsTestPlanApiCaseExecutesWLCP.addAll(statisticsTestPlanApiCaseExecutesBeforeWLCP);
+                statisticsTestPlanExecuteListWLCP.addAll(statisticsTestPlanExecuteListBeforeWLCP);
                 apiOldDynamicAgilePlanDto = convertToApiOldDynamicAgilePlanDto(statisticsTestPlanApiCaseExecutesWLCP, apiCaseCountIds, statisticsTestPlanExecuteListWLCP, statisticsProjectInformation, apiCountIds);
 
                 break;
@@ -241,8 +459,8 @@ public class StatisticTablesService {
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListToC = wlcptocAfterStatisticsTestPlanExecuteMapper.selectByTime(projectIds, HALF_NEXT_STATISTIC, Long.valueOf(endTime)).parallelStream().collect(toList());
                 List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesBeforeToC = wlcptocStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListBeforeToC = wlcptocStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), HALF_NEXT_STATISTIC).parallelStream().collect(toList());
-                 statisticsTestPlanApiCaseExecutesToC.addAll(statisticsTestPlanApiCaseExecutesBeforeToC);
-                    statisticsTestPlanExecuteListToC.addAll(statisticsTestPlanExecuteListBeforeToC);
+                statisticsTestPlanApiCaseExecutesToC.addAll(statisticsTestPlanApiCaseExecutesBeforeToC);
+                statisticsTestPlanExecuteListToC.addAll(statisticsTestPlanExecuteListBeforeToC);
                 apiOldDynamicAgilePlanDto = convertToApiOldDynamicAgilePlanDto(statisticsTestPlanApiCaseExecutesToC, apiCaseCountIds, statisticsTestPlanExecuteListToC, statisticsProjectInformation, apiCountIds);
 
                 break;
