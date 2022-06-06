@@ -23,14 +23,14 @@ public class ApiStatisticController {
 
     /**迁移接口6点之前的*/
     @GetMapping(value = "/transferapi/statisticTables")
-    public void transferTables(@RequestParam String organizationId, @RequestParam Long startTime, @RequestParam Long endTime, @PathVariable int goPage, @PathVariable int pageSize) {
-        statisticTablesService.transferTablesApi(organizationId,startTime,endTime,goPage,pageSize);
+    public void transferTables(@RequestParam String organizationId, @RequestParam Long startTime, @RequestParam Long endTime) {
+        statisticTablesService.transferTablesApi(organizationId,startTime,endTime);
     }
 
     /**迁移接口6点之前的*/
     @GetMapping(value = "/transferapicase/statisticTables")
-    public void transferTablesApiCase(@RequestParam String organizationId, @RequestParam Long startTime, @RequestParam Long endTime, @PathVariable int goPage, @PathVariable int pageSize) {
-        statisticTablesService.transferTablesApiCase(organizationId,startTime,endTime,goPage,pageSize);
+    public void transferTablesApiCase(@RequestParam String organizationId, @RequestParam Long startTime, @RequestParam Long endTime ) {
+        statisticTablesService.transferTablesApiCase(organizationId,startTime,endTime);
     }
 
     /**迁移接口6点之后的*/

@@ -383,7 +383,7 @@ public class StatisticTablesService {
     }
 
 //todo 分页查询
-    public void transferTablesApiCase(String organizationId, Long startTime, Long endTime,  int goPage,  int pageSize) {
+    public void transferTablesApiCase(String organizationId, Long startTime, Long endTime) {
         Organization organization = organizationMapper.selectByPrimaryKey(organizationId);
         if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
             StatisticsTestPlanApiCaseExecuteExample statisticsTestPlanApiCaseExecuteExample = new StatisticsTestPlanApiCaseExecuteExample();
@@ -414,9 +414,8 @@ public class StatisticTablesService {
 
 
 
-    public void transferTablesApi(String organizationId, Long startTime, Long endTime,  int goPage,  int pageSize) {
+    public void transferTablesApi(String organizationId, Long startTime, Long endTime) {
         Organization organization = organizationMapper.selectByPrimaryKey(organizationId);
-        Page<Object> page = PageHelper.startPage(goPage, pageSize, true);
         if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
             StatisticsTestPlanExecuteExample statisticsProjectInfoExample = new StatisticsTestPlanExecuteExample();
             statisticsProjectInfoExample.createCriteria().andOrganizationIdEqualTo(organizationId).andExecTimeBetween(startTime, endTime);
