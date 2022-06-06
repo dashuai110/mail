@@ -3,10 +3,7 @@ package com.citc.reporting.controller;
 import com.citc.reporting.dto.ApiOldDynamicAgilePlanDto;
 import com.citc.reporting.service.StatisticTablesService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -25,9 +22,15 @@ public class ApiStatisticController {
     }
 
     /**迁移接口6点之前的*/
-    @GetMapping(value = "/transfer/statisticTables")
-    public void transferTables(@RequestParam String organizationId,@RequestParam Long startTime, @RequestParam Long endTime  ) {
-        statisticTablesService.transferTables(organizationId,startTime,endTime);
+    @GetMapping(value = "/transferapi/statisticTables")
+    public void transferTables(@RequestParam String organizationId, @RequestParam Long startTime, @RequestParam Long endTime, @PathVariable int goPage, @PathVariable int pageSize) {
+        statisticTablesService.transferTablesApi(organizationId,startTime,endTime,goPage,pageSize);
+    }
+
+    /**迁移接口6点之前的*/
+    @GetMapping(value = "/transferapicase/statisticTables")
+    public void transferTablesApiCase(@RequestParam String organizationId, @RequestParam Long startTime, @RequestParam Long endTime, @PathVariable int goPage, @PathVariable int pageSize) {
+        statisticTablesService.transferTablesApiCase(organizationId,startTime,endTime,goPage,pageSize);
     }
 
     /**迁移接口6点之后的*/

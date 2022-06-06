@@ -1,17 +1,25 @@
 package com.citc.reporting.service;
 
 import com.citc.reporting.dao.entity.*;
+import com.citc.reporting.dao.example.TestPlanReportExample;
 import com.citc.reporting.dao.mapper.primary.OrganizationMapper;
 import com.citc.reporting.dao.mapper.secondary.*;
 import com.citc.reporting.dao.mapper.secondary.ext.*;
 import com.citc.reporting.dto.ApiOldDynamicAgilePlanDto;
 import com.citc.reporting.reportingenum.ReportingEnum;
+import com.citc.reporting.util.PageUtils;
+import com.citc.reporting.util.Pager;
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import com.mysql.cj.util.LogUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.annotation.Resource;
@@ -45,7 +53,8 @@ public class StatisticTablesService {
     @Resource
     private NetAfterStatisticsTestPlanApiCaseExecuteMapperExt netAfterStatisticsTestPlanApiCaseExecuteMapper;
 
-
+    //每页查询条数
+    private static final int PAGE_SIZE = 2000;
     @Resource
     private NetCollectionStatisticsTestPlanApiCaseExecuteMapperExt netCollectionStatisticsTestPlanApiCaseExecuteMapper;
 
@@ -142,11 +151,16 @@ public class StatisticTablesService {
 
     private final Long HALF_NEXT_STATISTIC = 1656604800000L;
 
+    @Value("${reporting.type.switch}")
+    private   int type;
 
     public ApiOldDynamicAgilePlanDto selectTables(String startTime, String endTime, List<String> projectIds, String organizationId) {
         Organization organization = organizationMapper.selectByPrimaryKey(organizationId);
         if (StringUtils.isEmpty(organization.getTfsId() + "")) {
             return null;
+        }
+        if (type==0){
+            return  switchCollectionNameOld( startTime, endTime, projectIds);
         }
         return switchCollectionName(String.valueOf(organization.getTfsId()), startTime, endTime, projectIds);
     }
@@ -368,23 +382,85 @@ public class StatisticTablesService {
         }
     }
 
-
-    public void transferTables(String organizationId, Long startTime, Long endTime) {
+//todo 分页查询
+    public void transferTablesApiCase(String organizationId, Long startTime, Long endTime,  int goPage,  int pageSize) {
         Organization organization = organizationMapper.selectByPrimaryKey(organizationId);
         if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
             StatisticsTestPlanApiCaseExecuteExample statisticsTestPlanApiCaseExecuteExample = new StatisticsTestPlanApiCaseExecuteExample();
             statisticsTestPlanApiCaseExecuteExample.createCriteria().andOrganizationIdEqualTo(organizationId).andExecTimeBetween(startTime, endTime);
-            StatisticsTestPlanExecuteExample statisticsProjectInfoExample = new StatisticsTestPlanExecuteExample();
-            statisticsProjectInfoExample.createCriteria().andOrganizationIdEqualTo(organizationId).andExecTimeBetween(startTime, endTime);
-            List<StatisticsTestPlanExecute> testPlanExecuteList = statisticsTestPlanExecuteMapper.selectByExample(statisticsProjectInfoExample);
-            List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecuteList = statisticsTestPlanApiCaseExecuteMapper.selectByExample(statisticsTestPlanApiCaseExecuteExample);
-            Long execTime = System.currentTimeMillis();
+            long reportCount = statisticsTestPlanApiCaseExecuteMapper.countByExample(statisticsTestPlanApiCaseExecuteExample);
+            if (reportCount <= 0) {
+              return;
+            }
+            int pageNum = 1;
+            //得出分页查询次数
+            int findNum = ((int) reportCount) / PAGE_SIZE + 1;
 
-            testPlanExecuteService.switchCollectionName(String.valueOf(organization.getTfsId()), execTime, testPlanExecuteList, statisticsTestPlanApiCaseExecuteList);
+            for (int i = 0; i < findNum; i++) {
+                PageInfo<StatisticsTestPlanApiCaseExecute> pageInfo = PageHelper.startPage(pageNum, PAGE_SIZE).doSelectPageInfo(
+                        () -> statisticsTestPlanApiCaseExecuteMapper.selectByExample(statisticsTestPlanApiCaseExecuteExample));
+                pageNum++;
+                List<StatisticsTestPlanApiCaseExecute> testPlanReportList = pageInfo.getList();
+                Long execTime = System.currentTimeMillis();
+
+                testPlanExecuteService.switchCollectionName(String.valueOf(organization.getTfsId()), execTime, null, testPlanReportList);
+            }
+
+
         }
 
 
     }
+
+
+
+    public void transferTablesApi(String organizationId, Long startTime, Long endTime,  int goPage,  int pageSize) {
+        Organization organization = organizationMapper.selectByPrimaryKey(organizationId);
+        Page<Object> page = PageHelper.startPage(goPage, pageSize, true);
+        if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
+            StatisticsTestPlanExecuteExample statisticsProjectInfoExample = new StatisticsTestPlanExecuteExample();
+            statisticsProjectInfoExample.createCriteria().andOrganizationIdEqualTo(organizationId).andExecTimeBetween(startTime, endTime);
+            long reportCountTestPlan = statisticsTestPlanExecuteMapper.countByExample(statisticsProjectInfoExample);
+            if (reportCountTestPlan<=0){
+              return;
+            }
+
+            int pageNum = 1;
+            //得出分页查询次数
+            int findNum = ((int) reportCountTestPlan) / PAGE_SIZE + 1;
+
+            for (int i = 0; i < findNum; i++) {
+                PageInfo<StatisticsTestPlanExecute> pageInfo = PageHelper.startPage(pageNum, PAGE_SIZE).doSelectPageInfo(
+                        () -> statisticsTestPlanExecuteMapper.selectByExample(statisticsProjectInfoExample));
+                pageNum++;
+                List<StatisticsTestPlanExecute> testPlanReportList = pageInfo.getList();
+                Long execTime = System.currentTimeMillis();
+
+                testPlanExecuteService.switchCollectionName(String.valueOf(organization.getTfsId()), execTime, testPlanReportList, null);
+
+            }
+
+
+        }
+
+
+    }
+
+
+    private ApiOldDynamicAgilePlanDto switchCollectionNameOld(String startTime, String endTime, List<String> projectIds){
+        ApiOldDynamicAgilePlanDto apiOldDynamicAgilePlanDto = null;
+        List<ApiCaseCountId> apiCaseCountIds = apiCaseCountIdMapper.selectByTime(projectIds);
+        List<StatisticsProjectInfo> statisticsProjectInformation = statisticsProjectInfoMapper.listByProjectds(projectIds);
+        List<ApiCountId> apiCountIds = apiCountIdMapper.selectByTime(projectIds);
+
+        List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = statisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
+        List<StatisticsTestPlanExecute> statisticsTestPlanExecuteList = statisticsTestPlanExecuteMapper.selectByTime(projectIds,Long.valueOf(startTime),Long.valueOf(endTime));
+
+        apiOldDynamicAgilePlanDto = convertToApiOldDynamicAgilePlanDto(statisticsTestPlanApiCaseExecutes, apiCaseCountIds, statisticsTestPlanExecuteList, statisticsProjectInformation, apiCountIds);
+
+        return apiOldDynamicAgilePlanDto;
+    }
+
 
 
     //todo 不按照上半年下半年和上下半年联合组装查询直接都查询
