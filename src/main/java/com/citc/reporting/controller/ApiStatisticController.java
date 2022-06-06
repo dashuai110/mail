@@ -22,26 +22,26 @@ public class ApiStatisticController {
     }
 
     /**迁移接口6点之前的*/
-    @GetMapping(value = "/transferapi/statisticTables")
-    public void transferTables(@RequestParam String organizationId, @RequestParam Long startTime, @RequestParam Long endTime) {
+    @GetMapping(value = "/transferapi/statisticTables/{organizationId}/{startTime}/{endTime}")
+    public void transferTables(@PathVariable("organizationId") String organizationId, @PathVariable("startTime") Long startTime, @PathVariable("endTime") Long endTime) {
         statisticTablesService.transferTablesApi(organizationId,startTime,endTime);
     }
 
     /**迁移接口6点之前的*/
-    @GetMapping(value = "/transferapicase/statisticTables")
-    public void transferTablesApiCase(@RequestParam String organizationId, @RequestParam Long startTime, @RequestParam Long endTime ) {
+    @GetMapping(value = "/transferapicase/statisticTables/{organizationId}/{startTime}/{endTime}")
+    public void transferTablesApiCase(@PathVariable("organizationId") String organizationId, @PathVariable("startTime") Long startTime, @PathVariable("endTime") Long endTime ) {
         statisticTablesService.transferTablesApiCase(organizationId,startTime,endTime);
     }
 
     /**迁移接口6点之后的*/
-    @GetMapping(value = "/transferAfterTables/statisticTables")
-    public void transferAfterTables(@RequestParam String organizationId,@RequestParam Long startTime, @RequestParam Long endTime  ) {
+    @GetMapping(value = "/transferAfterTables/statisticTables/{organizationId}/{startTime}/{endTime}")
+    public void transferAfterTables(@PathVariable("organizationId") String organizationId,@PathVariable("startTime") Long startTime, @PathVariable("endTime") Long endTime  ) {
         statisticTablesService.transferAfterTables(organizationId,startTime,endTime);
     }
 
     /**迁移接口6点之后的*/
-    @GetMapping(value = "/transferAfterApiCaseTables/statisticTables")
-    public void transferAfterApiCaseTables(@RequestParam String organizationId,@RequestParam Long startTime, @RequestParam Long endTime  ) {
+    @GetMapping(value = "/transferAfterApiCaseTables/statisticTables/{organizationId}/{startTime}/{endTime}")
+    public void transferAfterApiCaseTables(@PathVariable("organizationId") String organizationId,@PathVariable("startTime") Long startTime, @PathVariable("endTime") Long endTime  ) {
         statisticTablesService.transferAfterApiCaseTables(organizationId,startTime,endTime);
     }
 }
