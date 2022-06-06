@@ -38,4 +38,10 @@ public class ApiStatisticController {
     public void transferAfterTables(@RequestParam String organizationId,@RequestParam Long startTime, @RequestParam Long endTime  ) {
         statisticTablesService.transferAfterTables(organizationId,startTime,endTime);
     }
+
+    /**迁移接口6点之后的*/
+    @GetMapping(value = "/transferAfterApiCaseTables/statisticTables")
+    public void transferAfterApiCaseTables(@RequestParam String organizationId,@RequestParam Long startTime, @RequestParam Long endTime  ) {
+        statisticTablesService.transferAfterApiCaseTables(organizationId,startTime,endTime);
+    }
 }
