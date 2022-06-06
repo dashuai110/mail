@@ -267,14 +267,14 @@ public class TestPlanExecuteService {
         if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
             statisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
             if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
-                switchCollectionName(String.valueOf(organization.getTfsId()), execTime, testPlanExecuteList, testPlanApiCaseExecuteList);
+                switchCollectionName(String.valueOf(organization.getTfsId()), execTime, testPlanExecuteList, null);
             }
         }
 
         if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
             statisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
             if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
-                switchCollectionName(String.valueOf(organization.getTfsId()), execTime, testPlanExecuteList, testPlanApiCaseExecuteList);
+                switchCollectionName(String.valueOf(organization.getTfsId()), execTime, null, testPlanApiCaseExecuteList);
             }
         }
 
