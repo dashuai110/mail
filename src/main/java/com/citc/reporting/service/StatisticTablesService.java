@@ -54,7 +54,7 @@ public class StatisticTablesService {
     private NetAfterStatisticsTestPlanApiCaseExecuteMapperExt netAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     //每页查询条数
-    private static final int PAGE_SIZE = 2000;
+    private static final int PAGE_SIZE = 10000;
     @Resource
     private NetCollectionStatisticsTestPlanApiCaseExecuteMapperExt netCollectionStatisticsTestPlanApiCaseExecuteMapper;
 
