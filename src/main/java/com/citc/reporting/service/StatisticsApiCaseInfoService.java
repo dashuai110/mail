@@ -169,7 +169,7 @@ public class StatisticsApiCaseInfoService {
             }
             tfsIds.add(apiCaseDto.getTfsId());
         }
-        if (!CollectionUtils.isEmpty(apiCaseList)) {
+        if (!CollectionUtils.isEmpty(apiCaseList)||!CollectionUtils.isEmpty(apiCaseListBefore)) {
             for (Integer tfs:tfsIds) {
                 if (tfs!=null && tfs != 0){
                     Long execTime=System.currentTimeMillis();

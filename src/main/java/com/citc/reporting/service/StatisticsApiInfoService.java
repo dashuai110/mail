@@ -201,7 +201,7 @@ public class StatisticsApiInfoService {
             }
             tfsIds.add(apiDefinitionDto.getTfsId());
         }
-        if (!CollectionUtils.isEmpty(idList)) {
+        if (!CollectionUtils.isEmpty(idList)||!CollectionUtils.isEmpty(apListBefore)) {
             for (Integer tfs : tfsIds) {
                 if (tfs!=null && tfs != 0) {
                     Long execTime = System.currentTimeMillis();
