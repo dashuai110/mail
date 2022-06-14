@@ -100,18 +100,35 @@
       order by ${orderByClause}
     </if>
   </select>
-  <select id="selectByExample" parameterType="java.lang.String" resultMap="BaseResultMap">
+  <select id="selectByExample" parameterType="com.citc.reporting.dao.example.ApiTestCaseExample" resultMap="BaseResultMap">
     select
     <if test="distinct">
       distinct
     </if>
     testCase.id, testCase.project_id, testCase.name, testCase.priority, testCase.api_definition_id, testCase.create_user_id, testCase.update_user_id,testCase.create_time, testCase.update_time, testCase.num, testCase.tags, testCase.last_result_id
     from api_test_case  testCase    INNER JOIN  api_definition apiDef ON testCase.api_definition_id = apiDef.id
-    where testCase.id = #{id,jdbcType=VARCHAR}
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
     <if test="orderByClause != null">
       order by ${orderByClause}
     </if>
   </select>
+
+
+
+    <select id="selectByapiCaseId" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <if test="distinct">
+            distinct
+        </if>
+        testCase.id, testCase.project_id, testCase.name, testCase.priority, testCase.api_definition_id, testCase.create_user_id, testCase.update_user_id,testCase.create_time, testCase.update_time, testCase.num, testCase.tags, testCase.last_result_id
+        from api_test_case  testCase    INNER JOIN  api_definition apiDef ON testCase.api_definition_id = apiDef.id
+        where testCase.id = #{id,jdbcType=VARCHAR}
+        <if test="orderByClause != null">
+            order by ${orderByClause}
+        </if>
+    </select>
   <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
     select 
     <include refid="Base_Column_List" />

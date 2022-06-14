@@ -18,7 +18,9 @@ public interface ApiTestCaseMapper {
 
     List<ApiTestCase> selectByExampleWithBLOBs(ApiTestCaseExample example);
 
-    List<ApiTestCase> selectByExample(String apiCaseId);
+    List<ApiTestCase> selectByExample(ApiTestCaseExample example);
+
+    List<ApiTestCase> selectByapiCaseId( String apiCaseId);
 
     ApiTestCase selectByPrimaryKey(String id);
 

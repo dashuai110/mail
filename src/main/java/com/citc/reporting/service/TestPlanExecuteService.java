@@ -221,7 +221,7 @@ public class TestPlanExecuteService {
         List<TestPlanApiCase> testPlanApiCases = testPlanApiCaseMapper.selectByExample(testPlanApiCaseExample);
         if (CollectionUtils.isNotEmpty(testPlanApiCases)) {
             for (TestPlanApiCase testPlanApiCase : testPlanApiCases) {
-                List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(testPlanApiCase.getApiCaseId());
+                List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByapiCaseId(testPlanApiCase.getApiCaseId());
                 if (CollectionUtils.isNotEmpty(apiTestCases)) {
                     for (ApiTestCase apiTestCase : apiTestCases) {
                         apiCaseDataList.add(apiTestCase.getId());
@@ -368,7 +368,7 @@ public class TestPlanExecuteService {
                 for (String apiTestCaseId : apiTestCaseList) {
                     ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
                     apiTestCaseExample.createCriteria().andIdEqualTo(apiTestCaseId).andProjectIdEqualTo(apiDynamicAgile.getProjectId());
-                    List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(apiTestCaseId);
+                    List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByapiCaseId(apiTestCaseId);
                     if (CollectionUtils.isNotEmpty(apiTestCases)) {
                         log.info("------------存在apiTestCaseId为--------" + apiTestCaseId);
                         testCaseExecList.add(apiTestCaseId);
@@ -379,7 +379,7 @@ public class TestPlanExecuteService {
                 for (String apiTestCaseId : apiTestCaseIds) {
                     ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
                     apiTestCaseExample.createCriteria().andIdEqualTo(apiTestCaseId).andProjectIdEqualTo(apiDynamicAgile.getProjectId());
-                    List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(apiTestCaseId);
+                    List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByapiCaseId(apiTestCaseId);
                     if (CollectionUtils.isNotEmpty(apiTestCases)) {
                         TestCaseRelevance testCaseRelevance = new TestCaseRelevance();
                         testCaseRelevance.setId(UUID.randomUUID().toString());
@@ -429,7 +429,7 @@ public class TestPlanExecuteService {
             //根据case查询api信息
             ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
             apiTestCaseExample.createCriteria().andIdEqualTo(jsonObject.getString("id"));
-            List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(jsonObject.getString("id"));
+            List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByapiCaseId(jsonObject.getString("id"));
             if (CollectionUtils.isNotEmpty(apiTestCases)) {
                 for (ApiTestCase apiTestCase : apiTestCases) {
                     apiCaseDataList.add(apiTestCase.getId());
