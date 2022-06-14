@@ -193,6 +193,7 @@ public class TestPlanExecuteService {
      */
 
     public void saveResult(String testPlanId) {
+        log.info("测试计划id" + testPlanId);
         //生成执行时间
         long execTime = System.currentTimeMillis();
         //获取该测试计划对应的组织、工作空间、项目信息
