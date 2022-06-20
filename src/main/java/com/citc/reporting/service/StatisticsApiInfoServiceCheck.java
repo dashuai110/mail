@@ -145,7 +145,7 @@ public class StatisticsApiInfoServiceCheck {
     @Transactional(rollbackFor = Exception.class)
     public void execute() {
         //先删除存量表内数据
-        apiCountIdMapper.deleteByExample(null);
+//        apiCountIdMapper.deleteByExample(null);
         //查询所有项目及对应的组织名称
         List<ApiDefinitionDto> projectList = new ArrayList<>();
         List<ApiDefinition> apiDefinitionList = apiDefinitionMapper.selectByExample(null);
