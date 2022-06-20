@@ -18,7 +18,7 @@ public interface WlcptocStatisticsTestPlanExecuteMapperExt {
 
     int insertSelective(WlcptocStatisticsTestPlanExecute record);
 
-    List<WlcptocStatisticsTestPlanExecute> selectByExample(WlcptocStatisticsTestPlanExecuteExample example);
+    List<StatisticsTestPlanExecute> selectByExample(WlcptocStatisticsTestPlanExecuteExample example);
 
     WlcptocStatisticsTestPlanExecute selectByPrimaryKey(String id);
 

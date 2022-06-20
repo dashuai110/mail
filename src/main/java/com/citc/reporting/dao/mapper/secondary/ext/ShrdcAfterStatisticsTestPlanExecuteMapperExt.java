@@ -18,7 +18,7 @@ public interface ShrdcAfterStatisticsTestPlanExecuteMapperExt {
 
     int insertSelective(ShrdcAfterStatisticsTestPlanExecute record);
 
-    List<ShrdcAfterStatisticsTestPlanExecute> selectByExample(ShrdcAfterStatisticsTestPlanExecuteExample example);
+    List<StatisticsTestPlanExecute> selectByExample(ShrdcAfterStatisticsTestPlanExecuteExample example);
 
     ShrdcAfterStatisticsTestPlanExecute selectByPrimaryKey(String id);
 

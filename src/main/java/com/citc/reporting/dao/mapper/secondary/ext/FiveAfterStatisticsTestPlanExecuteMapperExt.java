@@ -18,7 +18,7 @@ public interface FiveAfterStatisticsTestPlanExecuteMapperExt {
 
     int insertSelective(FiveAfterStatisticsTestPlanExecute record);
 
-    List<FiveAfterStatisticsTestPlanExecute> selectByExample(FiveAfterStatisticsTestPlanExecuteExample example);
+    List<StatisticsTestPlanExecute> selectByExample(FiveAfterStatisticsTestPlanExecuteExample example);
 
     FiveAfterStatisticsTestPlanExecute selectByPrimaryKey(String id);
 

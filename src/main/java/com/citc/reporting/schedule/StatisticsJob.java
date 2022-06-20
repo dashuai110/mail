@@ -25,6 +25,10 @@ public class StatisticsJob {
     @Resource
     private StatisticsApiInfoService statisticsApiInfoService;
 
+
+    @Resource
+    private StatisticsApiInfoServiceCheck statisticsApiInfoServiceCheck;
+
     @Resource
     private SwaggerimportinfoService swaggerimportinfoService;
 
@@ -140,5 +144,19 @@ public class StatisticsJob {
             log.error("Exception: StatisticsJob.testPlanApiCase():", e);
         }
         log.info("-----------统计-测试计划执行接口用例信息结束--------------");
+    }
+
+
+
+    @Scheduled(cron = "0 0/20* * * ?")
+//    @Scheduled(cron = "0 0 0/2 * * ?")
+    public void statisticsApiInfoCheck() {
+        log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-接口信息开始--------------");
+        try {
+            statisticsApiInfoServiceCheck.execute();
+        } catch (Exception e) {
+            log.error("Exception: StatisticsJob.statisticsProjectInfo()", e);
+        }
+        log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-接口信息结束--------------");
     }
 }

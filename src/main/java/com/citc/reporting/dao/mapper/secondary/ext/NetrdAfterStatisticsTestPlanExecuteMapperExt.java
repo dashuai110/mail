@@ -18,7 +18,7 @@ public interface NetrdAfterStatisticsTestPlanExecuteMapperExt {
 
     int insertSelective(NetrdAfterStatisticsTestPlanExecute record);
 
-    List<NetrdAfterStatisticsTestPlanExecute> selectByExample(NetrdAfterStatisticsTestPlanExecuteExample example);
+    List<StatisticsTestPlanExecute> selectByExample(NetrdAfterStatisticsTestPlanExecuteExample example);
 
     NetrdAfterStatisticsTestPlanExecute selectByPrimaryKey(String id);
 

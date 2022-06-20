@@ -18,7 +18,7 @@ public interface NetpdAfterStatisticsTestPlanExecuteMapperExt {
 
     int insertSelective(NetpdAfterStatisticsTestPlanExecute record);
 
-    List<NetpdAfterStatisticsTestPlanExecute> selectByExample(NetpdAfterStatisticsTestPlanExecuteExample example);
+    List<StatisticsTestPlanExecute> selectByExample(NetpdAfterStatisticsTestPlanExecuteExample example);
 
     NetpdAfterStatisticsTestPlanExecute selectByPrimaryKey(String id);
 
