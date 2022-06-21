@@ -151,6 +151,7 @@ public class StatisticsApiInfoServiceCheck {
         List<ApiDefinition> apiDefinitionList = apiDefinitionMapper.selectByExample(null);
         Workspace workspace;
         Organization organization;
+        log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-接口信息开始--------------"+apiDefinitionList.size());
         for (ApiDefinition apiDefinition : apiDefinitionList) {
             //根据apiid去查询
             ApiDefinitionDto apiDefinitionDto = new ApiDefinitionDto();
@@ -177,6 +178,7 @@ public class StatisticsApiInfoServiceCheck {
             }
 
         }
+        log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-接口信息开始projectList--------------"+projectList.size());
         //分批次批量入库
         if (CollectionUtils.isNotEmpty(projectList)) {
             Set<Integer> tfsIds = new HashSet<>();
@@ -195,7 +197,6 @@ public class StatisticsApiInfoServiceCheck {
                 }
             }
             removeCheckData(projectList);
-
         }
     }
 
@@ -211,11 +212,14 @@ public class StatisticsApiInfoServiceCheck {
                 ApiDefinitionExample apiDefinitionExample = new ApiDefinitionExample();
                 apiDefinitionExample.createCriteria().andProjectIdEqualTo(projectId);
                 List<String> apiProjectIds = apiDefinitionMapper.selectByExample(apiDefinitionExample).stream().map(ApiDefinition::getId).collect(Collectors.toList());
+                log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-apiProjectIds--------------"+apiProjectIds.toString()+"--------projectId="+projectId);
                 StatisticsTestPlanExecuteExample statisticsTestPlanExecuteExample = new StatisticsTestPlanExecuteExample();
                 statisticsTestPlanExecuteExample.createCriteria().andProjectIdEqualTo(projectId);
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = statisticsTestPlanExecuteMapper.selectByExample(statisticsTestPlanExecuteExample);
                 if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
+                    log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-statisticsTestPlanExecutes--------------"+apiProjectIds.toString()+"--------projectId="+statisticsTestPlanExecutes.toString());
                     for (StatisticsTestPlanExecute statisticsTestPlanExecute : statisticsTestPlanExecutes) {
+                        log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-statisticsTestPlanExecutes--------------"+apiProjectIds.toString()+"--------apiId="+statisticsTestPlanExecute.getApiId());
                         if (!apiProjectIds.contains(statisticsTestPlanExecute.getApiId())) {
                             delList.add(statisticsTestPlanExecute);
                         }
@@ -347,6 +351,8 @@ public class StatisticsApiInfoServiceCheck {
                         }
                     }
                     break;
+
+
                 case NETPD_COLLECTION:
                     if (execTime > HALF_NEXT_STATISTIC) {
                         if (CollectionUtils.isNotEmpty(projectList)) {
