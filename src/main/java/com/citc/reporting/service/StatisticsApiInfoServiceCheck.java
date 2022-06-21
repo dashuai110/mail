@@ -212,15 +212,15 @@ public class StatisticsApiInfoServiceCheck {
                 ApiDefinitionExample apiDefinitionExample = new ApiDefinitionExample();
                 apiDefinitionExample.createCriteria().andProjectIdEqualTo(projectId);
                 List<String> apiProjectIds = apiDefinitionMapper.selectByExample(apiDefinitionExample).stream().map(ApiDefinition::getId).collect(Collectors.toList());
-                log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-apiProjectIds--------------"+apiProjectIds.toString()+"--------projectId="+projectId);
+                log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-apiProjectIds--------------"+apiProjectIds.size()+"--------projectId="+projectId);
                 StatisticsTestPlanExecuteExample statisticsTestPlanExecuteExample = new StatisticsTestPlanExecuteExample();
                 statisticsTestPlanExecuteExample.createCriteria().andProjectIdEqualTo(projectId);
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = statisticsTestPlanExecuteMapper.selectByExample(statisticsTestPlanExecuteExample);
                 if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
-                    log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-statisticsTestPlanExecutes--------------"+apiProjectIds.toString()+"--------projectId="+statisticsTestPlanExecutes.toString());
+                    log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-statisticsTestPlanExecutes--------------"+apiProjectIds.toString()+"--------projectId="+statisticsTestPlanExecutes.size());
                     for (StatisticsTestPlanExecute statisticsTestPlanExecute : statisticsTestPlanExecutes) {
-                        log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-statisticsTestPlanExecutes--------------"+apiProjectIds.toString()+"--------apiId="+statisticsTestPlanExecute.getApiId());
                         if (!apiProjectIds.contains(statisticsTestPlanExecute.getApiId())) {
+                            log.info("--------apiId="+statisticsTestPlanExecute.getApiId());
                             delList.add(statisticsTestPlanExecute);
                         }
                     }
