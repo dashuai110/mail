@@ -188,9 +188,9 @@ public class StatisticsApiInfoServiceCheck {
                     Long execTime = System.currentTimeMillis();
                     Long execTimeBefore = HALF_NEXT_STATISTIC;
                     if (execTime > HALF_NEXT_STATISTIC) {
-                        switchCollectionName(tfs, projectList, execTimeBefore);
+//                        switchCollectionName(tfs, projectList, execTimeBefore);
                     } else {
-                        switchCollectionName(tfs, projectList, execTimeBefore);
+//                        switchCollectionName(tfs, projectList, execTimeBefore);
                     }
                 }
             }
