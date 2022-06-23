@@ -155,6 +155,9 @@ public class StatisticTablesService {
     private   int type;
 
     public ApiOldDynamicAgilePlanDto selectTables(String startTime, String endTime, List<String> projectIds, String organizationId) {
+        if (CollectionUtils.isEmpty(projectIds)||StringUtils.isEmpty(organizationId)) {
+            return null;
+        }
         Organization organization = organizationMapper.selectByPrimaryKey(organizationId);
         if (StringUtils.isEmpty(organization.getTfsId() + "")) {
             return null;
