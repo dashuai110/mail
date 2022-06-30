@@ -26,4 +26,6 @@ public class ApiCaseDto {
     private Long createTime;
 
     private Long updateTime;
+
+    private  int tfsId;
 }

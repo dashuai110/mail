@@ -13,6 +13,9 @@ import org.slf4j.LoggerFactory;
 import javax.annotation.Resource;
 import java.util.Optional;
 
+/**
+ * @author shahaiinfo666
+ */
 @Component
 public class KafkaCoumserSwagger {
     private static final Logger LOG = LoggerFactory.getLogger(KafkaCoumserSwagger.class);

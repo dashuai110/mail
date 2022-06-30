@@ -33,6 +33,6 @@ public interface ApiCountIdMapper {
     int updateByPrimaryKey(ApiCountId record);
 
     void bathInsertStatisticsProjectInfo(@Param("statisticsProjectInfoList") List<ApiDefinitionDto> statisticsProjectInfoList);
-    List<ApiCountId> selectByTime(@Param("projectIds")List<String> projectIds, @Param("startTime")Long startTime, @Param("endTime")Long endTime);
+    List<ApiCountId> selectByTime(@Param("projectIds")List<String> projectIds);
 
 }

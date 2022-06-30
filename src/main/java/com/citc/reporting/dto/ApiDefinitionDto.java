@@ -22,7 +22,7 @@ public class ApiDefinitionDto {
 
     private String apiId;
 
-
+    private int tfsId;
 
     private Long createTime;
 
