@@ -24,12 +24,16 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
+import static org.mockito.Mockito.when;
+
 @ExtendWith(MockitoExtension.class)
 public class TestPlanExecuteServiceTest {
 
     @InjectMocks
     private TestPlanExecuteService testPlanExecuteService;
 
+    @Mock
+    private ProjectMapper projectMapper;
 
     @Mock
     private WorkspaceMapper workspaceMapper;
@@ -193,8 +197,58 @@ public class TestPlanExecuteServiceTest {
 
     }
 
+
+
+
     @Test
-    public void addTestPlanApiCaseExecute(){
+    public void saveResult(){
+        String apiId = "111";
+        List<StatisticsTestPlanExecute> testPlanExecuteList =  new ArrayList<>();
+        Organization organization = new Organization();
+        organization.setId("222");
+        organization.setName("333");
+        Workspace workspace = new Workspace();
+        workspace.setId("444");
+        workspace.setName("555");
+        Project project = new Project();
+        project.setName("666");
+        TestPlan testPlan = new TestPlan();
+        testPlan.setProjectId("777");
+        testPlan.setWorkspaceId("6666");
+        testPlan.setProjectId("projectId");
+        String testPlanId = "888";
+        long execTime=132465798123L;
+        when(testPlanMapper.selectByPrimaryKey("testPlanId")).thenReturn(testPlan);
+        testPlanExecuteService.saveResult("testPlanId");
+    }
+
+
+
+    @Test
+    public void saveDynamicAgile(){
+        String apiId = "111";
+        List<StatisticsTestPlanExecute> testPlanExecuteList =  new ArrayList<>();
+        Organization organization = new Organization();
+        organization.setId("222");
+        organization.setName("333");
+        Workspace workspace = new Workspace();
+        workspace.setId("444");
+        workspace.setName("555");
+        Project project = new Project();
+        project.setName("666");
+        TestPlan testPlan = new TestPlan();
+        testPlan.setProjectId("777");
+        testPlan.setWorkspaceId("6666");
+        testPlan.setProjectId("projectId");
+        String testPlanId = "888";
+        long execTime=132465798123L;
+        when(testPlanMapper.selectByPrimaryKey("testPlanId")).thenReturn(testPlan);
+        testPlanExecuteService.saveDynamicAgile("testPlanId");
+    }
+
+
+    @Test
+    public void switchCollectionName(){
         String apiId = "111";
         List<StatisticsTestPlanApiCaseExecute> testPlanApiCaseExecutes=new ArrayList<>();
         Organization organization = new Organization();
@@ -224,13 +278,11 @@ public class TestPlanExecuteServiceTest {
         testPlanExecuteService.switchCollectionName("5",1656604800000L,testPlanExecuteList,testPlanApiCaseExecuteList);
         testPlanExecuteService.switchCollectionName("6",1656604800000L,testPlanExecuteList,testPlanApiCaseExecuteList);
         testPlanExecuteService.switchCollectionName("7",1656604800000L,testPlanExecuteList,testPlanApiCaseExecuteList);
-
-
     }
 
 
     @Test
-    public void switchCollectionName(){
+    public void addTestPlanApiCaseExecute(){
         String apiId = "111";
         List<StatisticsTestPlanApiCaseExecute> testPlanApiCaseExecutes=new ArrayList<>();
         Organization organization = new Organization();
