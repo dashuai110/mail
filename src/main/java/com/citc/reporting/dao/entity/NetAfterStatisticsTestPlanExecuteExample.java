@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class NetAfterStatisticsTestPlanExecuteExample {
+
     protected String orderByClause;
 
     protected boolean distinct;

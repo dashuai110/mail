@@ -3,6 +3,7 @@ package com.citc.reporting.dao.entity;
 import java.io.Serializable;
 
 public class WlcptobStatisticsTestPlanExecute implements Serializable {
+
     private String id;
 
     private String organizationId;
