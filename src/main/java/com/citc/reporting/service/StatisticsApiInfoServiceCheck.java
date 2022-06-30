@@ -144,18 +144,14 @@ public class StatisticsApiInfoServiceCheck {
 
     @Transactional(rollbackFor = Exception.class)
     public void execute() {
-        //先删除存量表内数据
-//        apiCountIdMapper.deleteByExample(null);
-        //查询所有项目及对应的组织名称
         List<ApiDefinitionDto> projectList = new ArrayList<>();
-        List<ApiDefinition> apiDefinitionList = apiDefinitionMapper.selectByExample(null);
+        List<Project>  projectListData = projectMapper.selectByExample(null);
         Workspace workspace;
         Organization organization;
-        log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-接口信息开始--------------"+apiDefinitionList.size());
-        for (ApiDefinition apiDefinition : apiDefinitionList) {
+        log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-接口信息开始--------------"+projectListData.size());
+        for (Project project : projectListData) {
             //根据apiid去查询
             ApiDefinitionDto apiDefinitionDto = new ApiDefinitionDto();
-            Project project = projectMapper.selectByPrimaryKey(apiDefinition.getProjectId());
             if (project != null) {
                 workspace = workspaceMapper.selectByPrimaryKey(project.getWorkspaceId());
                 if (workspace != null) {
@@ -166,11 +162,10 @@ public class StatisticsApiInfoServiceCheck {
                         apiDefinitionDto.setOrganizationId(organization.getId());
                         apiDefinitionDto.setOrganizationName(organization.getName());
                         apiDefinitionDto.setId(UUID.randomUUID().toString());
-                        apiDefinitionDto.setApiId(apiDefinition.getId());
-                        apiDefinitionDto.setCreateTime(apiDefinition.getCreateTime());
-                        apiDefinitionDto.setUpdateTime(apiDefinition.getUpdateTime());
-                        apiDefinitionDto.setProjectId(apiDefinition.getProjectId());
-                        apiDefinitionDto.setProjectName(apiDefinition.getName());
+                        apiDefinitionDto.setCreateTime(project.getCreateTime());
+                        apiDefinitionDto.setUpdateTime(project.getUpdateTime());
+                        apiDefinitionDto.setProjectId(project.getId());
+                        apiDefinitionDto.setProjectName(project.getName());
                         apiDefinitionDto.setTfsId(organization.getTfsId());
                         projectList.add(apiDefinitionDto);
                     }
@@ -217,7 +212,7 @@ public class StatisticsApiInfoServiceCheck {
                 statisticsTestPlanExecuteExample.createCriteria().andProjectIdEqualTo(projectId);
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = statisticsTestPlanExecuteMapper.selectByExample(statisticsTestPlanExecuteExample);
                 if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
-                    log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-statisticsTestPlanExecutes--------------"+apiProjectIds.toString()+"--------projectId="+statisticsTestPlanExecutes.size());
+                    log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-statisticsTestPlanExecutes--------------"+"--------projectId="+statisticsTestPlanExecutes.size());
                     for (StatisticsTestPlanExecute statisticsTestPlanExecute : statisticsTestPlanExecutes) {
                         if (!apiProjectIds.contains(statisticsTestPlanExecute.getApiId())) {
                             log.info("--------apiId="+statisticsTestPlanExecute.getApiId());
