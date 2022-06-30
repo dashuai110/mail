@@ -1,6 +1,7 @@
 package com.citc.reporting.reportingenum;
 
 public enum ReportingEnum {
+    
     NET_COLLECTION("数据研发室", "1"),
     FIVE_COLLECTION("5G创新中心", "2"),
     NETPD_COLLECTION("产品研发室-内部","3"),
