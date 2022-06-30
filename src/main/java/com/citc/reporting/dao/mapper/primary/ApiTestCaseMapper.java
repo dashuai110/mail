@@ -22,6 +22,9 @@ public interface ApiTestCaseMapper {
 
     List<ApiTestCase> selectByapiCaseId( String apiCaseId);
 
+
+    List<ApiTestCase> selectAllProjectId( String projectId);
+
     ApiTestCase selectByPrimaryKey(String id);
 
     int updateByExampleSelective(@Param("record") ApiTestCase record, @Param("example") ApiTestCaseExample example);

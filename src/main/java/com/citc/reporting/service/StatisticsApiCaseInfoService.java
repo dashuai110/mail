@@ -108,8 +108,7 @@ public class StatisticsApiCaseInfoService {
         apiCaseCountIdMapper.deleteByExample(null);
         //查询所有项目及对应的组织名称
         List<ApiCaseDto> apiCaseDtoList = new ArrayList<>();
-        List<ApiTestCase> apiTestCaseList = apiTestCaseMapper.selectByExample(null);
-
+        List<ApiTestCase> apiTestCaseList = apiTestCaseMapper.selectAllProjectId(null);
         for (ApiTestCase apiTestCase : apiTestCaseList) {
             ApiCaseDto apiCaseDto = new ApiCaseDto();
             Project project = projectMapper.selectByPrimaryKey(apiTestCase.getProjectId());
@@ -302,4 +301,3 @@ public class StatisticsApiCaseInfoService {
         }
     }
 }
-
