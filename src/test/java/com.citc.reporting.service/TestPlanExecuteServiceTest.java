@@ -224,27 +224,27 @@ public class TestPlanExecuteServiceTest {
 
 
 
-    @Test
-    public void saveDynamicAgile(){
-        String apiId = "111";
-        List<StatisticsTestPlanExecute> testPlanExecuteList =  new ArrayList<>();
-        Organization organization = new Organization();
-        organization.setId("222");
-        organization.setName("333");
-        Workspace workspace = new Workspace();
-        workspace.setId("444");
-        workspace.setName("555");
-        Project project = new Project();
-        project.setName("666");
-        TestPlan testPlan = new TestPlan();
-        testPlan.setProjectId("777");
-        testPlan.setWorkspaceId("6666");
-        testPlan.setProjectId("projectId");
-        String testPlanId = "888";
-        long execTime=132465798123L;
-        when(testPlanMapper.selectByPrimaryKey("testPlanId")).thenReturn(testPlan);
-        testPlanExecuteService.saveDynamicAgile("testPlanId");
-    }
+//    @Test
+//    public void saveDynamicAgile(){
+//        String apiId = "111";
+//        List<StatisticsTestPlanExecute> testPlanExecuteList =  new ArrayList<>();
+//        Organization organization = new Organization();
+//        organization.setId("222");
+//        organization.setName("333");
+//        Workspace workspace = new Workspace();
+//        workspace.setId("444");
+//        workspace.setName("555");
+//        Project project = new Project();
+//        project.setName("666");
+//        TestPlan testPlan = new TestPlan();
+//        testPlan.setProjectId("777");
+//        testPlan.setWorkspaceId("6666");
+//        testPlan.setProjectId("projectId");
+//        String testPlanId = "888";
+//        long execTime=132465798123L;
+//        when(testPlanMapper.selectByPrimaryKey("testPlanId")).thenReturn(testPlan);
+//        testPlanExecuteService.saveDynamicAgile("testPlanId");
+//    }
 
 
     @Test
