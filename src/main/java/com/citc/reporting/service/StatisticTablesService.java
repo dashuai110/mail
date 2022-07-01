@@ -169,64 +169,11 @@ public class StatisticTablesService {
     }
 
 
-    public void transferAfterTables(String organizationId, Long startTime, Long endTime) {
-        Organization organization = organizationMapper.selectByPrimaryKey(organizationId);
-        if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
-            StatisticsTestPlanExecuteExample statisticsProjectInfoExample = new StatisticsTestPlanExecuteExample();
-            statisticsProjectInfoExample.createCriteria().andOrganizationIdEqualTo(organizationId).andExecTimeBetween(startTime, endTime);
-            long reportCountTestPlan = statisticsTestPlanExecuteMapper.countByExample(statisticsProjectInfoExample);
-            if (reportCountTestPlan<=0){
-                return;
-            }
-
-            int pageNum = 1;
-            //得出分页查询次数
-            int findNum = ((int) reportCountTestPlan) / PAGE_SIZE + 1;
-
-            for (int i = 0; i < findNum; i++) {
-                PageInfo<StatisticsTestPlanExecute> pageInfo = PageHelper.startPage(pageNum, PAGE_SIZE).doSelectPageInfo(
-                        () -> statisticsTestPlanExecuteMapper.selectByExample(statisticsProjectInfoExample));
-                pageNum++;
-                List<StatisticsTestPlanExecute> testPlanReportList = pageInfo.getList();
-                Long execTime = System.currentTimeMillis();
-
-                switchCollectionAfterName(String.valueOf(organization.getTfsId()), execTime, testPlanReportList, null);
-            }
-        }
-
-
-    }
 
 
 
 
-    public void transferAfterApiCaseTables(String organizationId, Long startTime, Long endTime) {
-        Organization organization = organizationMapper.selectByPrimaryKey(organizationId);
-        if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
-            StatisticsTestPlanApiCaseExecuteExample statisticsTestPlanApiCaseExecuteExample = new StatisticsTestPlanApiCaseExecuteExample();
-            statisticsTestPlanApiCaseExecuteExample.createCriteria().andOrganizationIdEqualTo(organizationId).andExecTimeBetween(startTime, endTime);
-            long reportCount = statisticsTestPlanApiCaseExecuteMapper.countByExample(statisticsTestPlanApiCaseExecuteExample);
-            if (reportCount <= 0) {
-                return;
-            }
-            int pageNum = 1;
-            //得出分页查询次数
-            int findNum = ((int) reportCount) / PAGE_SIZE + 1;
 
-            for (int i = 0; i < findNum; i++) {
-                PageInfo<StatisticsTestPlanApiCaseExecute> pageInfo = PageHelper.startPage(pageNum, PAGE_SIZE).doSelectPageInfo(
-                        () -> statisticsTestPlanApiCaseExecuteMapper.selectByExample(statisticsTestPlanApiCaseExecuteExample));
-                pageNum++;
-                List<StatisticsTestPlanApiCaseExecute> testPlanReportList = pageInfo.getList();
-                Long execTime = System.currentTimeMillis();
-
-                switchCollectionAfterName(String.valueOf(organization.getTfsId()), execTime, null, testPlanReportList);
-            }
-
-        }
-
-
-    }
 
 
 
@@ -427,69 +374,6 @@ public class StatisticTablesService {
             default:
                 break;
         }
-    }
-
-//todo 分页查询
-    public void transferTablesApiCase(String organizationId, Long startTime, Long endTime) {
-        Organization organization = organizationMapper.selectByPrimaryKey(organizationId);
-        if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
-            StatisticsTestPlanApiCaseExecuteExample statisticsTestPlanApiCaseExecuteExample = new StatisticsTestPlanApiCaseExecuteExample();
-            statisticsTestPlanApiCaseExecuteExample.createCriteria().andOrganizationIdEqualTo(organizationId).andExecTimeBetween(startTime, endTime);
-            long reportCount = statisticsTestPlanApiCaseExecuteMapper.countByExample(statisticsTestPlanApiCaseExecuteExample);
-            if (reportCount <= 0) {
-              return;
-            }
-            int pageNum = 1;
-            //得出分页查询次数
-            int findNum = ((int) reportCount) / PAGE_SIZE + 1;
-
-            for (int i = 0; i < findNum; i++) {
-                PageInfo<StatisticsTestPlanApiCaseExecute> pageInfo = PageHelper.startPage(pageNum, PAGE_SIZE).doSelectPageInfo(
-                        () -> statisticsTestPlanApiCaseExecuteMapper.selectByExample(statisticsTestPlanApiCaseExecuteExample));
-                pageNum++;
-                List<StatisticsTestPlanApiCaseExecute> testPlanReportList = pageInfo.getList();
-                Long execTime = System.currentTimeMillis();
-
-                testPlanExecuteService.switchCollectionName(String.valueOf(organization.getTfsId()), execTime, null, testPlanReportList);
-            }
-
-
-        }
-
-
-    }
-
-
-
-    public void transferTablesApi(String organizationId, Long startTime, Long endTime) {
-        Organization organization = organizationMapper.selectByPrimaryKey(organizationId);
-        if (StringUtils.isNotEmpty(organization.getTfsId() + "")) {
-            StatisticsTestPlanExecuteExample statisticsProjectInfoExample = new StatisticsTestPlanExecuteExample();
-            statisticsProjectInfoExample.createCriteria().andOrganizationIdEqualTo(organizationId).andExecTimeBetween(startTime, endTime);
-            long reportCountTestPlan = statisticsTestPlanExecuteMapper.countByExample(statisticsProjectInfoExample);
-            if (reportCountTestPlan<=0){
-              return;
-            }
-
-            int pageNum = 1;
-            //得出分页查询次数
-            int findNum = ((int) reportCountTestPlan) / PAGE_SIZE + 1;
-
-            for (int i = 0; i < findNum; i++) {
-                PageInfo<StatisticsTestPlanExecute> pageInfo = PageHelper.startPage(pageNum, PAGE_SIZE).doSelectPageInfo(
-                        () -> statisticsTestPlanExecuteMapper.selectByExample(statisticsProjectInfoExample));
-                pageNum++;
-                List<StatisticsTestPlanExecute> testPlanReportList = pageInfo.getList();
-                Long execTime = System.currentTimeMillis();
-
-                testPlanExecuteService.switchCollectionName(String.valueOf(organization.getTfsId()), execTime, testPlanReportList, null);
-
-            }
-
-
-        }
-
-
     }
 
 
