@@ -1,16 +1,13 @@
 package com.citc.reporting.dao.mapper.secondary.ext;
 
 import com.citc.reporting.dao.entity.NetpdWcollectionStatisticsTestPlanApiCaseExecute;
-import com.citc.reporting.dao.entity.NetpdWcollectionStatisticsTestPlanApiCaseExecuteExample;
 import com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
 public interface NetpdWcollectionStatisticsTestPlanApiCaseExecuteMapperExt {
-    long countByExample(NetpdWcollectionStatisticsTestPlanApiCaseExecuteExample example);
 
-    int deleteByExample(NetpdWcollectionStatisticsTestPlanApiCaseExecuteExample example);
 
     int deleteByPrimaryKey(String id);
 
@@ -18,13 +15,8 @@ public interface NetpdWcollectionStatisticsTestPlanApiCaseExecuteMapperExt {
 
     int insertSelective(NetpdWcollectionStatisticsTestPlanApiCaseExecute record);
 
-    List<NetpdWcollectionStatisticsTestPlanApiCaseExecute> selectByExample(NetpdWcollectionStatisticsTestPlanApiCaseExecuteExample example);
 
     NetpdWcollectionStatisticsTestPlanApiCaseExecute selectByPrimaryKey(String id);
-
-    int updateByExampleSelective(@Param("record") NetpdWcollectionStatisticsTestPlanApiCaseExecute record, @Param("example") NetpdWcollectionStatisticsTestPlanApiCaseExecuteExample example);
-
-    int updateByExample(@Param("record") NetpdWcollectionStatisticsTestPlanApiCaseExecute record, @Param("example") NetpdWcollectionStatisticsTestPlanApiCaseExecuteExample example);
 
     int updateByPrimaryKeySelective(NetpdWcollectionStatisticsTestPlanApiCaseExecute record);
 
