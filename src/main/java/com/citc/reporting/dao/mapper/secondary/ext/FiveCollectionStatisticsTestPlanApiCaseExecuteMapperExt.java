@@ -1,16 +1,12 @@
 package com.citc.reporting.dao.mapper.secondary.ext;
 
 import com.citc.reporting.dao.entity.FiveCollectionStatisticsTestPlanApiCaseExecute;
-import com.citc.reporting.dao.entity.FiveCollectionStatisticsTestPlanApiCaseExecuteExample;
 import com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
 public interface FiveCollectionStatisticsTestPlanApiCaseExecuteMapperExt {
-    long countByExample(FiveCollectionStatisticsTestPlanApiCaseExecuteExample example);
-
-    int deleteByExample(FiveCollectionStatisticsTestPlanApiCaseExecuteExample example);
 
     int deleteByPrimaryKey(String id);
 
@@ -18,13 +14,8 @@ public interface FiveCollectionStatisticsTestPlanApiCaseExecuteMapperExt {
 
     int insertSelective(FiveCollectionStatisticsTestPlanApiCaseExecute record);
 
-    List<FiveCollectionStatisticsTestPlanApiCaseExecute> selectByExample(FiveCollectionStatisticsTestPlanApiCaseExecuteExample example);
 
     FiveCollectionStatisticsTestPlanApiCaseExecute selectByPrimaryKey(String id);
-
-    int updateByExampleSelective(@Param("record") FiveCollectionStatisticsTestPlanApiCaseExecute record, @Param("example") FiveCollectionStatisticsTestPlanApiCaseExecuteExample example);
-
-    int updateByExample(@Param("record") FiveCollectionStatisticsTestPlanApiCaseExecute record, @Param("example") FiveCollectionStatisticsTestPlanApiCaseExecuteExample example);
 
     int updateByPrimaryKeySelective(FiveCollectionStatisticsTestPlanApiCaseExecute record);
 
