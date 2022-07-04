@@ -142,53 +142,53 @@ public class StatisticTablesServiceTest {
 
     }
 
+
     @Test
-    public void transferAfterTables(){
-        List<String> projectIds=new ArrayList<>();
-        projectIds.add("id");
-        projectIds.add("test");
-        projectIds.add("test");
-        ApiOldDynamicAgilePlanDto  apiOldDynamicAgilePlanDtoList=null;
-        Organization organization = new Organization();
-        organization.setTfsId(1);
-        Mockito.when(organizationMapper.selectByPrimaryKey("organizationId")).thenReturn(organization);
+    public void switchCollectionName(){
+        String apiId = "111";
+        List<String> apiDefinitionDtos=new ArrayList<>();
+        apiDefinitionDtos.add("222");
+        apiDefinitionDtos.add("333");
+        apiDefinitionDtos.add("444");
+        String testPlanId = "888";
+        List<Project>  projectListData = new ArrayList<>();
+        Project project=new Project();
+        project.setId("id");
+        project.setDescription("description");
+        project.setName("name");
+        project.setJiraKey("key");
+        project.setTapdId("tapid");
+        project.setRepeatable(false);
+        project.setWorkspaceId("aaa");
+        projectListData.add(project);
+        Workspace workspace=new Workspace();
+        workspace.setName("name");
+        workspace.setOrganizationId("id");
+        workspace.setTfsId(2);
+        workspace.setId("id");
+        workspace.setTfsProjectId("tfsprojectid");
+        Organization organizationData=new Organization();
+        organizationData.setTfsId(3);
+        organizationData.setName("name");
+        organizationData.setCreateTime(System.currentTimeMillis());
+        List<ApiTestCase> apiTestCaseList = new ArrayList<>();
+        ApiTestCase apiTestCase=new ApiTestCase();
+        apiTestCase.setApiDefinitionId("apidefinitionid");
+        apiTestCase.setCreateTime(System.currentTimeMillis());
+        apiTestCase.setCreateUserId("userId");
+        apiTestCase.setDescription("description");
+        apiTestCase.setPriority("2");
+        apiTestCase.setProjectId("projectid");
+        apiTestCaseList.add(apiTestCase);
 
-//        statisticTablesService.transferAfterTables("organizationId",System.currentTimeMillis(),System.currentTimeMillis());
-
+        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","1",1356604800000L,1856604800000L,apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","2",1356604800000L,1856604800000L,apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","3",1356604800000L,1856604800000L,apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","4",1356604800000L,1856604800000L,apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","5",1356604800000L,1856604800000L,apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","6",1356604800000L,1856604800000L,apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","7",1356604800000L,1856604800000L,apiDefinitionDtos);
     }
-
-//    @Test
-//    public void switchCollectionName(){
-//        String apiId = "111";
-//        List<StatisticsTestPlanApiCaseExecute> testPlanApiCaseExecutes=new ArrayList<>();
-//        Organization organization = new Organization();
-//        organization.setId("222");
-//        organization.setName("333");
-//        Workspace workspace = new Workspace();
-//        workspace.setId("444");
-//        workspace.setName("555");
-//        Project project = new Project();
-//        project.setName("666");
-//        TestPlan testPlan = new TestPlan();
-//        testPlan.setProjectId("777");
-//        String testPlanId = "888";
-//        long execTime=132465798123L;
-//        List<StatisticsTestPlanExecute> testPlanExecuteList=new ArrayList<>();
-//        StatisticsTestPlanExecute statisticsTestPlanExecute=new StatisticsTestPlanExecute();
-//        statisticsTestPlanExecute.setWorkspaceId("w");
-//        testPlanExecuteList.add(statisticsTestPlanExecute);
-//        List<StatisticsTestPlanApiCaseExecute> testPlanApiCaseExecuteList=new ArrayList<>();
-//        StatisticsTestPlanApiCaseExecute statisticsTestPlanApiCaseExecute=new StatisticsTestPlanApiCaseExecute();
-//        statisticsTestPlanApiCaseExecute.setApiCaseId("apicaseid");
-//        testPlanApiCaseExecuteList.add(statisticsTestPlanApiCaseExecute);
-//        statisticTablesService.switchCollectionAfterName("1",1656604800000L,testPlanExecuteList,testPlanApiCaseExecuteList);
-//        statisticTablesService.switchCollectionAfterName("2",1656604800000L,testPlanExecuteList,testPlanApiCaseExecuteList);
-//        statisticTablesService.switchCollectionAfterName("3",1656604800000L,testPlanExecuteList,testPlanApiCaseExecuteList);
-//        statisticTablesService.switchCollectionAfterName("4",1656604800000L,testPlanExecuteList,testPlanApiCaseExecuteList);
-//        statisticTablesService.switchCollectionAfterName("5",1656604800000L,testPlanExecuteList,testPlanApiCaseExecuteList);
-//        statisticTablesService.switchCollectionAfterName("6",1656604800000L,testPlanExecuteList,testPlanApiCaseExecuteList);
-//        statisticTablesService.switchCollectionAfterName("7",1656604800000L,testPlanExecuteList,testPlanApiCaseExecuteList);
-//    }
 
     }
 
