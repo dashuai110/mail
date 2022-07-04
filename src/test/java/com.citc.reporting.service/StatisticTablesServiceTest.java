@@ -142,20 +142,20 @@ public class StatisticTablesServiceTest {
 
     }
 
-    @Test
-    public void transferAfterTables(){
-        List<String> projectIds=new ArrayList<>();
-        projectIds.add("id");
-        projectIds.add("test");
-        projectIds.add("test");
-        ApiOldDynamicAgilePlanDto  apiOldDynamicAgilePlanDtoList=null;
-        Organization organization = new Organization();
-        organization.setTfsId(1);
-        Mockito.when(organizationMapper.selectByPrimaryKey("organizationId")).thenReturn(organization);
-
-//        statisticTablesService.transferAfterTables("organizationId",System.currentTimeMillis(),System.currentTimeMillis());
-
-    }
+//    @Test
+//    public void transferAfterTables(){
+//        List<String> projectIds=new ArrayList<>();
+//        projectIds.add("id");
+//        projectIds.add("test");
+//        projectIds.add("test");
+//        ApiOldDynamicAgilePlanDto  apiOldDynamicAgilePlanDtoList=null;
+//        Organization organization = new Organization();
+//        organization.setTfsId(1);
+//        Mockito.when(organizationMapper.selectByPrimaryKey("organizationId")).thenReturn(organization);
+//
+////        statisticTablesService.transferAfterTables("organizationId",System.currentTimeMillis(),System.currentTimeMillis());
+//
+//    }
 
 //    @Test
 //    public void switchCollectionName(){
