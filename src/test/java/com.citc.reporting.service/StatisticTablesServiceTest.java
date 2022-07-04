@@ -181,13 +181,14 @@ public class StatisticTablesServiceTest {
         apiTestCase.setProjectId("projectid");
         apiTestCaseList.add(apiTestCase);
 
-        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","1",1356604800000L,1856604800000L,apiDefinitionDtos);
-        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","2",1356604800000L,1856604800000L,apiDefinitionDtos);
-        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","3",1356604800000L,1856604800000L,apiDefinitionDtos);
-        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","4",1356604800000L,1856604800000L,apiDefinitionDtos);
-        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","5",1356604800000L,1856604800000L,apiDefinitionDtos);
-        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","6",1356604800000L,1856604800000L,apiDefinitionDtos);
-        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","7",1356604800000L,1856604800000L,apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","1","1356604800000","1856604800000",apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","2","1356604800000","1856604800000",apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","3","1356604800000","1856604800000",apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","4","1356604800000","1856604800000",apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","5","1356604800000","1856604800000",apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","6","1356604800000","1856604800000",apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","7","1356604800000","1856604800000",apiDefinitionDtos);
+
     }
 
     }
