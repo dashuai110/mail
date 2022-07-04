@@ -125,20 +125,9 @@ public class TestPlanExecuteService {
     @Resource
     private ShrdcCollectionStatisticsTestPlanExecuteMapperExt shrdcCollectionStatisticsTestPlanExecuteMapper;
 
-
-
-    @Resource
-    private NetpdWcollectionStatisticsTestPlanApiCaseExecuteMapperExt netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
-
-    @Resource
-    private NetrdWcollectionAfterStatisticsTestPlanExecuteMapperExt netrdWcollectionAfterStatisticsTestPlanExecuteMapper;
-
-
     @Resource
     private NetrdWcollectionStatisticsTestPlanApiCaseExecuteMapperExt netrdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
 
-    @Resource
-    private NetrdwAfterStatisticsTestPlanApiCaseExecuteMapperExt netrdwAfterStatisticsTestPlanApiCaseExecuteMapper;
 
     @Resource
     private NetrdWcollectionStatisticsTestPlanExecuteMapperExt netrdWcollectionStatisticsTestPlanExecuteMapper;

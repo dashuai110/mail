@@ -119,20 +119,10 @@ public class TestPlanExecuteServiceTest {
     @Mock
     private ShrdcCollectionStatisticsTestPlanExecuteMapperExt shrdcCollectionStatisticsTestPlanExecuteMapper;
 
-
-
-    @Mock
-    private NetpdWcollectionStatisticsTestPlanApiCaseExecuteMapperExt netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
-
-    @Mock
-    private NetrdWcollectionAfterStatisticsTestPlanExecuteMapperExt netrdWcollectionAfterStatisticsTestPlanExecuteMapper;
-
-
     @Mock
     private NetrdWcollectionStatisticsTestPlanApiCaseExecuteMapperExt netrdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
 
-    @Mock
-    private NetrdwAfterStatisticsTestPlanApiCaseExecuteMapperExt netrdwAfterStatisticsTestPlanApiCaseExecuteMapper;
+
 
     @Mock
     private NetrdWcollectionStatisticsTestPlanExecuteMapperExt netrdWcollectionStatisticsTestPlanExecuteMapper;
