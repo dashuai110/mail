@@ -29,36 +29,13 @@ public class ApiScenarioExampleTest {
 
         ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"addCriterion","aaa");
 
-
-    }
-
-    @Test
-    public void addCriterion(){
-        TestPlanReport testPlanReport=new TestPlanReport();
-        testPlanReport.setStatus("status");
-        testPlanReport.setId("id");
-        List<StatisticsTestPlanApiCaseExecute> saveList=new ArrayList<>();
-        ProjectDTO projectDTO=new ProjectDTO();
-
         ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"addCriterion","aaa","fffff","ddddaa","kkkkk");
-
-
-    }
-
-
-    @Test
-    public void addCriterionData(){
-        TestPlanReport testPlanReport=new TestPlanReport();
-        testPlanReport.setStatus("status");
-        testPlanReport.setId("id");
-        List<StatisticsTestPlanApiCaseExecute> saveList=new ArrayList<>();
-        ProjectDTO projectDTO=new ProjectDTO();
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"addCriterion","aaa","fffff","ddddaa","kkkkk");
 
         ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"addCriterion","aaa","fffff","dddd");
 
 
     }
-
 
 
 }

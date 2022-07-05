@@ -44,13 +44,6 @@ public class TestPlanExecuteService {
     @Resource
     private TestPlanMapper testPlanMapper;
 
-    @Resource
-    private ApiDynamicAgileMapper apiDynamicAgileMapper;
-
-    private static List<List<String>> segmentData = new ArrayList<List<String>>();
-
-    private static List<List<String>> apiCaseData = new ArrayList<List<String>>();
-
 
     @Resource
     private TestPlanApiCaseMapper testPlanApiCaseMapper;

@@ -45,8 +45,7 @@ public class TestPlanExecuteServiceTest {
     @Mock
     private TestPlanMapper testPlanMapper;
 
-    @Mock
-    private ApiDynamicAgileMapper apiDynamicAgileMapper;
+
 
     @Mock
     private TestPlanApiCaseMapper testPlanApiCaseMapper;
