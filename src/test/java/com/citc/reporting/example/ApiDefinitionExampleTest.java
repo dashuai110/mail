@@ -35,6 +35,13 @@ public class ApiDefinitionExampleTest {
         ReflectionTestUtils.invokeMethod(apiDefinitionExample.createCriteria(),"addCriterion","aaa","fffff","ddddaa","kkkkk");
 
         ReflectionTestUtils.invokeMethod(apiDefinitionExample.createCriteria(),"addCriterion","aaa","fffff","dddd");
+        ReflectionTestUtils.invokeMethod(apiDefinitionExample.createCriteria(),"andIdIsNotNull");
+
+        ReflectionTestUtils.invokeMethod(apiDefinitionExample.createCriteria(),"andIdEqualTo","aaa");
+
+        ReflectionTestUtils.invokeMethod(apiDefinitionExample.createCriteria(),"andIdNotEqualTo","aaa");
+
+        ReflectionTestUtils.invokeMethod(apiDefinitionExample.createCriteria(),"andIdGreaterThan","aaa");
         apiDefinitionExample.or();
         apiDefinitionExample.clear();
         String data= apiDefinitionExample.getOrderByClause();

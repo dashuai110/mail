@@ -43,6 +43,14 @@ public class ProjectExampleTest {
         ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdGreaterThan","aaa");
 
         ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdGreaterThanOrEqualTo","aaa");
+
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdLessThan","aaa");
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdLessThanOrEqualTo","aaa");
+
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdLike","aaa");
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdNotLike","aaa");
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdBetween","aaa","ffff");
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdNotBetween","aaa","ffff");
         apiScenarioExample.or();
         apiScenarioExample.clear();
         String data= apiScenarioExample.getOrderByClause();

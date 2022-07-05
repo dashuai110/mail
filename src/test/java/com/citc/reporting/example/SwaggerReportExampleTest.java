@@ -44,6 +44,9 @@ public class SwaggerReportExampleTest {
         ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdGreaterThan",100L);
 
         ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdGreaterThanOrEqualTo",100L);
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdLessThan",100L);
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdLessThanOrEqualTo",100L);
+        
         apiScenarioExample.or();
         apiScenarioExample.clear();
 

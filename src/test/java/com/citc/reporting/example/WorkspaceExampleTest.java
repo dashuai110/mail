@@ -1,5 +1,6 @@
 package com.citc.reporting.example;
 
+import com.citc.reporting.dao.entity.ApiCountIdExample;
 import com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute;
 import com.citc.reporting.dao.entity.TestPlanReport;
 import com.citc.reporting.dao.example.TestPlanReportDataExample;
@@ -45,6 +46,14 @@ public class WorkspaceExampleTest {
         ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdGreaterThan","aaa");
 
         ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdGreaterThanOrEqualTo","aaa");
+
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdLessThan","aaa");
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdLessThanOrEqualTo","aaa");
+
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdLike","aaa");
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdNotLike","aaa");
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdBetween","aaa","ffff");
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdNotBetween","aaa","ffff");
 
         apiScenarioExample.or();
         apiScenarioExample.clear();

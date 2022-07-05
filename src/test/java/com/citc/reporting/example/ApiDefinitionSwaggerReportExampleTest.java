@@ -35,6 +35,14 @@ public class ApiDefinitionSwaggerReportExampleTest {
         ReflectionTestUtils.invokeMethod(apiDefinitionExample.createCriteria(),"addCriterion","aaa","fffff","ddddaa","kkkkk");
 
         ReflectionTestUtils.invokeMethod(apiDefinitionExample.createCriteria(),"addCriterion","aaa","fffff","dddd");
+
+        ReflectionTestUtils.invokeMethod(apiDefinitionExample.createCriteria(),"andIdIsNotNull");
+
+        ReflectionTestUtils.invokeMethod(apiDefinitionExample.createCriteria(),"andIdEqualTo",100L);
+
+        ReflectionTestUtils.invokeMethod(apiDefinitionExample.createCriteria(),"andIdNotEqualTo",100L);
+
+        ReflectionTestUtils.invokeMethod(apiDefinitionExample.createCriteria(),"andIdGreaterThan",100L);
         apiDefinitionExample.or();
         apiDefinitionExample.clear();
         String data= apiDefinitionExample.getOrderByClause();
