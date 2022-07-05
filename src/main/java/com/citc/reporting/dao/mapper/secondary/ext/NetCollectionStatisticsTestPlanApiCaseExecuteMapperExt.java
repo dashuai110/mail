@@ -8,7 +8,7 @@ import java.util.List;
 public interface NetCollectionStatisticsTestPlanApiCaseExecuteMapperExt {
 
 
-    int deleteByPrimaryKey(String id);
+
 
 
     void batchInsertApiCaseExecute(@Param("testPlanApiCaseExecuteList") List<StatisticsTestPlanApiCaseExecute> testPlanApiCaseExecuteList);
