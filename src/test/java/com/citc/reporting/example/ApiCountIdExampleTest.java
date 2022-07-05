@@ -41,6 +41,9 @@ public class ApiCountIdExampleTest {
         String data= apiDefinitionExample.getOrderByClause();
         apiDefinitionExample.setDistinct(false);
         assertThat(data).isEqualTo(null);
+        apiDefinitionExample.getOrderByClause();
+        boolean isOrder= apiDefinitionExample.isDistinct();
+        assertThat(isOrder).isEqualTo(false);
 
     }
 }

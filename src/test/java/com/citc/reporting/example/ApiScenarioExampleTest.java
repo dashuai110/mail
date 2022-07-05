@@ -35,12 +35,24 @@ public class ApiScenarioExampleTest {
         ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"addCriterion","aaa","fffff","ddddaa","kkkkk");
 
         ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"addCriterion","aaa","fffff","dddd");
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdIsNotNull");
+
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdEqualTo","aaa");
+
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdNotEqualTo","aaa");
+
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdGreaterThan","aaa");
+
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdGreaterThanOrEqualTo","aaa");
         apiScenarioExample.or();
         apiScenarioExample.clear();
         String data= apiScenarioExample.getOrderByClause();
         apiScenarioExample.setDistinct(false);
         apiScenarioExample.setOrderByClause("data");
         assertThat(data).isEqualTo(null);
+        apiScenarioExample.getOrderByClause();
+        boolean isOrder= apiScenarioExample.isDistinct();
+        assertThat(isOrder).isEqualTo(false);
     }
 
 

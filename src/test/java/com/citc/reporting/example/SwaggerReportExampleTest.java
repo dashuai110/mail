@@ -35,7 +35,15 @@ public class SwaggerReportExampleTest {
         ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"addCriterion","aaa","fffff","ddddaa","kkkkk");
 
         ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"addCriterion","aaa","fffff","dddd");
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdIsNotNull");
 
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdEqualTo",100L);
+
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdNotEqualTo",100L);
+
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdGreaterThan",100L);
+
+        ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"andIdGreaterThanOrEqualTo",100L);
         apiScenarioExample.or();
         apiScenarioExample.clear();
 
@@ -43,6 +51,8 @@ public class SwaggerReportExampleTest {
         apiScenarioExample.setDistinct(false);
         apiScenarioExample.setOrderByClause("data");
         assertThat(data).isEqualTo(null);
-
+        apiScenarioExample.getOrderByClause();
+        boolean isOrder= apiScenarioExample.isDistinct();
+        assertThat(isOrder).isEqualTo(false);
     }
 }
