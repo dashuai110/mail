@@ -73,7 +73,6 @@ public class TestPlanApiCaseExecuteServiceTest {
         ReflectionTestUtils.invokeMethod(testPlanApiCaseExecuteService,"addTestPlanExecute",apiCaseId,testPlanReport,saveList,projectDTO);
     }
 
-
     @Test
     public void testPlanApiCase(){
         String apiCaseId = "111";
@@ -114,6 +113,19 @@ public class TestPlanApiCaseExecuteServiceTest {
         testPlanList.add(testPlan);
         when(workspaceMapper.selectByExample(null)).thenReturn(workspaces);
         testPlanApiCaseExecuteService.testPlanApiCase();
+
+    }
+
+    @Test
+    public void setRelevanceApiCaseInfo(){
+        TestPlanReport testPlanReport=new TestPlanReport();
+        testPlanReport.setStatus("status");
+        testPlanReport.setId("id");
+        List<StatisticsTestPlanApiCaseExecute> saveList=new ArrayList<>();
+        ProjectDTO projectDTO=new ProjectDTO();
+
+        ReflectionTestUtils.invokeMethod(testPlanApiCaseExecuteService,"setRelevanceApiCaseInfo",testPlanReport, saveList,projectDTO);
+
 
     }
 
