@@ -36,8 +36,8 @@ public class TestPlanExecuteService {
 
     @Resource
     private WorkspaceMapper workspaceMapper;
-    @Resource
-    private TestCaseAutomationRelevanceMapper testCaseAutomationRelevanceMapper;
+
+
     @Resource
     private OrganizationMapper organizationMapper;
 
@@ -58,9 +58,6 @@ public class TestPlanExecuteService {
     private ApiScenarioMapper apiScenarioMapper;
     @Resource
     private ApiDefinitionMapper apiDefinitionMapper;
-
-    @Resource
-    private TestCaseRelevanceMapper testCaseRelevanceMapper;
 
     @Resource
     private StatisticsTestPlanExecuteMapper statisticsTestPlanExecuteMapper;

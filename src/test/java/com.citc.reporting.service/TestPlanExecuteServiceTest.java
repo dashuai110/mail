@@ -37,8 +37,8 @@ public class TestPlanExecuteServiceTest {
 
     @Mock
     private WorkspaceMapper workspaceMapper;
-    @Mock
-    private TestCaseAutomationRelevanceMapper testCaseAutomationRelevanceMapper;
+
+
     @Mock
     private OrganizationMapper organizationMapper;
 
@@ -61,8 +61,7 @@ public class TestPlanExecuteServiceTest {
     @Mock
     private ApiDefinitionMapper apiDefinitionMapper;
 
-    @Mock
-    private TestCaseRelevanceMapper testCaseRelevanceMapper;
+
 
     @Mock
     private StatisticsTestPlanExecuteMapper statisticsTestPlanExecuteMapper;
