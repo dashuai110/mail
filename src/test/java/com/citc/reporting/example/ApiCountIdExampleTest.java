@@ -14,6 +14,8 @@ import org.springframework.test.util.ReflectionTestUtils;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 @ExtendWith(MockitoExtension.class)
 public class ApiCountIdExampleTest {
     @InjectMocks
@@ -36,6 +38,9 @@ public class ApiCountIdExampleTest {
 
         apiDefinitionExample.or();
         apiDefinitionExample.clear();
+        String data= apiDefinitionExample.getOrderByClause();
+        apiDefinitionExample.setDistinct(false);
+        assertThat(data).isEqualTo(null);
 
     }
 }

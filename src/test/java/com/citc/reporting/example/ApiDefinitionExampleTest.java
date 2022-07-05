@@ -14,6 +14,8 @@ import org.springframework.test.util.ReflectionTestUtils;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 @ExtendWith(MockitoExtension.class)
 public class ApiDefinitionExampleTest {
     @InjectMocks
@@ -35,7 +37,9 @@ public class ApiDefinitionExampleTest {
         ReflectionTestUtils.invokeMethod(apiDefinitionExample.createCriteria(),"addCriterion","aaa","fffff","dddd");
         apiDefinitionExample.or();
         apiDefinitionExample.clear();
-
+        String data= apiDefinitionExample.getOrderByClause();
+        apiDefinitionExample.setDistinct(false);
+        assertThat(data).isEqualTo(null);
 
     }
 

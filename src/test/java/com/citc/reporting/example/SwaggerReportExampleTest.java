@@ -14,6 +14,8 @@ import org.springframework.test.util.ReflectionTestUtils;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 @ExtendWith(MockitoExtension.class)
 public class SwaggerReportExampleTest {
 
@@ -36,5 +38,11 @@ public class SwaggerReportExampleTest {
 
         apiScenarioExample.or();
         apiScenarioExample.clear();
+
+        String data= apiScenarioExample.getOrderByClause();
+        apiScenarioExample.setDistinct(false);
+        apiScenarioExample.setOrderByClause("data");
+        assertThat(data).isEqualTo(null);
+
     }
 }
