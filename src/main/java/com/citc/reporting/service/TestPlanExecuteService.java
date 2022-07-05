@@ -194,7 +194,7 @@ public class TestPlanExecuteService {
             for (TestPlanApiCase testPlanApiCase : testPlanApiCases) {
                 ApiTestCaseExample apiTestCaseExample = new ApiTestCaseExample();
                 apiTestCaseExample.createCriteria().andIdEqualTo(testPlanApiCase.getApiCaseId());
-                List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByapiCaseId(testPlanApiCase.getApiCaseId());
+                List<ApiTestCase> apiTestCases = apiTestCaseMapper.selectByExample(apiTestCaseExample);
                 if (CollectionUtils.isNotEmpty(apiTestCases)) {
                     for (ApiTestCase apiTestCase : apiTestCases) {
                         apiCaseDataList.add(apiTestCase.getId());
