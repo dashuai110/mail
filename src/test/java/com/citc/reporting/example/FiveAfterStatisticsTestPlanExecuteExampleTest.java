@@ -32,7 +32,8 @@ public class FiveAfterStatisticsTestPlanExecuteExampleTest {
         ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"addCriterion","aaa","fffff","ddddaa","kkkkk");
 
         ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"addCriterion","aaa","fffff","dddd");
-
+        apiScenarioExample.or();
+        apiScenarioExample.clear();
 
     }
 }

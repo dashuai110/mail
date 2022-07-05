@@ -34,6 +34,7 @@ public class SwaggerReportExampleTest {
 
         ReflectionTestUtils.invokeMethod(apiScenarioExample.createCriteria(),"addCriterion","aaa","fffff","dddd");
 
-
+        apiScenarioExample.or();
+        apiScenarioExample.clear();
     }
 }

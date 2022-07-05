@@ -33,6 +33,8 @@ public class ApiDefinitionExampleTest {
         ReflectionTestUtils.invokeMethod(apiDefinitionExample.createCriteria(),"addCriterion","aaa","fffff","ddddaa","kkkkk");
 
         ReflectionTestUtils.invokeMethod(apiDefinitionExample.createCriteria(),"addCriterion","aaa","fffff","dddd");
+        apiDefinitionExample.or();
+        apiDefinitionExample.clear();
 
 
     }

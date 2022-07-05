@@ -34,6 +34,8 @@ public class ApiCountIdExampleTest {
 
         ReflectionTestUtils.invokeMethod(apiDefinitionExample.createCriteria(),"addCriterion","aaa","fffff","dddd");
 
+        apiDefinitionExample.or();
+        apiDefinitionExample.clear();
 
     }
 }
