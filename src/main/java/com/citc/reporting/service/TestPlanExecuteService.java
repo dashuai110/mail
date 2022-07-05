@@ -509,8 +509,14 @@ public class TestPlanExecuteService {
         switch (Objects.requireNonNull(ReportingEnum.getById(String.valueOf(tfsId)))) {
             case NET_COLLECTION:
                 if (execTime > HALF_NEXT_STATISTIC) {
-                    netAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    netAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+
+                    if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                        netAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    }
+                    if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                        netAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    }
+
                 } else {
                     if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
                         netCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
@@ -522,8 +528,14 @@ public class TestPlanExecuteService {
                 break;
             case FIVE_COLLECTION:
                 if (execTime > HALF_NEXT_STATISTIC) {
-                    fiveAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    fiveAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+
+                    if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                        fiveAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    }
+                    if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                        fiveAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    }
+
                 } else {
                     if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
                         fiveCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
@@ -535,8 +547,13 @@ public class TestPlanExecuteService {
                 break;
             case NETPD_COLLECTION:
                 if (execTime > HALF_NEXT_STATISTIC) {
-                    netpdAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    netpdAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                        netpdAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    }
+                    if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                        netpdAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    }
+
                 } else {
                     if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
                         netpdCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
@@ -548,8 +565,14 @@ public class TestPlanExecuteService {
                 break;
             case NETRD_WCOLLECTION:
                 if (execTime > HALF_NEXT_STATISTIC) {
-                    netrdAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    netrdAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+
+                    if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                        netrdAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    }
+                    if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                        netrdAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    }
+
                 } else {
                     if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
                         netrdCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
@@ -562,8 +585,13 @@ public class TestPlanExecuteService {
                 break;
             case SHRDC_COLLECTION:
                 if (execTime > HALF_NEXT_STATISTIC) {
-                    shrdcAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    shrdcAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                        shrdcAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    }
+                    if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                        shrdcAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    }
+
                 } else {
                     if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
                         shrdcCollectionStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
@@ -575,8 +603,13 @@ public class TestPlanExecuteService {
                 break;
             case WLCP_COLLECTION_TOB:
                 if (execTime > HALF_NEXT_STATISTIC) {
-                    wlcptobAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    wlcptobAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                        wlcptobAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    }
+                    if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                        wlcptobAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    }
+
                 } else {
                     if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
                         wlcptobStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
@@ -589,8 +622,13 @@ public class TestPlanExecuteService {
                 break;
             case WLCP_COLLECTION_TOC:
                 if (execTime > HALF_NEXT_STATISTIC) {
-                    wlcptocAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
-                    wlcptocAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+
+                    if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                        wlcptocAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    }
+                    if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                        wlcptocAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    }
                 } else {
 
                     if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
