@@ -75,20 +75,7 @@
     id, organization_id, organization_name, workspace_id, workspace_name, project_id, 
     project_name, test_plan_id, api_case_id, exec_time
   </sql>
-  <select id="selectByExample" parameterType="com.citc.reporting.dao.entity.NetrdCollectionStatisticsTestPlanApiCaseExecuteExample" resultMap="BaseResultMap">
-    select
-    <if test="distinct">
-      distinct
-    </if>
-    <include refid="Base_Column_List" />
-    from netrd_collection_statistics_test_plan_api_case_execute
-    <if test="_parameter != null">
-      <include refid="Example_Where_Clause" />
-    </if>
-    <if test="orderByClause != null">
-      order by ${orderByClause}
-    </if>
-  </select>
+
   <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
     select 
     <include refid="Base_Column_List" />
@@ -99,12 +86,7 @@
     delete from netrd_collection_statistics_test_plan_api_case_execute
     where id = #{id,jdbcType=VARCHAR}
   </delete>
-  <delete id="deleteByExample" parameterType="com.citc.reporting.dao.entity.NetrdCollectionStatisticsTestPlanApiCaseExecuteExample">
-    delete from netrd_collection_statistics_test_plan_api_case_execute
-    <if test="_parameter != null">
-      <include refid="Example_Where_Clause" />
-    </if>
-  </delete>
+
   <insert id="insert" parameterType="com.citc.reporting.dao.entity.NetrdCollectionStatisticsTestPlanApiCaseExecute">
     insert into netrd_collection_statistics_test_plan_api_case_execute (id, organization_id, organization_name, 
       workspace_id, workspace_name, project_id, 
@@ -182,66 +164,7 @@
       </if>
     </trim>
   </insert>
-  <select id="countByExample" parameterType="com.citc.reporting.dao.entity.NetrdCollectionStatisticsTestPlanApiCaseExecuteExample" resultType="java.lang.Long">
-    select count(*) from netrd_collection_statistics_test_plan_api_case_execute
-    <if test="_parameter != null">
-      <include refid="Example_Where_Clause" />
-    </if>
-  </select>
-  <update id="updateByExampleSelective" parameterType="map">
-    update netrd_collection_statistics_test_plan_api_case_execute
-    <set>
-      <if test="record.id != null">
-        id = #{record.id,jdbcType=VARCHAR},
-      </if>
-      <if test="record.organizationId != null">
-        organization_id = #{record.organizationId,jdbcType=VARCHAR},
-      </if>
-      <if test="record.organizationName != null">
-        organization_name = #{record.organizationName,jdbcType=VARCHAR},
-      </if>
-      <if test="record.workspaceId != null">
-        workspace_id = #{record.workspaceId,jdbcType=VARCHAR},
-      </if>
-      <if test="record.workspaceName != null">
-        workspace_name = #{record.workspaceName,jdbcType=VARCHAR},
-      </if>
-      <if test="record.projectId != null">
-        project_id = #{record.projectId,jdbcType=VARCHAR},
-      </if>
-      <if test="record.projectName != null">
-        project_name = #{record.projectName,jdbcType=VARCHAR},
-      </if>
-      <if test="record.testPlanId != null">
-        test_plan_id = #{record.testPlanId,jdbcType=VARCHAR},
-      </if>
-      <if test="record.apiCaseId != null">
-        api_case_id = #{record.apiCaseId,jdbcType=VARCHAR},
-      </if>
-      <if test="record.execTime != null">
-        exec_time = #{record.execTime,jdbcType=BIGINT},
-      </if>
-    </set>
-    <if test="_parameter != null">
-      <include refid="Update_By_Example_Where_Clause" />
-    </if>
-  </update>
-  <update id="updateByExample" parameterType="map">
-    update netrd_collection_statistics_test_plan_api_case_execute
-    set id = #{record.id,jdbcType=VARCHAR},
-      organization_id = #{record.organizationId,jdbcType=VARCHAR},
-      organization_name = #{record.organizationName,jdbcType=VARCHAR},
-      workspace_id = #{record.workspaceId,jdbcType=VARCHAR},
-      workspace_name = #{record.workspaceName,jdbcType=VARCHAR},
-      project_id = #{record.projectId,jdbcType=VARCHAR},
-      project_name = #{record.projectName,jdbcType=VARCHAR},
-      test_plan_id = #{record.testPlanId,jdbcType=VARCHAR},
-      api_case_id = #{record.apiCaseId,jdbcType=VARCHAR},
-      exec_time = #{record.execTime,jdbcType=BIGINT}
-    <if test="_parameter != null">
-      <include refid="Update_By_Example_Where_Clause" />
-    </if>
-  </update>
+
   <update id="updateByPrimaryKeySelective" parameterType="com.citc.reporting.dao.entity.NetrdCollectionStatisticsTestPlanApiCaseExecute">
     update netrd_collection_statistics_test_plan_api_case_execute
     <set>
@@ -275,6 +198,7 @@
     </set>
     where id = #{id,jdbcType=VARCHAR}
   </update>
+
   <update id="updateByPrimaryKey" parameterType="com.citc.reporting.dao.entity.NetrdCollectionStatisticsTestPlanApiCaseExecute">
     update netrd_collection_statistics_test_plan_api_case_execute
     set organization_id = #{organizationId,jdbcType=VARCHAR},
