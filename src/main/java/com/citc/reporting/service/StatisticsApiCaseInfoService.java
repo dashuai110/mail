@@ -20,6 +20,7 @@ import org.springframework.util.ObjectUtils;
 
 import javax.annotation.Resource;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -181,7 +182,8 @@ public class StatisticsApiCaseInfoService {
 
                 }
             }
-            List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanExecutes = statisticsTestPlanApiCaseExecuteMapper.listApids(apiCaseListBefore);
+            List<String> apiCaseLists = apiCaseDtoList.stream().map(ApiCaseDto::getApiCaseId).collect(Collectors.toList());
+            List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanExecutes = statisticsTestPlanApiCaseExecuteMapper.listApids(apiCaseLists);
             if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
                 statisticsTestPlanApiCaseExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
             }
