@@ -149,7 +149,7 @@ public class StatisticTablesService {
     @Resource
     private OrganizationMapper organizationMapper;
 
-    private final Long HALF_NEXT_STATISTIC = 1656604800000L;
+    private final Long HALF_NEXT_STATISTIC = 1656604799999L;
 
     @Value("${reporting.type.switch}")
     private   int type;
