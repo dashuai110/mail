@@ -7,6 +7,7 @@ import com.citc.reporting.dao.mapper.primary.ProjectMapper;
 import com.citc.reporting.dao.mapper.primary.WorkspaceMapper;
 import com.citc.reporting.dao.mapper.secondary.*;
 import com.citc.reporting.dao.mapper.secondary.ext.*;
+import com.citc.reporting.dto.ApiCaseDto;
 import com.citc.reporting.dto.ApiDefinitionDto;
 import com.citc.reporting.reportingenum.ReportingEnum;
 import com.google.common.collect.Lists;
@@ -18,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -201,20 +203,22 @@ public class StatisticsApiInfoService {
             }
             tfsIds.add(apiDefinitionDto.getTfsId());
         }
+        List<String> apiCaseLists = projectList.stream().map(ApiDefinitionDto::getApiId).collect(Collectors.toList());
+
         if (!CollectionUtils.isEmpty(idList)||!CollectionUtils.isEmpty(apListBefore)) {
             for (Integer tfs : tfsIds) {
                 if (tfs!=null && tfs != 0) {
                     Long execTime = System.currentTimeMillis();
                     Long execTimeBefore = HALF_NEXT_STATISTIC;
                     if (execTime > HALF_NEXT_STATISTIC) {
-                        switchCollectionName(tfs, idList, execTime);
+                        switchCollectionName(tfs, apiCaseLists, execTime);
                     }else {
-                        switchCollectionName(tfs, apListBefore, execTimeBefore);
+                        switchCollectionName(tfs, apiCaseLists, execTimeBefore);
                     }
                 }
             }
 
-            List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = statisticsTestPlanExecuteMapper.listApids(apListBefore);
+            List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = statisticsTestPlanExecuteMapper.listApids(apiCaseLists);
             if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
                 statisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
             }

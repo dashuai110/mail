@@ -169,20 +169,21 @@ public class StatisticsApiCaseInfoService {
             }
             tfsIds.add(apiCaseDto.getTfsId());
         }
+        List<String> apiCaseLists = apiCaseDtoList.stream().map(ApiCaseDto::getApiCaseId).collect(Collectors.toList());
+
         if (!CollectionUtils.isEmpty(apiCaseList)||!CollectionUtils.isEmpty(apiCaseListBefore)) {
             for (Integer tfs:tfsIds) {
                 if (tfs!=null && tfs != 0){
                     Long execTime=System.currentTimeMillis();
                     Long  execTimeBefore= HALF_NEXT_STATISTIC;
                     if (execTime>HALF_NEXT_STATISTIC){
-                        switchCollectionName(tfs,apiCaseList,execTime);
+                        switchCollectionName(tfs,apiCaseLists,execTime);
                     }else {
-                        switchCollectionName(tfs,apiCaseListBefore,execTimeBefore);
+                        switchCollectionName(tfs,apiCaseLists,execTimeBefore);
                     }
 
                 }
             }
-            List<String> apiCaseLists = apiCaseDtoList.stream().map(ApiCaseDto::getApiCaseId).collect(Collectors.toList());
             List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanExecutes = statisticsTestPlanApiCaseExecuteMapper.listApids(apiCaseLists);
             if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
                 statisticsTestPlanApiCaseExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
