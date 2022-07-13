@@ -18,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -90,7 +91,7 @@ public class StatisticsApiInfoService {
     @Resource
     StatisticsTestPlanExecuteMapper statisticsTestPlanExecuteMapper;
 
-    private final Long HALF_NEXT_STATISTIC = 1656604800000L;
+    private final Long HALF_NEXT_STATISTIC = 1656604799991L;
 
 
     @Transactional(rollbackFor = Exception.class)
@@ -153,20 +154,21 @@ public class StatisticsApiInfoService {
             }
             tfsIds.add(apiDefinitionDto.getTfsId());
         }
+        List<String> apiCaseLists = projectList.stream().map(ApiDefinitionDto::getApiId).collect(Collectors.toList());
         if (!CollectionUtils.isEmpty(idList)||!CollectionUtils.isEmpty(apListBefore)) {
             for (Integer tfs : tfsIds) {
                 if (tfs!=null && tfs != 0) {
                     Long execTime = System.currentTimeMillis();
                     Long execTimeBefore = HALF_NEXT_STATISTIC;
                     if (execTime > HALF_NEXT_STATISTIC) {
-                        switchCollectionName(tfs, idList, execTime);
+                        switchCollectionName(tfs, apiCaseLists, execTime);
                     }else {
-                        switchCollectionName(tfs, apListBefore, execTimeBefore);
+                        switchCollectionName(tfs, apiCaseLists, execTimeBefore);
                     }
                 }
             }
 
-            List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = statisticsTestPlanExecuteMapper.listApids(apListBefore);
+            List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = statisticsTestPlanExecuteMapper.listApids(apiCaseLists);
             if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
                 statisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
             }
