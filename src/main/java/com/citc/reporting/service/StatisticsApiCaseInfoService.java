@@ -59,8 +59,7 @@ public class StatisticsApiCaseInfoService {
     @Resource
     private NetpdCollectionStatisticsTestPlanApiCaseExecuteMapperExt netpdCollectionStatisticsTestPlanApiCaseExecuteMapper;
 
-    @Resource
-    private  NetpdwAfterStatisticsTestPlanApiCaseExecuteMapperExt netpdwAfterStatisticsTestPlanApiCaseExecuteMapper;
+
 
 
     @Resource
@@ -70,14 +69,10 @@ public class StatisticsApiCaseInfoService {
     @Resource
     private NetrdAfterStatisticsTestPlanApiCaseExecuteMapperExt netrdAfterStatisticsTestPlanApiCaseExecuteMapper;
 
-    @Resource
-    private NetpdWcollectionStatisticsTestPlanApiCaseExecuteMapperExt  netpdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
 
-    @Resource
-    private  NetrdwAfterStatisticsTestPlanApiCaseExecuteMapperExt   netrdwAfterStatisticsTestPlanApiCaseExecuteMapper;
 
-    @Resource
-    private NetrdWcollectionStatisticsTestPlanApiCaseExecuteMapperExt  netrdWcollectionStatisticsTestPlanApiCaseExecuteMapper;
+
+
 
     @Resource
     private ShrdcAfterStatisticsTestPlanApiCaseExecuteMapperExt  shrdcAfterStatisticsTestPlanApiCaseExecuteMapper;

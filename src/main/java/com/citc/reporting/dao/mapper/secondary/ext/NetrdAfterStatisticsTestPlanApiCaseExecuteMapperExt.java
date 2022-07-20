@@ -1,16 +1,13 @@
 package com.citc.reporting.dao.mapper.secondary.ext;
 
 import com.citc.reporting.dao.entity.NetrdAfterStatisticsTestPlanApiCaseExecute;
-import com.citc.reporting.dao.entity.NetrdAfterStatisticsTestPlanApiCaseExecuteExample;
 import com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
 public interface NetrdAfterStatisticsTestPlanApiCaseExecuteMapperExt {
-    long countByExample(NetrdAfterStatisticsTestPlanApiCaseExecuteExample example);
 
-    int deleteByExample(NetrdAfterStatisticsTestPlanApiCaseExecuteExample example);
 
     int deleteByPrimaryKey(String id);
 
@@ -18,13 +15,9 @@ public interface NetrdAfterStatisticsTestPlanApiCaseExecuteMapperExt {
 
     int insertSelective(NetrdAfterStatisticsTestPlanApiCaseExecute record);
 
-    List<NetrdAfterStatisticsTestPlanApiCaseExecute> selectByExample(NetrdAfterStatisticsTestPlanApiCaseExecuteExample example);
+
 
     NetrdAfterStatisticsTestPlanApiCaseExecute selectByPrimaryKey(String id);
-
-    int updateByExampleSelective(@Param("record") NetrdAfterStatisticsTestPlanApiCaseExecute record, @Param("example") NetrdAfterStatisticsTestPlanApiCaseExecuteExample example);
-
-    int updateByExample(@Param("record") NetrdAfterStatisticsTestPlanApiCaseExecute record, @Param("example") NetrdAfterStatisticsTestPlanApiCaseExecuteExample example);
 
     int updateByPrimaryKeySelective(NetrdAfterStatisticsTestPlanApiCaseExecute record);
 
