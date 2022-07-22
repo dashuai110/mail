@@ -1,4 +1,4 @@
-FROM harbor.dcos.ncmp.unicom.local/platpublic/adoptopenjdk/openjdk8:latest
+FROM harbor.dcos.ncmp.unicom.local/devops-public/java:1.8.333
 
 RUN rm -f /etc/localtime \
 && ln -sv /usr/share/zoneinfo/Asia/Shanghai /etc/localtime \
