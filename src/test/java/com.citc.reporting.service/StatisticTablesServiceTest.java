@@ -27,14 +27,19 @@ public class StatisticTablesServiceTest {
 
     @Mock
     StatisticsTestPlanApiCaseExecuteMapper statisticsTestPlanApiCaseExecuteMapper;
+
     @Mock
     ApiCaseCountIdMapper apiCaseCountIdMapper;
+
     @Mock
     StatisticsTestPlanExecuteMapper statisticsTestPlanExecuteMapper;
+
     @Mock
     ApiCountIdMapper apiCountIdMapper;
+
     @Mock
     StatisticsProjectInfoMapper statisticsProjectInfoMapper;
+
     @Mock
     private TestPlanExecuteService testPlanExecuteService;
 
@@ -50,7 +55,6 @@ public class StatisticTablesServiceTest {
     @Mock
     private NetCollectionStatisticsTestPlanExecuteMapperExt netCollectionStatisticsTestPlanExecuteMapper;
 
-
     @Mock
     private WlcptocAfterStatisticsTestPlanApiCaseExecuteMapperExt wlcptocAfterStatisticsTestPlanApiCaseExecuteMapper;
 
@@ -62,7 +66,6 @@ public class StatisticTablesServiceTest {
 
     @Mock
     private WlcptocStatisticsTestPlanExecuteMapperExt wlcptocStatisticsTestPlanExecuteMapper;
-
 
     @Mock
     private ShrdcAfterStatisticsTestPlanApiCaseExecuteMapperExt shrdcAfterStatisticsTestPlanApiCaseExecuteMapper;
@@ -76,7 +79,6 @@ public class StatisticTablesServiceTest {
     @Mock
     private ShrdcCollectionStatisticsTestPlanExecuteMapperExt shrdcCollectionStatisticsTestPlanExecuteMapper;
 
-
     @Mock
     private NetrdCollectionStatisticsTestPlanExecuteMapperExt netrdCollectionStatisticsTestPlanExecuteMapper;
 
@@ -88,7 +90,6 @@ public class StatisticTablesServiceTest {
 
     @Mock
     private NetrdAfterStatisticsTestPlanApiCaseExecuteMapperExt netrdAfterStatisticsTestPlanApiCaseExecuteMapper;
-
 
     @Mock
     private WlcptobAfterStatisticsTestPlanApiCaseExecuteMapperExt wlcptobAfterStatisticsTestPlanApiCaseExecuteMapper;
@@ -130,66 +131,65 @@ public class StatisticTablesServiceTest {
     private OrganizationMapper organizationMapper;
 
     @Test
-    public void addTestPlanApiCaseExecute(){
-        List<String> projectIds=new ArrayList<>();
+    public void addTestPlanApiCaseExecute() {
+        List<String> projectIds = new ArrayList<>();
         projectIds.add("id");
         projectIds.add("test");
-        projectIds.add("test");
-        ApiOldDynamicAgilePlanDto  apiOldDynamicAgilePlanDtoList=null;
+        projectIds.add("test2");
+        ApiOldDynamicAgilePlanDto apiOldDynamicAgilePlanDtoList = null;
 
-        ApiOldDynamicAgilePlanDto  apiOldDynamicAgilePlanDto=  statisticTablesService.selectTables("1656604800000L","1656604800000L",projectIds,null);
+        ApiOldDynamicAgilePlanDto apiOldDynamicAgilePlanDto = statisticTablesService.selectTables("1656604800000L", "1656604800000L", projectIds, null);
         assertThat(apiOldDynamicAgilePlanDto).isEqualTo(apiOldDynamicAgilePlanDtoList);
 
     }
 
 
     @Test
-    public void switchCollectionName(){
-        String apiId = "111";
-        List<String> apiDefinitionDtos=new ArrayList<>();
-        apiDefinitionDtos.add("222");
-        apiDefinitionDtos.add("333");
-        apiDefinitionDtos.add("444");
-        String testPlanId = "888";
-        List<Project>  projectListData = new ArrayList<>();
-        Project project=new Project();
+    public void switchCollectionName() {
+        String apiId = "apiId";
+        List<String> apiDefinitionDtos = new ArrayList<>();
+        apiDefinitionDtos.add("apiDefinitionDto");
+        apiDefinitionDtos.add("apiDefinitionDto2");
+        apiDefinitionDtos.add("apiDefinitionDto4");
+        String testPlanId = "testPlanId";
+        List<Project> projectListData = new ArrayList<>();
+        Project project = new Project();
         project.setId("id");
         project.setDescription("description");
         project.setName("name");
         project.setJiraKey("key");
-        project.setTapdId("tapid");
+        project.setTapdId("tapdId");
         project.setRepeatable(false);
-        project.setWorkspaceId("aaa");
+        project.setWorkspaceId("workspaceId");
         projectListData.add(project);
-        Workspace workspace=new Workspace();
+        Workspace workspace = new Workspace();
         workspace.setName("name");
-        workspace.setOrganizationId("id");
+        workspace.setOrganizationId("organizationId");
         workspace.setTfsId(2);
         workspace.setId("id");
-        workspace.setTfsProjectId("tfsprojectid");
-        Organization organizationData=new Organization();
+        workspace.setTfsProjectId("tfsProjectId");
+        Organization organizationData = new Organization();
         organizationData.setTfsId(3);
         organizationData.setName("name");
         organizationData.setCreateTime(System.currentTimeMillis());
         List<ApiTestCase> apiTestCaseList = new ArrayList<>();
-        ApiTestCase apiTestCase=new ApiTestCase();
-        apiTestCase.setApiDefinitionId("apidefinitionid");
+        ApiTestCase apiTestCase = new ApiTestCase();
+        apiTestCase.setApiDefinitionId("apiDefinitionId");
         apiTestCase.setCreateTime(System.currentTimeMillis());
         apiTestCase.setCreateUserId("userId");
         apiTestCase.setDescription("description");
-        apiTestCase.setPriority("2");
-        apiTestCase.setProjectId("projectid");
+        apiTestCase.setPriority("priority");
+        apiTestCase.setProjectId("projectId");
         apiTestCaseList.add(apiTestCase);
 
-        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","1","1356604800000","1856604800000",apiDefinitionDtos);
-        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","2","1356604800000","1856604800000",apiDefinitionDtos);
-        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","3","1356604800000","1856604800000",apiDefinitionDtos);
-        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","4","1356604800000","1856604800000",apiDefinitionDtos);
-        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","5","1356604800000","1856604800000",apiDefinitionDtos);
-        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","6","1356604800000","1856604800000",apiDefinitionDtos);
-        ReflectionTestUtils.invokeMethod(statisticTablesService,"switchCollectionName","7","1356604800000","1856604800000",apiDefinitionDtos);
-
+        ReflectionTestUtils.invokeMethod(statisticTablesService, "switchCollectionName", "1", "1356604800000", "1856604800000", apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService, "switchCollectionName", "2", "1356604800000", "1856604800000", apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService, "switchCollectionName", "3", "1356604800000", "1856604800000", apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService, "switchCollectionName", "4", "1356604800000", "1856604800000", apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService, "switchCollectionName", "5", "1356604800000", "1856604800000", apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService, "switchCollectionName", "6", "1356604800000", "1856604800000", apiDefinitionDtos);
+        ReflectionTestUtils.invokeMethod(statisticTablesService, "switchCollectionName", "7", "1356604800000", "1856604800000", apiDefinitionDtos);
     }
 
-    }
+}
 
