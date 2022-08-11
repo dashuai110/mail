@@ -74,6 +74,12 @@ public class TestPlanExecuteService {
     private NetAfterStatisticsTestPlanExecuteMapperExt netAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
+    private TestkeshiAfterStatisticsTestPlanApiCaseExecuteMapper testkeshiAfterStatisticsTestPlanApiCaseExecuteMapper;
+
+    @Resource
+    private TestkeshiAfterStatisticsTestPlanExecuteMapper testkeshiAfterStatisticsTestPlanExecuteMapper;
+
+    @Resource
     private NetCollectionStatisticsTestPlanExecuteMapperExt netCollectionStatisticsTestPlanExecuteMapper;
 
 
@@ -368,6 +374,19 @@ public class TestPlanExecuteService {
                     if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
                         netCollectionStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
                     }
+                }
+                break;
+            case TEST_COLLECTION:
+                if (execTime > HALF_NEXT_STATISTIC) {
+
+                    if (CollectionUtils.isNotEmpty(testPlanExecuteList)) {
+                        testkeshiAfterStatisticsTestPlanExecuteMapper.bathInsertStatisticsTestPlanExecute(testPlanExecuteList);
+                    }
+                    if (CollectionUtils.isNotEmpty(testPlanApiCaseExecuteList)) {
+                        testkeshiAfterStatisticsTestPlanApiCaseExecuteMapper.batchInsertApiCaseExecute(testPlanApiCaseExecuteList);
+                    }
+
+
                 }
                 break;
             case FIVE_COLLECTION:
