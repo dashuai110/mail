@@ -214,17 +214,10 @@ public class StatisticTablesService {
                 break;
 
             case TEST_COLLECTION:
-                if (Long.valueOf(endTime)<HALF_NEXT_STATISTIC){
-                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = testkeshiAfterStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime)).parallelStream().collect(toList());
-                    List<StatisticsTestPlanExecute> statisticsTestPlanExecuteList = testkeshiAfterStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime)).parallelStream().collect(toList());
-                    apiOldDynamicAgilePlanDto = convertToApiOldDynamicAgilePlanDto(statisticsTestPlanApiCaseExecutes, apiCaseCountIds, statisticsTestPlanExecuteList, statisticsProjectInformation, apiCountIds);
-
-                }
-                else if (Long.valueOf(startTime)>HALF_NEXT_STATISTIC){
-                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutes = testkeshiAfterStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime)).parallelStream().collect(toList());
-                    List<StatisticsTestPlanExecute> statisticsTestPlanExecuteList = testkeshiAfterStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime)).parallelStream().collect(toList());
-                    apiOldDynamicAgilePlanDto = convertToApiOldDynamicAgilePlanDto(statisticsTestPlanApiCaseExecutes, apiCaseCountIds, statisticsTestPlanExecuteList, statisticsProjectInformation, apiCountIds);
-                }
+                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanApiCaseExecutesTest = testkeshiAfterStatisticsTestPlanApiCaseExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime)).parallelStream().collect(toList());
+                    List<StatisticsTestPlanExecute> statisticsTestPlanExecuteListTest = testkeshiAfterStatisticsTestPlanExecuteMapper.selectByTime(projectIds, Long.valueOf(startTime), Long.valueOf(endTime)).parallelStream().collect(toList());
+                    apiOldDynamicAgilePlanDto = convertToApiOldDynamicAgilePlanDto(statisticsTestPlanApiCaseExecutesTest, apiCaseCountIds, statisticsTestPlanExecuteListTest, statisticsProjectInformation, apiCountIds);
+              
                 break;
             case FIVE_COLLECTION:
                 if (Long.valueOf(endTime)<HALF_NEXT_STATISTIC){

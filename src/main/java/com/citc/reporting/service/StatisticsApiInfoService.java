@@ -42,7 +42,11 @@ public class StatisticsApiInfoService {
 
     @Resource
     private WlcptocAfterStatisticsTestPlanExecuteMapperExt wlcptocAfterStatisticsTestPlanExecuteMapper;
+    @Resource
+    private TestkeshiAfterStatisticsTestPlanApiCaseExecuteMapper testkeshiAfterStatisticsTestPlanApiCaseExecuteMapper;
 
+    @Resource
+    private TestkeshiAfterStatisticsTestPlanExecuteMapper testkeshiAfterStatisticsTestPlanExecuteMapper;
 
     @Resource
     private WlcptocStatisticsTestPlanExecuteMapperExt wlcptocStatisticsTestPlanExecuteMapper;
@@ -282,6 +286,15 @@ public class StatisticsApiInfoService {
                     // 批量删除
                     if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
                         wlcptocStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
+                    }
+                }
+                break;
+            case TEST_COLLECTION:
+                if (execTime > HALF_NEXT_STATISTIC) {
+                    List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = testkeshiAfterStatisticsTestPlanExecuteMapper.listApids(idList);
+                    // 批量删除
+                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
+                        testkeshiAfterStatisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
                 }
                 break;

@@ -70,7 +70,11 @@ public class StatisticsApiCaseInfoService {
     private NetrdAfterStatisticsTestPlanApiCaseExecuteMapperExt netrdAfterStatisticsTestPlanApiCaseExecuteMapper;
 
 
+    @Resource
+    private TestkeshiAfterStatisticsTestPlanApiCaseExecuteMapper testkeshiAfterStatisticsTestPlanApiCaseExecuteMapper;
 
+    @Resource
+    private TestkeshiAfterStatisticsTestPlanExecuteMapper testkeshiAfterStatisticsTestPlanExecuteMapper;
 
 
 
@@ -291,6 +295,15 @@ public class StatisticsApiCaseInfoService {
                     // 批量删除
                     if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
                         wlcptocStatisticsTestPlanApiCaseExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
+                    }
+                }
+                break;
+            case TEST_COLLECTION:
+                if (execTime>HALF_NEXT_STATISTIC){
+                    List<StatisticsTestPlanApiCaseExecute> statisticsTestPlanExecutes = testkeshiAfterStatisticsTestPlanApiCaseExecuteMapper.listApids(idList);
+                    // 批量删除
+                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
+                        testkeshiAfterStatisticsTestPlanApiCaseExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                     }
                 }
                 break;

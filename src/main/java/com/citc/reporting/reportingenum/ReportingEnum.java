@@ -8,7 +8,7 @@ public enum ReportingEnum {
     SHRDC_COLLECTION("上海研发中心","5"),
     WLCP_COLLECTION_TOB("产品研发室-2B","6"),
     WLCP_COLLECTION_TOC("产品研发室-2CH","7"),
-    TEST_COLLECTION("产品研发室-2CH","8");
+    TEST_COLLECTION("测试科室","8");
 
     private String name;
 
