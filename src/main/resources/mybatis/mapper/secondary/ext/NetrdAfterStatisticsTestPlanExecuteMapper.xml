@@ -334,7 +334,7 @@
   </select>
 
   <select id="listApids" resultMap="BaseResultMap">
-    select id from netrd_after_statistics_test_plan_execute where api_case_id not in
+    select id from netrd_after_statistics_test_plan_execute where api_id not in
     <foreach collection="apiIds" item="apiId" separator="," open="(" close=")">
       #{apiId}
     </foreach>
