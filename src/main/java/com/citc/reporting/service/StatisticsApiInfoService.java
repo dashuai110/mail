@@ -173,10 +173,12 @@ public class StatisticsApiInfoService {
                     }
                 }
             }
-
+            log.info("-----------老表删除开始--------------");
             List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = statisticsTestPlanExecuteMapper.listApids(apiCaseLists);
             if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)){
+                log.info("-----------老表查询未存在的api_id--------------"+statisticsTestPlanExecutes.toString());
                 statisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
+                log.info("-----------老表删除结束--------------");
             }
         }
     }
