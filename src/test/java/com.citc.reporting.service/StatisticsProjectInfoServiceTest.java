@@ -15,9 +15,10 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import javax.annotation.Resource;
 import java.util.ArrayList;
 import java.util.List;
+
+import static org.mockito.ArgumentMatchers.any;
 
 @ExtendWith(MockitoExtension.class)
 public class StatisticsProjectInfoServiceTest {
@@ -41,10 +42,13 @@ public class StatisticsProjectInfoServiceTest {
 
     @Mock
     private ApiTestCaseMapper apiTestCaseMapper;
+
     @Mock
     private TfsTestAssociatedMapper tfsTestAssociatedMapper;
+
     @Mock
-    private ExtApiDefinitionMapper  extApiDefinitionMapper;
+    private ExtApiDefinitionMapper extApiDefinitionMapper;
+
     @Mock
     private ApiScenarioMapper apiScenarioMapper;
 
@@ -58,54 +62,54 @@ public class StatisticsProjectInfoServiceTest {
     private ApiDefinitionMapper apiDefinitionMapper;
 
     @Test
-    public void execute(){
-        String apiId = "111";
-        List<ApiDefinitionDto> apiDefinitionDtos=new ArrayList<>();
+    public void execute() {
+        String apiId = "apiId";
+        List<ApiDefinitionDto> apiDefinitionDtos = new ArrayList<>();
         ApiDefinitionDto organization = new ApiDefinitionDto();
-        organization.setId("222");
-        organization.setWorspaceName("333");
-        organization.setWorspaceId("workspaceid");
-        organization.setProjectId("projectid");
-        organization.setOrganizationName("orgnizationn");
+        organization.setId("id");
+        organization.setWorspaceName("workspaceName");
+        organization.setWorspaceId("workspaceId");
+        organization.setProjectId("projectId");
+        organization.setOrganizationName("organizationName");
         apiDefinitionDtos.add(organization);
-        String testPlanId = "888";
-        List<Project>  projectListData = new ArrayList<>();
-        Project project=new Project();
+        String testPlanId = "testPlanId";
+        List<Project> projectListData = new ArrayList<>();
+        Project project = new Project();
         project.setId("id");
         project.setDescription("description");
         project.setName("name");
         project.setJiraKey("key");
-        project.setTapdId("tapid");
+        project.setTapdId("tapdId");
         project.setRepeatable(false);
-        project.setWorkspaceId("aaa");
+        project.setWorkspaceId("workspaceId");
         projectListData.add(project);
-        Workspace workspace=new Workspace();
+        Workspace workspace = new Workspace();
         workspace.setName("name");
-        workspace.setOrganizationId("id");
+        workspace.setOrganizationId("organizationId");
         workspace.setTfsId(2);
         workspace.setId("id");
-        workspace.setTfsProjectId("tfsprojectid");
-        Organization organizationData=new Organization();
+        workspace.setTfsProjectId("tfsProjectId");
+        Organization organizationData = new Organization();
         organizationData.setTfsId(3);
         organizationData.setName("name");
         organizationData.setCreateTime(System.currentTimeMillis());
         List<ApiDefinition> apiTestCaseList = new ArrayList<>();
-        ApiDefinition apiDefinition=new ApiDefinition();
-        apiDefinition.setId("apidefinitionid");
+        ApiDefinition apiDefinition = new ApiDefinition();
+        apiDefinition.setId("apiDefinitionId");
         apiDefinition.setCreateTime(System.currentTimeMillis());
         apiDefinition.setUserId("userId");
         apiDefinition.setDescription("description");
         apiDefinition.setEnvironmentId("2");
-        apiDefinition.setProjectId("projectid");
+        apiDefinition.setProjectId("projectId");
         apiTestCaseList.add(apiDefinition);
-        List<Workspace> workspaces=new ArrayList<>();
-        List<Organization> organizations=new ArrayList<>();
+        List<Workspace> workspaces = new ArrayList<>();
+        List<Organization> organizations = new ArrayList<>();
         organizations.add(organizationData);
         workspaces.add(workspace);
-        Mockito.when(projectMapper.selectByExample(null)).thenReturn(projectListData);
+        Mockito.when(projectMapper.selectByExample(any())).thenReturn(projectListData);
 
-        Mockito.when(workspaceMapper.selectByExample(null)).thenReturn(workspaces);
-        Mockito.when(organizationMapper.selectByExample(null)).thenReturn(organizations);
+        Mockito.when(workspaceMapper.selectByExample(any())).thenReturn(workspaces);
+        Mockito.when(organizationMapper.selectByExample(any())).thenReturn(organizations);
         statisticsProjectInfoService.execute();
     }
 }

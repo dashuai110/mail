@@ -18,10 +18,10 @@ import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import javax.annotation.Resource;
-import java.time.Period;
 import java.util.ArrayList;
 import java.util.List;
+
+import static org.mockito.ArgumentMatchers.any;
 
 @ExtendWith(MockitoExtension.class)
 public class StatisticsApiInfoServiceCheckTest {
@@ -124,94 +124,94 @@ public class StatisticsApiInfoServiceCheckTest {
     @Mock
     private FiveCollectionStatisticsTestPlanExecuteMapperExt fiveCollectionStatisticsTestPlanExecuteMapper;
     @Mock
-    private  StatisticsTestPlanExecuteMapper statisticsTestPlanExecuteMapper;
-     @Test
-    public void removeCheckData(){
-        String apiId = "111";
-        List<ApiDefinitionDto> apiDefinitionDtos=new ArrayList<>();
-         ApiDefinitionDto organization = new ApiDefinitionDto();
-        organization.setId("222");
-        organization.setWorspaceName("333");
-         organization.setWorspaceId("workspaceid");
-         organization.setProjectId("projectid");
-         organization.setOrganizationName("orgnizationn");
-         apiDefinitionDtos.add(organization);
-        String testPlanId = "888";
-         ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck,"removeCheckData", apiDefinitionDtos);
+    private StatisticsTestPlanExecuteMapper statisticsTestPlanExecuteMapper;
 
-     }
+    @Test
+    public void removeCheckData() {
+        String apiId = "apiId";
+        List<ApiDefinitionDto> apiDefinitionDtos = new ArrayList<>();
+        ApiDefinitionDto organization = new ApiDefinitionDto();
+        organization.setId("id");
+        organization.setWorspaceName("workspaceName");
+        organization.setWorspaceId("workspaceId");
+        organization.setProjectId("projectId");
+        organization.setOrganizationName("organizationName");
+        apiDefinitionDtos.add(organization);
+        String testPlanId = "testPlanId";
+        ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck, "removeCheckData", apiDefinitionDtos);
+
+    }
 
 
     @Test
-    public void execute(){
-        String apiId = "111";
-        List<ApiDefinitionDto> apiDefinitionDtos=new ArrayList<>();
+    public void execute() {
+        String apiId = "apiId";
+        List<ApiDefinitionDto> apiDefinitionDtos = new ArrayList<>();
         ApiDefinitionDto organization = new ApiDefinitionDto();
-        organization.setId("222");
-        organization.setWorspaceName("333");
-        organization.setWorspaceId("workspaceid");
-        organization.setProjectId("projectid");
-        organization.setOrganizationName("orgnizationn");
+        organization.setId("id");
+        organization.setWorspaceName("workspaceName");
+        organization.setWorspaceId("workspaceId");
+        organization.setProjectId("projectId");
+        organization.setOrganizationName("organizationName");
         apiDefinitionDtos.add(organization);
-        String testPlanId = "888";
-        List<Project>  projectListData = new ArrayList<>();
-        Project project=new Project();
+        String testPlanId = "testPlanId";
+        List<Project> projectListData = new ArrayList<>();
+        Project project = new Project();
         project.setId("id");
         project.setDescription("description");
         project.setName("name");
-        project.setJiraKey("key");
-        project.setTapdId("tapid");
+        project.setJiraKey("jiraKey");
+        project.setTapdId("tapdId");
         project.setRepeatable(false);
-        project.setWorkspaceId("aaa");
+        project.setWorkspaceId("workspaceId");
         projectListData.add(project);
-        Workspace workspace=new Workspace();
+        Workspace workspace = new Workspace();
         workspace.setName("name");
-        workspace.setOrganizationId("id");
+        workspace.setOrganizationId("organizationId");
         workspace.setTfsId(2);
         workspace.setId("id");
-        workspace.setTfsProjectId("tfsprojectid");
-        Organization organizationData=new Organization();
+        workspace.setTfsProjectId("tfsProjectId");
+        Organization organizationData = new Organization();
         organizationData.setTfsId(3);
         organizationData.setName("name");
         organizationData.setCreateTime(System.currentTimeMillis());
-       Mockito.when(projectMapper.selectByExample(null)).thenReturn(projectListData);
-        Mockito.when(workspaceMapper.selectByPrimaryKey("aaa")).thenReturn(workspace);
-        Mockito.when(organizationMapper.selectByPrimaryKey("id")).thenReturn(organizationData);
-
+        Mockito.when(projectMapper.selectByExample(any())).thenReturn(projectListData);
+        Mockito.when(workspaceMapper.selectByPrimaryKey(any())).thenReturn(workspace);
+        Mockito.when(organizationMapper.selectByPrimaryKey(any())).thenReturn(organizationData);
 
         statisticsApiInfoServiceCheck.execute();
     }
 
 
-
     @Test
-    public void switchCollectionName(){
-            String apiId = "111";
-            List<ApiDefinitionDto> apiDefinitionDtos=new ArrayList<>();
-            ApiDefinitionDto organization = new ApiDefinitionDto();
-            organization.setId("222");
-            organization.setWorspaceName("333");
-            organization.setWorspaceId("workspaceid");
-            organization.setProjectId("projectid");
-            organization.setOrganizationName("orgnizationn");
-            apiDefinitionDtos.add(organization);
-            String testPlanId = "888";
-            ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck,"switchCollectionName",1, apiDefinitionDtos,1856604800000L);
-            ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck,"switchCollectionName",2, apiDefinitionDtos,1856604800000L);
-            ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck,"switchCollectionName",3, apiDefinitionDtos,1856604800000L);
-            ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck,"switchCollectionName",4, apiDefinitionDtos,1856604800000L);
-            ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck,"switchCollectionName",5, apiDefinitionDtos,1856604800000L);
-            ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck,"switchCollectionName",6, apiDefinitionDtos,1856604800000L);
-            ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck,"switchCollectionName",7, apiDefinitionDtos,1856604800000L);
-            ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck,"switchCollectionName",1, apiDefinitionDtos,1356604800000L);
-            ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck,"switchCollectionName",2, apiDefinitionDtos,1356604800000L);
-            ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck,"switchCollectionName",3, apiDefinitionDtos,1356604800000L);
-            ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck,"switchCollectionName",4, apiDefinitionDtos,1356604800000L);
-            ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck,"switchCollectionName",5, apiDefinitionDtos,1356604800000L);
-            ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck,"switchCollectionName",6, apiDefinitionDtos,1356604800000L);
-            ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck,"switchCollectionName",7, apiDefinitionDtos,1356604800000L);
+    public void switchCollectionName() {
+        String apiId = "apiId";
+        List<ApiDefinitionDto> apiDefinitionDtos = new ArrayList<>();
+        ApiDefinitionDto organization = new ApiDefinitionDto();
+        organization.setId("id");
+        organization.setWorspaceName("333");
+        organization.setWorspaceName("workspaceName");
+        organization.setWorspaceId("workspaceId");
+        organization.setProjectId("projectId");
+        organization.setOrganizationName("organizationName");
+        apiDefinitionDtos.add(organization);
+        String testPlanId = "testPlanId";
+        ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck, "switchCollectionName", 1, apiDefinitionDtos, 1856604800000L);
+        ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck, "switchCollectionName", 2, apiDefinitionDtos, 1856604800000L);
+        ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck, "switchCollectionName", 3, apiDefinitionDtos, 1856604800000L);
+        ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck, "switchCollectionName", 4, apiDefinitionDtos, 1856604800000L);
+        ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck, "switchCollectionName", 5, apiDefinitionDtos, 1856604800000L);
+        ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck, "switchCollectionName", 6, apiDefinitionDtos, 1856604800000L);
+        ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck, "switchCollectionName", 7, apiDefinitionDtos, 1856604800000L);
+        ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck, "switchCollectionName", 1, apiDefinitionDtos, 1356604800000L);
+        ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck, "switchCollectionName", 2, apiDefinitionDtos, 1356604800000L);
+        ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck, "switchCollectionName", 3, apiDefinitionDtos, 1356604800000L);
+        ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck, "switchCollectionName", 4, apiDefinitionDtos, 1356604800000L);
+        ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck, "switchCollectionName", 5, apiDefinitionDtos, 1356604800000L);
+        ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck, "switchCollectionName", 6, apiDefinitionDtos, 1356604800000L);
+        ReflectionTestUtils.invokeMethod(statisticsApiInfoServiceCheck, "switchCollectionName", 7, apiDefinitionDtos, 1356604800000L);
 
-     }
+    }
 
 
 }
