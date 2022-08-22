@@ -295,8 +295,8 @@
 
   <delete id="batchDeleteStatistics" parameterType="com.citc.reporting.dao.entity.StatisticsTestPlanApiCaseExecute">
     delete from netrd_after_statistics_test_plan_execute where id in
-    <foreach collection="delList" item="StatisticsTestPlanApiCaseExecute" open="(" separator="," close=")">
-      #{StatisticsTestPlanApiCaseExecute.id,jdbcType=VARCHAR}
+    <foreach collection="StatisticsTestPlanExecuteList" item="st" open="(" separator="," close=")">
+      #{st.id,jdbcType=VARCHAR}
     </foreach>
   </delete>
 
