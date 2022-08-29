@@ -127,6 +127,9 @@ public class StatisticsApiInfoServiceCheck {
     @Resource
     StatisticsTestPlanExecuteMapper statisticsTestPlanExecuteMapper;
 
+    @Resource
+    StatisticsTestPlanExecuteMapperExt statisticsTestPlanExecuteMapperExt;
+
     private final Long HALF_NEXT_STATISTIC = 1656604800000L;
 
 
@@ -197,19 +200,20 @@ public class StatisticsApiInfoServiceCheck {
                 List<String> apiProjectIds = apiDefinitionMapper.selectByExample(apiDefinitionExample).stream().map(ApiDefinition::getId).collect(Collectors.toList());
                 log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-apiProjectIds--------------"+apiProjectIds.size()+"--------projectId="+projectId);
                 StatisticsTestPlanExecuteExample statisticsTestPlanExecuteExample = new StatisticsTestPlanExecuteExample();
-                statisticsTestPlanExecuteExample.createCriteria().andProjectIdEqualTo(projectId).andApiIdNotIn(apiProjectIds);
-                log.info("开始时间"+System.currentTimeMillis());
-                List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = statisticsTestPlanExecuteMapper.selectByExample(statisticsTestPlanExecuteExample);
-                log.info("结束时间"+System.currentTimeMillis());
-                if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
-                    log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-statisticsTestPlanExecutes--------------"+"--------projectId="+statisticsTestPlanExecutes.size());
+                if (CollectionUtils.isNotEmpty(apiProjectIds)){
+                    statisticsTestPlanExecuteExample.createCriteria().andProjectIdEqualTo(projectId).andApiIdNotIn(apiProjectIds);
+                    log.info("开始时间"+System.currentTimeMillis());
+                    List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = statisticsTestPlanExecuteMapperExt.selectByExample(statisticsTestPlanExecuteExample);
+                    log.info(""+System.currentTimeMillis());
+                    if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
+                        log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-statisticsTestPlanExecutes--------------"+"--------projectId="+statisticsTestPlanExecutes.size());
                         statisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
+                    }
                 }
             }
         }
 
     }
-
 
     private void switchCollectionName(int tfsId, List<ApiDefinitionDto> projectList, Long execTime) {
         {
