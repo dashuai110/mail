@@ -153,7 +153,7 @@ public class StatisticsJob {
     * 每天晚上3点24执行
     * */
 //    @Scheduled(cron = "0 24 3 * * ?")
-    @Scheduled(cron = "0 15 10 29 8 ?")
+    @Scheduled(cron = "0 20 10 29 8 ?")
     public void statisticsApiInfoCheck() {
         log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-接口信息开始--------------");
         try {
