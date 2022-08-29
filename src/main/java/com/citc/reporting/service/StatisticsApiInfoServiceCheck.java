@@ -197,19 +197,13 @@ public class StatisticsApiInfoServiceCheck {
                 List<String> apiProjectIds = apiDefinitionMapper.selectByExample(apiDefinitionExample).stream().map(ApiDefinition::getId).collect(Collectors.toList());
                 log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-apiProjectIds--------------"+apiProjectIds.size()+"--------projectId="+projectId);
                 StatisticsTestPlanExecuteExample statisticsTestPlanExecuteExample = new StatisticsTestPlanExecuteExample();
-                statisticsTestPlanExecuteExample.createCriteria().andProjectIdEqualTo(projectId);
+                statisticsTestPlanExecuteExample.createCriteria().andProjectIdEqualTo(projectId).andApiIdNotIn(apiProjectIds);
+                log.info("开始时间"+System.currentTimeMillis());
                 List<StatisticsTestPlanExecute> statisticsTestPlanExecutes = statisticsTestPlanExecuteMapper.selectByExample(statisticsTestPlanExecuteExample);
+                log.info("结束时间"+System.currentTimeMillis());
                 if (CollectionUtils.isNotEmpty(statisticsTestPlanExecutes)) {
                     log.info("-----------每日清理项目下导入场景是别的项目下的接口统计-statisticsTestPlanExecutes--------------"+"--------projectId="+statisticsTestPlanExecutes.size());
-                    for (StatisticsTestPlanExecute statisticsTestPlanExecute : statisticsTestPlanExecutes) {
-                        if (!apiProjectIds.contains(statisticsTestPlanExecute.getApiId())) {
-                            log.info("--------apiId="+statisticsTestPlanExecute.getApiId());
-                            delList.add(statisticsTestPlanExecute);
-                        }
-                    }
-                    if (CollectionUtils.isNotEmpty(delList)) {
-                        statisticsTestPlanExecuteMapper.batchDeleteStatistics(delList);
-                    }
+                        statisticsTestPlanExecuteMapper.batchDeleteStatistics(statisticsTestPlanExecutes);
                 }
             }
         }
